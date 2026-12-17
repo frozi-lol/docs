@@ -1,0 +1,68 @@
+---
+title: "Custom domains"
+description: "Share your Image Host files on your own domain."
+icon: globe
+keywords: ["image host", "custom domain", "link domain", "public domain", "CNAME", "DNS"]
+---
+
+Share your files on your own domain, like `example.com/aB3dE6fG`, instead of `i.frozi.lol`. You can also use a domain someone else made public.
+
+## Add a domain
+
+Adding a domain needs Premium. You can add up to 3 domains.
+
+<Steps>
+  <Step title="Add it in your dashboard">
+    Open **Dashboard → Settings → Domains** and add your domain. Choose what it opens:
+
+    | Option | Opens |
+    |--------|-------|
+    | **Profile** | Your profile |
+    | **Image Host** | Your uploads, as links like `example.com/aB3dE6fG` |
+  </Step>
+  <Step title="Point it to frozi.lol">
+    At your DNS provider, add a CNAME record that points to `cname.frozi.lol`.
+
+    | Domain | Record name |
+    |--------|-------------|
+    | `example.com` | `@` |
+    | `i.example.com` | `i` |
+  </Step>
+  <Step title="Wait until it's Live">
+    The domain shows **Pending** until it's ready with an HTTPS certificate, then **Live**.
+  </Step>
+</Steps>
+
+## Manage a domain
+
+Each domain's **⋮** menu has these options:
+
+- **Check status:** checks whether the domain is Live yet.
+- **Make public** or **Make private:** for Image Host domains only. See [Public domains](#public-domains).
+- **Remove:** deletes the domain.
+
+Opening an Image Host domain without a file, like `https://example.com/`, takes you to `i.frozi.lol`. A domain only shows its owner's files, or anyone's files if it's public.
+
+## Public domains
+
+An Image Host domain can be **Public**. Anyone on frozi.lol can then pick it as their [link domain](#pick-your-link-domain), and their files open on it.
+
+Making a domain public needs Premium. Making it private is always allowed.
+
+<Warning>
+  Making a domain private moves everyone else back to `i.frozi.lol`, and the links they shared on it stop working. Removing a domain does the same for everyone who used it.
+</Warning>
+
+## Pick your link domain
+
+In **Image Host → Settings → Link domain**, pick the domain your links use. It's free for everyone. You can pick:
+
+- `i.frozi.lol`, marked **Official**. This is the default.
+- One of your own Image Host domains.
+- Someone else's public domain.
+
+Only **Live** domains can be picked.
+
+Your link domain is used for copied links, the gallery, the embed preview, the link you get after an upload, and `link` in API and uploader app responses.
+
+Changing it only affects new links. Every file always opens on `i.frozi.lol` too. Links you already shared on another domain keep working there, as long as that domain is still yours or public.

@@ -1,12 +1,14 @@
 ---
 title: "Errors"
-description: "Error response format and status codes for the frozi.lol API"
+description: "Read error responses and status codes from the frozi.lol API."
 icon: bug
 ---
 
-## Error response format
+When a request fails, the API answers with an HTTP status code and a JSON body that explains what went wrong.
 
-For all documented API routes, error responses use a JSON body with an **`error`** field:
+## Error format
+
+Every error has an `error` field with a message you can show to people:
 
 ```json
 {
@@ -14,7 +16,7 @@ For all documented API routes, error responses use a JSON body with an **`error`
 }
 ```
 
-When the API key itself is refused, the body also has a **`code`** that says why:
+When the API key itself is refused, the body also has a `code` that says why:
 
 ```json
 {
@@ -23,21 +25,19 @@ When the API key itself is refused, the body also has a **`code`** that says why
 }
 ```
 
-## HTTP status codes
+## Status codes
 
-| Code | Meaning |
-|------|--------|
-| **400** | Bad request — invalid parameters (e.g. invalid username, UID, auth ID or cursor, a missing file, or an unsupported file type) |
-| **401** | Unauthorized — missing, invalid, disabled or expired API key |
-| **403** | Forbidden — key valid but missing the endpoint's permission, or the action isn't allowed for the key's owner (e.g. Image Host uploads from an unverified email) |
-| **404** | Not found — user or resource not found (e.g. profile by username/UID/authId, or an Image Host file) |
-| **413** | Payload too large — the file is over the size limit, or there isn't enough Image Host storage left |
-| **429** | Rate limit exceeded — too many requests (per IP, per key, or per account for uploads) |
-| **500** | Internal server error — e.g. failed to fetch leaderboard or other server failure |
-| **502** | Bad gateway — upstream error |
-| **503** | Service unavailable — e.g. the API key couldn't be checked; try again later |
-
-Always check the `error` field in the response body for a human-readable description of what went wrong.
+| Status | Meaning |
+|--------|---------|
+| **400** | Bad request. A parameter is invalid, like a username, UID, auth ID or cursor, or a file is missing or has an unsupported type. |
+| **401** | Unauthorized. The API key is missing, invalid, disabled or expired. |
+| **403** | Forbidden. The key doesn't have the endpoint's permission, or its owner can't do this, like uploading before verifying their email. |
+| **404** | Not found. The profile or Image Host file doesn't exist. |
+| **413** | Payload too large. The file is over the size limit, or there isn't enough Image Host storage left. |
+| **429** | Too many requests. See [Rate limits](/api-reference/rate-limits). |
+| **500** | Internal server error, like when the leaderboard can't be loaded. |
+| **502** | Bad gateway. A service the API relies on failed. |
+| **503** | Service unavailable, like when the API key can't be checked. Try again later. |
 
 ## API key errors
 
@@ -49,13 +49,3 @@ Always check the `error` field in the response body for a human-readable descrip
 | `DISABLED` | 401 | `API key is disabled` |
 | `EXPIRED` | 401 | `API key has expired` |
 | Any other | 401 | `Invalid API key` |
-
-## Rate limits
-
-On Image Host endpoints, a **429** from the per-IP or upload limit says in `error` when to try again, and its `Retry-After` header gives the seconds to wait. A key's own limit answers with the code `RATE_LIMITED` instead.
-
-| Limit | Applies to |
-|-------|-----------|
-| 5 requests per 10 seconds per IP address | Image Host endpoints |
-| 10 requests per second per key | Keys created right away in the dashboard. Reviewed keys get their limit when approved. |
-| 60 uploads per hour per account | [Upload a file](/api-reference/endpoint/image-host-upload) and [Reserve an upload](/api-reference/endpoint/image-host-reserve-upload), together with dashboard uploads |

@@ -1,0 +1,51 @@
+---
+title: "Embed and file page"
+description: "Choose how your links look on Discord and how your file pages move."
+icon: palette
+keywords: ["image host", "embed", "Discord", "variables", "tilt", "file page"]
+---
+
+Your links show a preview when you share them on Discord, and open a file page in the browser. You can change both from [Image Host](https://frozi.lol/dashboard/image-host) in your dashboard.
+
+## Discord embed
+
+The **Embed** tab sets how your links look on Discord. Empty fields are hidden.
+
+| Field | Limit | Default |
+|-------|-------|---------|
+| Title | 100 characters | `{file.name}` |
+| Description | 300 characters | `Uploaded on {file.date} and weighs {file.size}.` |
+| Author name | 100 characters | `@{user.username}` |
+| Author URL | 300 characters | `https://frozi.lol/{user.username}` |
+| Provider name | 100 characters | `frozi.lol` |
+| Provider URL | 300 characters | `https://frozi.lol` |
+| Colour | Hex code, like `#4da6ff` | `#4da6ff` |
+| Show timestamp | On or off | Off |
+
+Author URL and Provider URL must start with `http://` or `https://` and have no spaces. **Show timestamp** adds the upload time under the description.
+
+Changes show on your links within about a minute.
+
+### Variables
+
+Put a variable in any text field and it's filled in for each file:
+
+| Variable | Value |
+|----------|-------|
+| `{file.name}` | File name |
+| `{file.size}` | File size |
+| `{file.type}` | File type, like `PNG` |
+| `{file.date}` | Upload date |
+| `{user.username}` | Your username |
+| `{user.name}` | Your display name |
+| `{storage.used}` | Storage used |
+| `{storage.files}` | Files uploaded |
+
+## File page motion
+
+The **Settings** tab sets how your images and GIFs move when someone hovers over them on the file page. Motion is a Premium feature.
+
+- **Sync with profile** uses your profile's tilt. Changes you save in Customize apply here too.
+- Turn sync off to set the tilt, invert it or add zoom just for your files.
+
+Videos get no tilt. Small screens and visitors who prefer reduced motion don't see it either.

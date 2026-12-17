@@ -1,8 +1,16 @@
 ---
 title: "Profile by username"
 openapi: "GET /lookup/username/{username}"
+keywords: ["lookup", "profile", "username", "alias"]
 ---
 
-Returns a **SimplifiedProfile** by primary username or profile alias. Requires permission **`api.lookup`**. Use URL-encoded `username` in the path.
+Returns a profile by its username or one of its aliases. Requires the `api.lookup` permission.
 
-`followersCount` is `null` if the profile has “show followers count” disabled. Email and other private fields are never returned.
+URL-encode the `username` in the path.
+
+```bash
+curl https://frozi.lol/api/lookup/username/example \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+`followersCount` is `null` when the profile hides its followers count. Email addresses and other private fields are never returned.

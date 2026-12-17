@@ -1,0 +1,22 @@
+---
+title: "Rate limits"
+description: "See how many requests you can send and what to do when you hit a limit."
+icon: gauge
+---
+
+The API limits how many requests you can send, so it stays fast for everyone. A request over a limit gets a **429** response.
+
+## Limits
+
+| Limit | Applies to |
+|-------|------------|
+| 10 requests per second per key | Keys created right away in the dashboard. Reviewed keys get their limit when they're approved. |
+| 5 requests per 10 seconds per IP address | Image Host endpoints |
+| 60 uploads per hour per account | [Upload a file](/api-reference/endpoint/image-host-upload) and [Reserve an upload](/api-reference/endpoint/image-host-reserve-upload), shared with dashboard uploads |
+
+## When you hit a limit
+
+- **Key limit:** the response has the code `RATE_LIMITED`. A key with no requests left gets `USAGE_EXCEEDED` instead. See [API key errors](/api-reference/errors#api-key-errors).
+- **IP or upload limit:** on Image Host endpoints, the `error` message says when to try again, and the `Retry-After` header gives the number of seconds to wait.
+
+Wait before you retry, and don't retry in a tight loop.

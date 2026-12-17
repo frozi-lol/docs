@@ -4,9 +4,9 @@ openapi: "POST /image-host/files/{id}/complete"
 keywords: ["image host", "upload", "complete"]
 ---
 
-Finishes a [two-step upload](/api-reference/endpoint/image-host-reserve-upload) after you sent the file to its `uploadUrl`. Requires permission **`image_host.upload`**. No request body is needed.
+Finishes a [two-step upload](/api-reference/endpoint/image-host-reserve-upload) after you sent the file to its `uploadUrl`. Requires the `image_host.upload` permission. No request body is needed.
 
-The file's first bytes and size are checked against the `fileType` and `fileSize` you reserved. If they match, the response is the [file](/api-reference/endpoint/image-host-get-file) with its `link`, on the owner's [link domain](/image-host#pick-your-link-domain).
+The file's first bytes and size are checked against the `fileType` and `fileSize` you reserved. If they match, the response is the [file](/api-reference/endpoint/image-host-get-file) with its `link`, on the owner's [link domain](/image-host/custom-domains#pick-your-link-domain).
 
 It's safe to retry: calling it again for a finished file returns the same file, and the upload is only counted once. It doesn't use one of the owner's 60 uploads per hour, since [Reserve an upload](/api-reference/endpoint/image-host-reserve-upload) already did.
 

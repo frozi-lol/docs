@@ -1,8 +1,16 @@
 ---
 title: "Profile links by username"
 openapi: "GET /lookup/username/{username}/links"
+keywords: ["lookup", "links", "username"]
 ---
 
-Returns the public **links** array for the profile identified by username (or alias). Requires permission **`api.lookup`**. Use URL-encoded `username` in the path.
+Returns the public links of a profile, found by its username or one of its aliases. Requires the `api.lookup` permission.
 
-Each link includes `id`, `name`, `link`, and optionally `title`, `image`, `clicksCount`, `linkMode`.
+URL-encode the `username` in the path.
+
+```bash
+curl https://frozi.lol/api/lookup/username/example/links \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+Each link has an `id`, `name` and `link`. It can also have a `title`, `image`, `clicksCount` and `linkMode`.

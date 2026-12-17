@@ -4,13 +4,13 @@ openapi: "GET /image-host/files/{id}"
 keywords: ["image host", "file"]
 ---
 
-Returns one of the key owner's files. Requires permission **`image_host.read`**.
+Returns one of the key owner's files. Requires the `image_host.read` permission.
 
 The `id` is the last part of the file's link, on any domain: for `https://i.frozi.lol/aB3dE6fG` or `https://example.com/aB3dE6fG`, it's `aB3dE6fG`.
 
 | Field | Description |
 |-------|-------------|
-| `link` | The file page to share, on the owner's [link domain](/image-host#pick-your-link-domain). It's `https://i.frozi.lol/<id>` by default. It embeds on Discord. |
+| `link` | The file page to share, on the owner's [link domain](/image-host/custom-domains#pick-your-link-domain). It's `https://i.frozi.lol/<id>` by default. It embeds on Discord. |
 | `mediaUrl` | The file itself, on `r2.frozi.lol` |
 | `width`, `height` | In pixels. `null` for videos and when they couldn't be read. |
 

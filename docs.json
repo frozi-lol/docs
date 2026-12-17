@@ -43,9 +43,12 @@
             ]
           },
           {
-            "group": "Features",
+            "group": "Image Host",
             "pages": [
-              "image-host"
+              "image-host",
+              "image-host/uploader-apps",
+              "image-host/custom-domains",
+              "image-host/embed"
             ]
           },
           {
@@ -64,8 +67,10 @@
             "group": "Overview",
             "pages": [
               "api-reference/introduction",
+              "api-reference/api-keys",
               "api-reference/authentication",
-              "api-reference/api-keys"
+              "api-reference/errors",
+              "api-reference/rate-limits"
             ]
           },
           {
@@ -93,12 +98,6 @@
               "api-reference/endpoint/image-host-get-file",
               "api-reference/endpoint/image-host-rename-file",
               "api-reference/endpoint/image-host-delete-file"
-            ]
-          },
-          {
-            "group": "Errors",
-            "pages": [
-              "api-reference/errors"
             ]
           }
         ],
@@ -137,5 +136,5 @@
       "discord": "https://discord.gg/ttURmxuR4T"
     }
   },
-  "description": "Need assistance? Start by browsing answers to frequently asked questions. Whether you're configuring an integration, managing user data, or exploring API capabilities — we’ve got your back."
+  "description": "Guides and API reference for frozi.lol. Learn how to use the Image Host, connect your own domain and build on the API."
 }

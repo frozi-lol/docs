@@ -1,23 +1,18 @@
 ---
 title: "Introduction"
-description: "frozi.lol API Reference — profile data, leaderboard, links and Image Host"
+description: "Use the frozi.lol API to read profile data and manage your Image Host files."
 icon: book
 ---
 
-<Note>
-  The frozi.lol API lets developers access **profile data**, **leaderboard**, **profile-related content** (e.g. links) and their own **Image Host** files via a REST API. All endpoints are protected by API keys (managed in your dashboard under **Settings → Developer**).
-</Note>
+The frozi.lol API is a REST API for profile data and the Image Host. Every request needs an API key, which you create in your dashboard under **Settings → Developer**.
 
-## What is the frozi.lol API?
+## What you can do
 
-The [frozi.lol](https://frozi.lol) API is a REST API that provides:
-
-- **Leaderboard** — top profiles by view count
-- **Lookup** — profile by username, UID, or auth ID
-- **Profile links** — public links for a profile by username
-- **Image Host** — upload, list, rename and delete your own files
-
-Every request must include a valid API key. Keys are created and managed in the frozi.lol dashboard under **Settings → Developer** and are assigned permissions (`api.leaderboard`, `api.lookup`, `image_host.upload`, `image_host.read`, `image_host.update`, `image_host.delete`). Rate limiting applies.
+| Area | What it covers |
+|------|----------------|
+| [Leaderboard](/api-reference/endpoint/leaderboard) | Top profiles by view count |
+| [Lookup](/api-reference/endpoint/lookup-username) | A profile by username, UID or auth ID, and a profile's public links |
+| [Image Host](/api-reference/endpoint/image-host-upload) | Upload, list, rename and delete your own files |
 
 ## Base URL
 
@@ -27,10 +22,23 @@ All endpoints are relative to:
 https://frozi.lol/api
 ```
 
-Example: the leaderboard endpoint is `GET https://frozi.lol/api/leaderboard`.
+For example, the leaderboard endpoint is `GET https://frozi.lol/api/leaderboard`.
 
-## Next steps
+## Get started
 
-1. [Get an API key](/api-reference/api-keys) — create or request a key under **Settings → Developer** in your dashboard and use it in your requests.
-2. [Authentication](/api-reference/authentication) — how to send the API key (Bearer) and which permissions are required.
-3. Browse [Leaderboard](/api-reference/endpoint/leaderboard), [Lookup](/api-reference/endpoint/lookup-username) and [Image Host](/api-reference/endpoint/image-host-upload) endpoints in the sidebar.
+<Steps>
+  <Step title="Create an API key">
+    Create or request a key under **Settings → Developer**. See [API keys](/api-reference/api-keys).
+  </Step>
+  <Step title="Send it with each request">
+    Add the key to the `Authorization` header. See [Authentication](/api-reference/authentication).
+  </Step>
+  <Step title="Call an endpoint">
+    ```bash
+    curl https://frozi.lol/api/leaderboard \
+      -H "Authorization: Bearer <API_KEY>"
+    ```
+  </Step>
+</Steps>
+
+If a request fails, see [Errors](/api-reference/errors) and [Rate limits](/api-reference/rate-limits).

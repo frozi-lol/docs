@@ -4,7 +4,7 @@ openapi: "PATCH /image-host/files/{id}"
 keywords: ["image host", "rename"]
 ---
 
-Renames one of the key owner's files and returns the whole file. Requires permission **`image_host.update`**.
+Renames one of the key owner's files and returns the whole file. Requires the `image_host.update` permission.
 
 Only `name` can change. The file keeps its link and its extension: renaming `screenshot.png` to `holiday` or `holiday.png` gives `holiday.png`. Names longer than 200 characters are cut.
 

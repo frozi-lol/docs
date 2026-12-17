@@ -4,7 +4,7 @@ openapi: "DELETE /image-host/files/{id}"
 keywords: ["image host", "delete"]
 ---
 
-Deletes one of the key owner's files from storage and returns `{ "success": true }`. Requires permission **`image_host.delete`**.
+Deletes one of the key owner's files from storage and returns `{ "success": true }`. Requires the `image_host.delete` permission.
 
 The file's link and media URL stop working right away. This can't be undone.
 

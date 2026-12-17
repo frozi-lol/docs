@@ -1,6 +1,12 @@
 ---
 title: "Profile by auth ID"
 openapi: "GET /lookup/auth-id/{authId}"
+keywords: ["lookup", "profile", "auth id", "uuid"]
 ---
 
-Returns a **SimplifiedProfile** by auth UUID (v4). Requires permission **`api.lookup`**.
+Returns a profile by its auth ID, a v4 UUID. Requires the `api.lookup` permission.
+
+```bash
+curl https://frozi.lol/api/lookup/auth-id/<AUTH_ID> \
+  -H "Authorization: Bearer <API_KEY>"
+```

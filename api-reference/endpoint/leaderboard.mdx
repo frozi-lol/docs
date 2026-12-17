@@ -1,8 +1,19 @@
 ---
 title: "Leaderboard"
 openapi: "GET /leaderboard"
+keywords: ["leaderboard", "views", "top profiles"]
 ---
 
-Returns top profiles by view count. Requires permission **`api.leaderboard`**. Data may be cached (e.g. Redis). Non-cache errors return 500 with `{ "error": "Failed to fetch leaderboard" }`.
+Returns the top profiles by view count. Requires the `api.leaderboard` permission.
 
-Only badges with `name === "verified"` or `name === "team"` are included. `assets.pfp` is `null` for the default avatar.
+```bash
+curl "https://frozi.lol/api/leaderboard?limit=10" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+Results may be cached, so view counts can lag slightly behind the live numbers.
+
+- Each profile's `badges` only include the `verified` and `team` badges.
+- `assets.pfp` is `null` when the profile uses the default avatar.
+
+If the leaderboard can't be loaded, the API answers **500** with `{ "error": "Failed to fetch leaderboard" }`.

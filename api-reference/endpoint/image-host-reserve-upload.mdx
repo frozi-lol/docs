@@ -4,7 +4,7 @@ openapi: "POST /image-host/files/url"
 keywords: ["image host", "upload", "presigned URL", "large files"]
 ---
 
-Starts a two-step upload: checks the owner's limits, reserves the file and returns a URL to send the file to. Requires permission **`image_host.upload`**.
+Starts a two-step upload: checks the owner's limits, reserves the file and returns a URL to send the file to. Requires the `image_host.upload` permission.
 
 Use this flow for files over 20 MB. It takes files up to the owner's plan limit, because the file goes straight to storage instead of through the API. For smaller files, [Upload a file](/api-reference/endpoint/image-host-upload) needs only one request.
 
