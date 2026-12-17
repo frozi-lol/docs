@@ -183,3 +183,24 @@ html.dark .code-block-background {
 #content :not(pre) > code {
   border: 1px solid var(--frozi-border-strong);
 }
+
+/* Page header image: the frozi.lol light beam shader, rendered once to a still
+   image, with the page's icon in the middle. */
+#content .header-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  margin-bottom: 2rem;
+  border-radius: 1rem;
+  background: #010204 url("/images/header-background.webp") center / cover no-repeat;
+}
+
+#content .header-image img {
+  width: 46%;
+  max-width: 420px;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
