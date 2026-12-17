@@ -8,6 +8,8 @@ Lists the key owner's files, newest first. Requires permission **`image_host.rea
 
 Each page has up to `limit` files. To get the next page, send the response's `nextCursor` back as `cursor`. `nextCursor` is `null` on the last page.
 
+Each file's `link` is on the owner's [link domain](/image-host#pick-your-link-domain).
+
 ```bash
 curl "https://frozi.lol/api/image-host/files?limit=20" \
   -H "Authorization: Bearer <API_KEY>"

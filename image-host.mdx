@@ -2,10 +2,10 @@
 title: "Image Host"
 description: "Upload images and videos to frozi.lol and share them as short links."
 icon: image
-keywords: ["image host", "upload", "screenshots", "ShareX", "iShare", "Flameshot", "i.frozi.lol"]
+keywords: ["image host", "upload", "screenshots", "ShareX", "iShare", "Flameshot", "i.frozi.lol", "custom domain", "link domain"]
 ---
 
-The Image Host stores your images, GIFs and videos and gives each file a short link, like `https://i.frozi.lol/aB3dE6fG`. Links are unlisted: anyone with a link can open it, but search engines don't index it.
+The Image Host stores your images, GIFs and videos and gives each file a short link, like `https://i.frozi.lol/aB3dE6fG` or one on [your own domain](#custom-domains). Links are unlisted: anyone with a link can open it, but search engines don't index it.
 
 Open it in your dashboard under [Image Host](https://frozi.lol/dashboard/image-host). It has five tabs:
 
@@ -15,7 +15,7 @@ Open it in your dashboard under [Image Host](https://frozi.lol/dashboard/image-h
 | **Gallery** | Browse, open, rename and delete your files |
 | **Embed** | How your links look on Discord |
 | **Uploaders** | Config files for screenshot apps |
-| **Settings** | File page motion and deleting all files |
+| **Settings** | Link domain, file page motion and deleting all files |
 
 ## Before you upload
 
@@ -57,11 +57,75 @@ Each file has two addresses:
 - **File page**: `https://i.frozi.lol/<id>` shows the file with its name, size, dimensions, upload time and uploader. Share this link: it embeds on Discord and other apps.
 - **Download**: `https://i.frozi.lol/<id>/download` saves the file under its own name.
 
+If you picked another [link domain](#pick-your-link-domain), your links use it instead, like `https://example.com/<id>`. Every file still opens on `i.frozi.lol` too.
+
 The API also returns a `mediaUrl` for each file, which points to the file itself on `r2.frozi.lol`.
 
 A file page answers **File not found** when the file was deleted or the link is wrong. Files of banned, disabled or deleted accounts aren't shown.
 
 Changes to your embed or page settings show on your links within about a minute. Renaming or deleting a file updates its page right away.
+
+## Custom domains
+
+Share your files on your own domain, like `example.com/aB3dE6fG`, instead of `i.frozi.lol`.
+
+### Add a domain
+
+Adding a domain needs Premium. You can add up to 3 domains.
+
+<Steps>
+  <Step title="Add it in your dashboard">
+    Open **Dashboard → Settings → Domains** and add your domain. Choose what it opens:
+
+    | Option | Opens |
+    |--------|-------|
+    | **Profile** | Your profile |
+    | **Image Host** | Your uploads, as links like `example.com/aB3dE6fG` |
+  </Step>
+  <Step title="Point it to frozi.lol">
+    At your DNS provider, add a CNAME record that points to `cname.frozi.lol`.
+
+    | Domain | Record name |
+    |--------|-------------|
+    | `example.com` | `@` |
+    | `i.example.com` | `i` |
+  </Step>
+  <Step title="Wait until it's Live">
+    The domain shows **Pending** until it's ready with an HTTPS certificate, then **Live**.
+  </Step>
+</Steps>
+
+Each domain's **⋮** menu has:
+
+- **Check status** checks whether the domain is Live yet.
+- **Make public** or **Make private**, for Image Host domains only. See [Public domains](#public-domains).
+- **Remove** deletes the domain.
+
+Opening an Image Host domain without a file, like `https://example.com/`, takes you to `i.frozi.lol`. A domain only shows its owner's files, or anyone's files if it's public.
+
+### Public domains
+
+An Image Host domain can be **Public**. Anyone on frozi.lol can then pick it as their [link domain](#pick-your-link-domain), and their files open on it.
+
+Making a domain public needs Premium. Making it private is always allowed.
+
+<Warning>
+  Making a domain private moves everyone else back to `i.frozi.lol`, and the links they shared on it stop working. Removing a domain does the same for everyone who used it.
+</Warning>
+
+### Pick your link domain
+
+In **Image Host → Settings → Link domain**, pick the domain your links use. It's free for everyone. You can pick:
+
+- `i.frozi.lol`, marked **Official**. This is the default.
+- One of your own Image Host domains.
+- Someone else's public domain.
+
+Only **Live** domains can be picked.
+
+Your link domain is used for copied links, the gallery, the embed preview, the link you get after an upload, and `link` in API and uploader app responses.
+
+Changing it only affects new links. Every file always opens on `i.frozi.lol` too. Links you already shared on another domain keep working there, as long as that domain is still yours or public.
 
 ## Discord embed
 

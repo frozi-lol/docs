@@ -6,7 +6,7 @@ keywords: ["image host", "upload", "multipart", "ShareX"]
 
 Uploads one file to the key owner's Image Host in a single request. Requires permission **`image_host.upload`**.
 
-Send the file as `multipart/form-data` in a field named `file`. The extension of the file's name sets its type, and the file's contents must match it. The response is the new [file](/api-reference/endpoint/image-host-get-file), with status **201**. Share its `link`.
+Send the file as `multipart/form-data` in a field named `file`. The extension of the file's name sets its type, and the file's contents must match it. The response is the new [file](/api-reference/endpoint/image-host-get-file), with status **201**. Share its `link`, which is on the owner's [link domain](/image-host#pick-your-link-domain).
 
 ```bash
 curl -X POST https://frozi.lol/api/image-host/upload \

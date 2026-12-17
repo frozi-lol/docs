@@ -704,13 +704,13 @@
           "link": {
             "type": "string",
             "format": "uri",
-            "description": "The file page to share",
+            "description": "The file page to share, on the owner's link domain. `https://i.frozi.lol/<id>` by default.",
             "example": "https://i.frozi.lol/aB3dE6fG"
           },
           "mediaUrl": {
             "type": "string",
             "format": "uri",
-            "description": "The file itself",
+            "description": "The file itself, on `r2.frozi.lol`",
             "example": "https://r2.frozi.lol/image-host/aB3dE6fG.png"
           }
         }
