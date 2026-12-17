@@ -146,20 +146,18 @@ html.dark {
 
 /* ---------- Content ---------- */
 
-/* Page titles in the brand blue. */
 #header h1 {
-  letter-spacing: -0.025em;
   font-weight: 600;
-  color: rgb(var(--primary-dark)) !important;
 }
 
-html.dark #header h1 {
-  color: rgb(var(--primary-light)) !important;
-}
-
+/* Unbounded is wide already; undo the theme's tight tracking. */
+#header h1,
+#content h1,
 #content h2,
-#content h3 {
-  letter-spacing: -0.015em;
+#content h3,
+#content h4,
+[data-component-part="card-title"] {
+  letter-spacing: normal !important;
 }
 
 /* Cards: flat boxes with a hairline border, blue border on hover. */

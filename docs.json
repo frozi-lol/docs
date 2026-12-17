@@ -14,7 +14,13 @@
     }
   },
   "fonts": {
-    "family": "Inter"
+    "heading": {
+      "family": "Unbounded",
+      "weight": 600
+    },
+    "body": {
+      "family": "Inter"
+    }
   },
   "icons": {
     "library": "lucide"
