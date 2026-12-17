@@ -517,7 +517,7 @@
       "post": {
         "tags": ["Image Host"],
         "summary": "Finish an upload",
-        "description": "Finishes a two-step upload after the file was sent to its `uploadUrl`. Checks the stored file's contents and size, then returns the file. **Permission required:** `image_host.upload`.",
+        "description": "Finishes a two-step upload after the file was sent to its `uploadUrl`. Checks the stored file's contents and size, then returns the file. Safe to retry: a finished file is returned again and counted once. **Permission required:** `image_host.upload`.",
         "operationId": "completeImageHostUpload",
         "parameters": [
           {

@@ -63,6 +63,6 @@ An upload that is never finished is removed after 2 hours.
 | **400** | The body isn't a JSON object, a field is missing or empty, the type isn't supported, or the extension doesn't match the type |
 | **403** | The owner is banned, hasn't verified their email, has a free account less than 3 days old, or tried to upload a video without Premium |
 | **413** | The file is over the plan's limit, or there isn't enough storage left |
-| **429** | Too many uploads this hour. The `Retry-After` header says how many seconds to wait. |
+| **429** | Too many uploads this hour, or more than 5 requests in 10 seconds from your IP address. The `Retry-After` header says how many seconds to wait. |
 
 If the `PUT` fails, storage answers with its own XML error: **403** when the headers don't match or the URL has expired, **412** when the URL was already used.
