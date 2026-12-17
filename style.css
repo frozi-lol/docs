@@ -209,3 +209,8 @@ html.dark .code-block-background {
   width: 22%;
   max-width: none;
 }
+
+#content .header-image img.header-logo {
+  width: 64%;
+  max-width: none;
+}
