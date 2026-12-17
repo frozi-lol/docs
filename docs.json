@@ -47,6 +47,8 @@
             "group": "Image Host Endpoints",
             "pages": [
               "api-reference/endpoint/image-host-upload",
+              "api-reference/endpoint/image-host-reserve-upload",
+              "api-reference/endpoint/image-host-complete-upload",
               "api-reference/endpoint/image-host-list-files",
               "api-reference/endpoint/image-host-get-file",
               "api-reference/endpoint/image-host-rename-file",

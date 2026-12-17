@@ -440,6 +440,117 @@
           }
         }
       }
+    },
+    "/image-host/files/url": {
+      "post": {
+        "tags": ["Image Host"],
+        "summary": "Reserve an upload",
+        "description": "Starts a two-step upload for files up to the owner's plan limit. Reserves the file and returns a URL to `PUT` it to. **Permission required:** `image_host.upload`. Uses one of the owner's 60 uploads per hour.",
+        "operationId": "reserveImageHostUpload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fileName", "fileType", "fileSize"],
+                "properties": {
+                  "fileName": {
+                    "type": "string",
+                    "description": "The file's name. Its extension must match `fileType`. Names longer than 200 characters are cut.",
+                    "example": "clip.mp4"
+                  },
+                  "fileType": {
+                    "type": "string",
+                    "enum": [
+                      "image/jpeg",
+                      "image/png",
+                      "image/webp",
+                      "image/gif",
+                      "video/mp4",
+                      "video/quicktime",
+                      "video/webm"
+                    ],
+                    "description": "MIME type. Video types need a Premium or Image Host plan.",
+                    "example": "video/mp4"
+                  },
+                  "fileSize": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Size in bytes. Must match the bytes you send.",
+                    "example": 48213504
+                  },
+                  "width": {
+                    "type": "integer",
+                    "description": "Optional width in pixels. Invalid values are stored as null."
+                  },
+                  "height": {
+                    "type": "integer",
+                    "description": "Optional height in pixels. Invalid values are stored as null."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The reserved upload",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostUploadUrl" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/image-host/files/{id}/complete": {
+      "post": {
+        "tags": ["Image Host"],
+        "summary": "Finish an upload",
+        "description": "Finishes a two-step upload after the file was sent to its `uploadUrl`. Checks the stored file's contents and size, then returns the file. **Permission required:** `image_host.upload`.",
+        "operationId": "completeImageHostUpload",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The `id` returned by Reserve an upload.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{8}$",
+              "example": "aB3dE6fG"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The uploaded file",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostFile" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -615,6 +726,32 @@
           "nextCursor": {
             "type": ["string", "null"],
             "description": "Send as `cursor` to get the next page. Null on the last page."
+          }
+        }
+      },
+      "ImageHostUploadUrl": {
+        "type": "object",
+        "required": ["id", "uploadUrl", "uploadHeaders"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The file's id. Send it to Finish an upload.",
+            "example": "aB3dE6fG"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Signed URL to `PUT` the file to. Start within 5 minutes. Works once."
+          },
+          "uploadHeaders": {
+            "type": "object",
+            "description": "Send exactly these headers with the `PUT`, plus a `Content-Length` equal to `fileSize`.",
+            "additionalProperties": { "type": "string" },
+            "example": {
+              "Content-Type": "video/mp4",
+              "Cache-Control": "public, max-age=86400",
+              "If-None-Match": "*"
+            }
           }
         }
       },

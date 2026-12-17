@@ -16,7 +16,7 @@ curl -X POST https://frozi.lol/api/image-host/upload \
 
 ## Limits
 
-- Files up to **20 MB**, or the owner's plan limit if it's lower. Bigger files can only be uploaded from the dashboard.
+- Files up to **20 MB**, or the owner's plan limit if it's lower. For bigger files, use the two-step upload: [Reserve an upload](/api-reference/endpoint/image-host-reserve-upload).
 - **60 uploads per hour** per account. Dashboard uploads count toward the same limit.
 - The upload must fit in the owner's free storage.
 - Videos (`.mp4`, `.mov`, `.webm`) need a Premium or Image Host plan.
