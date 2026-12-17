@@ -228,3 +228,8 @@ html.dark .code-block-background {
   width: 54%;
   max-width: none;
 }
+
+/* Dashboard screenshots in guides. */
+#content img[src*="/images/screenshots/"] {
+  border-radius: 0.75rem;
+}
