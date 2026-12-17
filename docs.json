@@ -109,12 +109,8 @@
   "navbar": {
     "links": [
       {
-        "label": "Help",
-        "href": "https://discord.gg/ttURmxuR4T"
-      },
-      {
-        "label": "Developer Settings",
-        "href": "https://frozi.lol/dashboard/settings/developer"
+        "label": "Contact Support",
+        "href": "https://frozi.lol/support"
       }
     ],
     "primary": {
