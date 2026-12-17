@@ -204,3 +204,8 @@ html.dark .code-block-background {
   margin: 0;
   border-radius: 0;
 }
+
+#content .header-image img.header-icon {
+  width: 22%;
+  max-width: none;
+}
