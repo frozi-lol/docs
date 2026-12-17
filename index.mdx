@@ -1,35 +1,55 @@
 ---
-title: "Welcome"
-description: "Help and documentation for frozi.lol — profiles, dashboard, API, and more"
+title: "Introduction"
+description: "frozi.lol is a bio link and profile platform with an Image Host and a developer API."
 icon: hand
+keywords: ["frozi.lol", "docs", "help", "introduction"]
 ---
 
-## What’s in these docs
+These docs cover how to use frozi.lol and how to build on it with the API. To get started:
 
-- **Guides** — How to use frozi.lol (profiles, dashboard, links, the [Image Host](/image-host) and more). We’re adding guides over time; contributions are welcome.
-- **API reference** — For developers: [getting started](/api-reference/introduction), [API keys](/api-reference/api-keys), [authentication](/api-reference/authentication), and [endpoints](/api-reference/endpoint/leaderboard) for leaderboard, profile lookup and the Image Host.
+1. Sign in to your [dashboard](https://frozi.lol/dashboard).
+2. To use the API, create an [API key](/api-reference/api-keys) under **Settings → Developer**.
 
-## Contribute to the docs
+## Quickstart
 
-These docs are meant to cover the **whole app**, not only the API. If you want to add or improve a guide (e.g. how to set up a profile, use the dashboard, or manage links), we’d love your help.
+<Columns cols={2}>
+  <Card title="Image Host" icon="image" href="/image-host">
+    Upload images and videos and share them as short links.
+  </Card>
+  <Card title="API introduction" icon="code" href="/api-reference/introduction">
+    Base URL, permissions and what the API covers.
+  </Card>
+  <Card title="API keys" icon="key" href="/api-reference/api-keys">
+    Create and manage keys for the frozi.lol API.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/api-reference/authentication">
+    Send your API key with each request.
+  </Card>
+</Columns>
 
-<Card
-  title="Contribute"
-  icon="code-pull-request"
-  href="https://github.com/frozi-lol/docs"
->
-  Open the repo on GitHub to suggest changes or new guides. See CONTRIBUTING.md for how to run the docs locally and submit a PR.
-</Card>
+## Explore
 
-<Card
-  title="Run the docs locally"
-  icon="rectangle-terminal"
-  href="/development"
->
-  Preview your changes with the Mintlify CLI before submitting.
-</Card>
+<Columns cols={3}>
+  <Card title="Leaderboard" icon="trophy" href="/api-reference/endpoint/leaderboard">
+    Top profiles by view count.
+  </Card>
+  <Card title="Lookup" icon="search" href="/api-reference/endpoint/lookup-username">
+    Find a profile by username, UID or auth ID.
+  </Card>
+  <Card title="Image Host API" icon="upload" href="/api-reference/endpoint/image-host-upload">
+    Upload, list, rename and delete your files.
+  </Card>
+</Columns>
 
-## Need help?
+## Contribute
 
-- **Community** — [Discord](https://discord.gg/ttURmxuR4T)
-- **Site** — [frozi.lol](https://frozi.lol)
+<Columns cols={2}>
+  <Card title="GitHub" icon="git-pull-request" href="https://github.com/frozi-lol/docs">
+    Suggest changes or new guides. See CONTRIBUTING.md to get started.
+  </Card>
+  <Card title="Run the docs locally" icon="terminal" href="/development">
+    Preview your changes with the Mintlify CLI.
+  </Card>
+</Columns>
+
+Need help? Ask in the [Discord community](https://discord.gg/ttURmxuR4T).

@@ -7,20 +7,58 @@
     "light": "#4da6ff",
     "dark": "#0080ff"
   },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#000000"
+    }
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "styling": {
+    "eyebrows": "section",
+    "codeblocks": "system"
+  },
   "favicon": "/favicon.ico",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
+  },
   "navigation": {
     "tabs": [
       {
         "tab": "Guides",
         "groups": [
           {
-            "group": "Guides",
-            "pages": ["index", "image-host", "development"]
+            "group": "Get started",
+            "pages": [
+              "index"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "image-host"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "development"
+            ]
           }
-        ]
+        ],
+        "icon": "book-open"
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
             "group": "Overview",
@@ -31,11 +69,13 @@
             ]
           },
           {
-            "group": "Leaderboard Endpoints",
-            "pages": ["api-reference/endpoint/leaderboard"]
+            "group": "Leaderboard",
+            "pages": [
+              "api-reference/endpoint/leaderboard"
+            ]
           },
           {
-            "group": "Lookup Endpoints",
+            "group": "Lookup",
             "pages": [
               "api-reference/endpoint/lookup-username",
               "api-reference/endpoint/lookup-uid",
@@ -44,7 +84,7 @@
             ]
           },
           {
-            "group": "Image Host Endpoints",
+            "group": "Image Host",
             "pages": [
               "api-reference/endpoint/image-host-upload",
               "api-reference/endpoint/image-host-reserve-upload",
@@ -56,22 +96,21 @@
             ]
           },
           {
-            "group": "Error Responses",
-            "pages": ["api-reference/errors"]
+            "group": "Errors",
+            "pages": [
+              "api-reference/errors"
+            ]
           }
-        ]
+        ],
+        "icon": "square-terminal"
       }
     ]
-  },
-  "logo": {
-    "light": "/logo/light.png",
-    "dark": "/logo/dark.png"
   },
   "navbar": {
     "links": [
       {
-        "label": "Home",
-        "href": "https://frozi.lol"
+        "label": "Help",
+        "href": "https://discord.gg/ttURmxuR4T"
       },
       {
         "label": "Developer Settings",
@@ -102,8 +141,5 @@
       "discord": "https://discord.gg/ttURmxuR4T"
     }
   },
-  "description": "Need assistance? Start by browsing answers to frequently asked questions. Whether you're configuring an integration, managing user data, or exploring API capabilities — we’ve got your back.",
-  "appearance": {
-    "default": "system"
-  }
+  "description": "Need assistance? Start by browsing answers to frequently asked questions. Whether you're configuring an integration, managing user data, or exploring API capabilities — we’ve got your back."
 }

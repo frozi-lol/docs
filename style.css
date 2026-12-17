@@ -1,0 +1,186 @@
+/*
+ * frozi.lol brand layer for the Mintlify "maple" theme.
+ * Colours and sidebar mirror the frozi.lol app (app/globals.css, styles/dashboard.css):
+ *   primary #4da6ff, background #000, text #fafafa / #a3a3a3,
+ *   borders rgba(255,255,255,0.1 / 0.06).
+ */
+
+:root {
+  --sidebar-width: 17rem;
+
+  --frozi-text: #0a0a0a;
+  --frozi-text-secondary: #5c5c5c;
+  --frozi-border: rgba(0, 0, 0, 0.08);
+  --frozi-border-strong: rgba(0, 0, 0, 0.12);
+  --frozi-hover: rgba(0, 0, 0, 0.05);
+  --frozi-box: #fafafa;
+  --frozi-box-hover: #f5f5f5;
+}
+
+html.dark {
+  --frozi-text: #fafafa;
+  --frozi-text-secondary: #a3a3a3;
+  --frozi-border: rgba(255, 255, 255, 0.06);
+  --frozi-border-strong: rgba(255, 255, 255, 0.1);
+  --frozi-hover: rgba(255, 255, 255, 0.075);
+  --frozi-box: #080808;
+  --frozi-box-hover: #101010;
+}
+
+::selection {
+  background: rgba(77, 166, 255, 0.3);
+}
+
+/* No faux-bold on active links and tabs. */
+[class*="text-shadow"] {
+  text-shadow: none !important;
+}
+
+.nav-tabs,
+.nav-tabs-item {
+  font-weight: 500 !important;
+}
+
+/* ---------- Sidebar, styled like the frozi.lol dashboard ---------- */
+
+#sidebar {
+  border-color: var(--frozi-border);
+}
+
+#sidebar-content [data-component-part="scroll-area-viewport"] {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Logo row: the logo shrinks so the theme switch always fits. */
+#sidebar-content a:has(> .nav-logo) {
+  min-width: 0;
+  flex-shrink: 1;
+  margin-right: 12px;
+}
+
+#sidebar-content .nav-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 1.5rem;
+}
+
+#sidebar-content [data-switch="pill"] {
+  flex-shrink: 0;
+}
+
+#navigation-items {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 14px;
+}
+
+#navigation-items > ul:first-child {
+  margin-top: 1.25rem;
+}
+
+/* Space between groups. */
+#navigation-items > div + div {
+  margin-top: 1.25rem;
+}
+
+/* Group titles: small, muted. */
+#sidebar-content .sidebar-group-header {
+  padding-left: 10px;
+  margin-bottom: 4px;
+  color: var(--frozi-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#sidebar-content .sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Rows: flat, no rail, same padding everywhere. */
+#sidebar-content .sidebar-group li > a {
+  margin-left: 0 !important;
+  width: 100% !important;
+  border-left: 0 !important;
+  padding: 6px 10px !important;
+  gap: 10px;
+  border-radius: 0.75rem;
+  color: var(--frozi-text);
+  font-weight: 400;
+  background: transparent;
+  align-items: center;
+}
+
+#sidebar-content .sidebar-group li > a:hover {
+  background: var(--frozi-hover);
+  color: var(--frozi-text);
+}
+
+#sidebar-content .sidebar-group li > a svg {
+  background-color: var(--frozi-text-secondary) !important;
+}
+
+/* Active row: neutral highlight, blue icon, regular weight. */
+#sidebar-content .sidebar-group li[data-active] > a {
+  background: var(--frozi-hover) !important;
+  color: var(--frozi-text) !important;
+}
+
+#sidebar-content .sidebar-group li[data-active] > a svg {
+  background-color: rgb(var(--primary-light)) !important;
+}
+
+/* Navbar links shown at the bottom of the sidebar: same rows. */
+#sidebar li:not(.sidebar-group li) > a[target="_blank"] {
+  padding: 6px 10px;
+  border-radius: 0.75rem;
+  color: var(--frozi-text-secondary);
+}
+
+#sidebar li:not(.sidebar-group li) > a[target="_blank"]:hover {
+  background: var(--frozi-hover);
+  color: var(--frozi-text);
+}
+
+/* ---------- Content ---------- */
+
+#header h1 {
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+#content h2,
+#content h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Cards: flat boxes with a hairline border, blue border on hover. */
+#content .card {
+  background: var(--frozi-box);
+  border: 1px solid var(--frozi-border-strong);
+  box-shadow: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+#content .card:hover {
+  background: var(--frozi-box-hover);
+  border-color: rgba(77, 166, 255, 0.5) !important;
+}
+
+/* Code blocks: keep the original frame-vs-code contrast on the black page. */
+html.dark .code-group,
+html.dark .code-block {
+  background-color: #161616 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .code-block-background {
+  background-color: #0a0a0a !important;
+}
+
+/* Inline code: subtle box. */
+#content :not(pre) > code {
+  border: 1px solid var(--frozi-border-strong);
+}
