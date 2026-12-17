@@ -1,46 +1,51 @@
 ---
 title: "Run the docs locally"
-description: "Preview documentation changes locally before contributing"
+description: "Preview your changes to the docs before you open a pull request."
 icon: rocket
+keywords: ["contributing", "mintlify", "mint dev", "local preview"]
 ---
 
-Use this when you’re contributing to the docs: run the site locally to preview your changes before opening a PR.
+Contributing to the docs? Run the site on your computer to preview your changes before you open a pull request.
 
-<Info>
-  **Prerequisites:** Node.js 19+ and a clone of the [frozi-lol/docs](https://github.com/frozi-lol/docs) repo.
-</Info>
+You need Node.js 19 or newer and a clone of the [frozi-lol/docs](https://github.com/frozi-lol/docs) repo.
 
 <Steps>
   <Step title="Install the Mintlify CLI">
-
-```bash
-npm i -g mint
-```
-
+    ```bash
+    npm i -g mint
+    ```
   </Step>
   <Step title="Start the preview">
+    From the repo root, where `docs.json` is, run:
 
-From the repo root (where `docs.json` is), run:
+    ```bash
+    mint dev
+    ```
 
-```bash
-mint dev
-```
-
-Open **http://localhost:3000** to view the docs. Edits refresh automatically.
-
+    Open `http://localhost:3000` to view the docs. Pages refresh when you save a file.
   </Step>
 </Steps>
 
-## Optional
+## Useful commands
 
-- **Different port** — `mint dev --port 3333`
-- **Check links** — `mint broken-links`
-- **Update CLI** — `npm mint update`
+| Command | What it does |
+|---------|--------------|
+| `mint dev --port 3333` | Runs the preview on another port |
+| `mint broken-links` | Checks the docs for broken links |
+| `mint update` | Updates the CLI |
 
 ## Troubleshooting
 
-- **Port in use** — Mintlify will try the next available port.
-- **Strange errors** — Delete `~/.mintlify` and run `mint dev` again.
-- **Node / sharp issues** — Use Node 19+ and reinstall: `npm remove -g mint` then `npm i -g mint`.
+### The port is already in use
 
-See the repo [README](https://github.com/frozi-lol/docs) and [CONTRIBUTING](https://github.com/frozi-lol/docs/blob/main/CONTRIBUTING.md) for full contribution steps.
+Mintlify picks the next free port on its own. Check the terminal for the address.
+
+### The preview shows strange errors
+
+Delete the `~/.mintlify` folder and run `mint dev` again.
+
+### Errors mention Node or sharp
+
+Use Node.js 19 or newer, then reinstall the CLI with `npm remove -g mint` and `npm i -g mint`.
+
+For the full contribution steps, see [CONTRIBUTING.md](https://github.com/frozi-lol/docs/blob/main/CONTRIBUTING.md).

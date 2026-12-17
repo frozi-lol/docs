@@ -1,6 +1,14 @@
 ---
 title: "Profile by UID"
 openapi: "GET /lookup/uid/{uid}"
+keywords: ["lookup", "profile", "uid"]
 ---
 
-Returns a **SimplifiedProfile** by numeric profile ID (UID). Requires permission **`api.lookup`**. Path parameter `uid` is a string of digits (e.g. `"12345"`).
+Returns a profile by its numeric profile ID (UID). Requires the `api.lookup` permission.
+
+The `uid` in the path is a string of digits, like `12345`.
+
+```bash
+curl https://frozi.lol/api/lookup/uid/12345 \
+  -H "Authorization: Bearer <API_KEY>"
+```

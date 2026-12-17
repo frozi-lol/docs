@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "frozi.lol API",
-    "description": "REST API for frozi.lol. Access profile data, leaderboard, profile-related content (e.g. links) and your Image Host files. All endpoints require a valid API key.",
+    "description": "REST API for frozi.lol. Access profile data, leaderboard, profile links and your own Image Host files. All endpoints require a valid API key.",
     "version": "1.0.0"
   },
   "servers": [
@@ -35,7 +35,7 @@
       "get": {
         "tags": ["Leaderboard"],
         "summary": "Get leaderboard",
-        "description": "Returns top profiles by view count. **Permission required:** `api.leaderboard`. Data may be cached (e.g. Redis).",
+        "description": "Returns the top profiles by view count. **Permission required:** `api.leaderboard`. Results may be cached.",
         "operationId": "getLeaderboard",
         "parameters": [
           {
@@ -116,7 +116,7 @@
           {
             "name": "uid",
             "in": "path",
-            "description": "Numeric profile ID (e.g. 12345)",
+            "description": "Numeric profile ID, like 12345",
             "required": true,
             "schema": { "type": "string", "pattern": "^[0-9]+$" }
           }
@@ -584,7 +584,7 @@
           "followersCount": {
             "type": "number",
             "nullable": true,
-            "description": "Null if profile has 'show followers count' disabled"
+            "description": "Null when the profile hides its followers count"
           },
           "createdAt": { "type": "string", "format": "date-time" }
         }
@@ -594,7 +594,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "Only 'verified' or 'team' are included"
+            "description": "Only the 'verified' and 'team' badges are included"
           }
         }
       },
@@ -614,7 +614,7 @@
               "pfp": {
                 "type": "string",
                 "nullable": true,
-                "description": "Null if default avatar"
+                "description": "Null when the profile uses the default avatar"
               }
             }
           }

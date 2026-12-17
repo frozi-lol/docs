@@ -1,44 +1,39 @@
 ---
 title: "Authentication"
-description: "How to authenticate with the frozi.lol API using API keys"
+description: "Send your API key with each request and check which permissions it needs."
 icon: user
 ---
 
-## Overview
+Every request to the API needs a valid [API key](/api-reference/api-keys). The key's permissions decide which endpoints it can call.
 
-Every request to the **public API** (leaderboard, lookup, Image Host) must include a valid API key. Keys are managed in your dashboard under **Settings → Developer** and assigned **permissions** that control which endpoints you can call.
+## Send your API key
 
-## Sending the API key
+Add your key to the `Authorization` header as a bearer token:
 
-Send your API key in the `Authorization` header:
-
-| Header | Example |
-|--------|--------|
-| `Authorization: Bearer <API_KEY>` | `Authorization: Bearer 3Zg5m...` |
+```bash
+curl https://frozi.lol/api/leaderboard \
+  -H "Authorization: Bearer <API_KEY>"
+```
 
 <Warning>
-  Keep your API key secret. Do not expose it in client-side code or public repositories.
+  Keep your API key secret. Don't put it in client-side code or public repositories.
 </Warning>
 
 ## Permissions
 
-Keys are assigned permissions when you create or request them. The API expects:
+You give a key its permissions when you create or request it. A key can have several.
 
-| Permission | Dashboard label | Use |
-|------------|-----------------|-----|
-| `api.leaderboard` | Leaderboard Endpoints | Leaderboard endpoint only — `GET /api/leaderboard` |
-| `api.lookup` | Profile Lookup Endpoints | All lookup-related endpoints: profile by username/UID/authId, and profile links |
+| Permission | Dashboard label | Endpoints |
+|------------|-----------------|-----------|
+| `api.leaderboard` | Leaderboard Endpoints | [Leaderboard](/api-reference/endpoint/leaderboard) |
+| `api.lookup` | Profile Lookup Endpoints | [Profile by username](/api-reference/endpoint/lookup-username), [by UID](/api-reference/endpoint/lookup-uid), [by auth ID](/api-reference/endpoint/lookup-auth-id) and [profile links](/api-reference/endpoint/lookup-links) |
 | `image_host.upload` | Upload Image Host Files | [Upload a file](/api-reference/endpoint/image-host-upload), [reserve an upload](/api-reference/endpoint/image-host-reserve-upload) and [finish an upload](/api-reference/endpoint/image-host-complete-upload) |
 | `image_host.read` | View Image Host Files | [List files](/api-reference/endpoint/image-host-list-files) and [get a file](/api-reference/endpoint/image-host-get-file) |
 | `image_host.update` | Edit Image Host Files | [Rename a file](/api-reference/endpoint/image-host-rename-file) |
 | `image_host.delete` | Delete Image Host Files | [Delete a file](/api-reference/endpoint/image-host-delete-file) |
 
-- A key gets **403 Forbidden** on any endpoint whose permission it doesn't have.
-- You can pick several permissions for one key if your app needs them.
-- `api.leaderboard` and `api.lookup` are reviewed by our team first. Image Host permissions work right away. See [API keys](/api-reference/api-keys).
+A key gets **403** on any endpoint whose permission it doesn't have. `api.leaderboard` and `api.lookup` are reviewed by our team first, while Image Host permissions work right away.
 
 ## Image Host keys
 
-Image Host endpoints always act on the files of the key's owner. A key can't read or change anyone else's files.
-
-Image Host endpoints refuse keys whose owner is banned, with **403**.
+Image Host endpoints always act on the files of the key's owner. A key can't read or change anyone else's files. If the owner is banned, Image Host endpoints refuse the key with **403**.

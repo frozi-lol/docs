@@ -1,0 +1,43 @@
+---
+title: "Uploader apps"
+description: "Upload screenshots straight to your Image Host with ShareX, iShare or Flameshot."
+icon: monitor-up
+keywords: ["image host", "ShareX", "iShare", "Flameshot", "sxcu", "screenshots", "uploader"]
+---
+
+Connect a screenshot app to your Image Host, take a screenshot and get its link right away. The **Uploaders** tab in [Image Host](https://frozi.lol/dashboard/image-host) has a config file for each supported app.
+
+## Supported apps
+
+| App | System | File | Setup |
+|-----|--------|------|-------|
+| ShareX | Windows | `frozi-image-host.sxcu` | Open the file to add it to ShareX. |
+| iShare | macOS | `frozi-image-host.iscu` | Open the file to add it to iShare 2.0 or newer. |
+| Flameshot | Linux | `frozi-image-host.sh` | Run the script with bash from a keyboard shortcut. It needs curl, and wl-copy or xclip to copy links. |
+
+Uploader apps take files up to **20 MB**, or your plan's limit if it's lower. Their uploads count toward your 60 uploads per hour. See [Plans](/image-host#plans).
+
+## How config keys work
+
+Each download creates an API key for that app, which can only upload files. These keys don't count toward your [3 API keys](/api-reference/api-keys), and you can see them in **Settings → Developer**.
+
+Downloading a config again replaces the app's key, so the config you downloaded before stops working right away.
+
+<Warning>
+  Keep config files private. They contain your API key.
+</Warning>
+
+## Other apps
+
+Any app that can send a multipart form upload works. Use these settings:
+
+| Setting | Value |
+|---------|-------|
+| Method | `POST` |
+| URL | `https://frozi.lol/api/image-host/upload` |
+| Header | `Authorization: Bearer <API_KEY>` |
+| File field name | `file` |
+| Link in response | `link` |
+| Error in response | `error` |
+
+Create a key with the **Upload Image Host Files** permission in **Settings → Developer**. See [Upload a file](/api-reference/endpoint/image-host-upload) for the full request.
