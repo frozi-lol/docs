@@ -6,7 +6,7 @@ icon: bug
 
 ## Error response format
 
-For all documented API routes, error responses use a JSON body with a single **`error`** field:
+For all documented API routes, error responses use a JSON body with an **`error`** field:
 
 ```json
 {
@@ -14,17 +14,48 @@ For all documented API routes, error responses use a JSON body with a single **`
 }
 ```
 
+When the API key itself is refused, the body also has a **`code`** that says why:
+
+```json
+{
+  "error": "API key lacks the \"image_host.read\" permission",
+  "code": "INSUFFICIENT_PERMISSIONS"
+}
+```
+
 ## HTTP status codes
 
 | Code | Meaning |
 |------|--------|
-| **400** | Bad request — invalid parameters (e.g. invalid username, UID, or auth ID) |
-| **401** | Unauthorized — missing or invalid API key |
-| **403** | Forbidden — key valid but missing required permission (`api.leaderboard` or `api.lookup`) |
-| **404** | Not found — user or resource not found (e.g. profile by username/UID/authId) |
-| **429** | Rate limit exceeded — too many requests (per IP or per key) |
+| **400** | Bad request — invalid parameters (e.g. invalid username, UID, auth ID or cursor, a missing file, or an unsupported file type) |
+| **401** | Unauthorized — missing, invalid, disabled or expired API key |
+| **403** | Forbidden — key valid but missing the endpoint's permission, or the action isn't allowed for the key's owner (e.g. Image Host uploads from an unverified email) |
+| **404** | Not found — user or resource not found (e.g. profile by username/UID/authId, or an Image Host file) |
+| **413** | Payload too large — the file is over the size limit, or there isn't enough Image Host storage left |
+| **429** | Rate limit exceeded — too many requests (per IP, per key, or per account for uploads) |
 | **500** | Internal server error — e.g. failed to fetch leaderboard or other server failure |
 | **502** | Bad gateway — upstream error |
-| **503** | Service unavailable |
+| **503** | Service unavailable — e.g. the API key couldn't be checked; try again later |
 
 Always check the `error` field in the response body for a human-readable description of what went wrong.
+
+## API key errors
+
+| `code` | Status | `error` |
+|--------|--------|---------|
+| `INSUFFICIENT_PERMISSIONS` or `FORBIDDEN` | 403 | `API key lacks the "<permission>" permission` |
+| `RATE_LIMITED` | 429 | `API key rate limit exceeded` |
+| `USAGE_EXCEEDED` | 429 | `API key has no requests left` |
+| `DISABLED` | 401 | `API key is disabled` |
+| `EXPIRED` | 401 | `API key has expired` |
+| Any other | 401 | `Invalid API key` |
+
+## Rate limits
+
+On Image Host endpoints, a **429** from the per-IP or upload limit says in `error` when to try again, and its `Retry-After` header gives the seconds to wait. A key's own limit answers with the code `RATE_LIMITED` instead.
+
+| Limit | Applies to |
+|-------|-----------|
+| 5 requests per 10 seconds per IP address | Image Host endpoints |
+| 10 requests per second per key | Keys created right away in the dashboard. Reviewed keys get their limit when approved. |
+| 60 uploads per hour per account | [Upload a file](/api-reference/endpoint/image-host-upload), together with dashboard uploads |

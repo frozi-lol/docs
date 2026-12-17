@@ -1,0 +1,153 @@
+---
+title: "Image Host"
+description: "Upload images and videos to frozi.lol and share them as short links."
+icon: image
+keywords: ["image host", "upload", "screenshots", "ShareX", "iShare", "Flameshot", "i.frozi.lol"]
+---
+
+The Image Host stores your images, GIFs and videos and gives each file a short link, like `https://i.frozi.lol/aB3dE6fG`. Links are unlisted: anyone with a link can open it, but search engines don't index it.
+
+Open it in your dashboard under [Image Host](https://frozi.lol/dashboard/image-host). It has five tabs:
+
+| Tab | What it does |
+|-----|--------------|
+| **Overview** | Your storage, uploads and file stats |
+| **Gallery** | Browse, open, rename and delete your files |
+| **Embed** | How your links look on Discord |
+| **Uploaders** | Config files for screenshot apps |
+| **Settings** | File page motion and deleting all files |
+
+## Before you upload
+
+- Verify your email address.
+- Free accounts can upload 3 days after signing up. Premium and Image Host accounts can upload right away.
+
+## Plans
+
+Your plan sets your storage, the largest file you can upload and whether you can upload videos.
+
+| Plan | Storage | Largest file | Videos |
+|------|---------|--------------|--------|
+| Free | 500 MB | 10 MB | No |
+| Premium | 5 GB | 50 MB | Yes |
+| Image Host | 100 GB | 100 MB | Yes |
+
+If you own more than one plan, you get the highest one. Limits don't add up. The Image Host plan is a one-time purchase in the [shop](https://frozi.lol/shop).
+
+Every plan can upload **60 files per hour**. Uploads from the dashboard and from the API count toward the same limit.
+
+<Note>
+  Uploads through the API, including uploader apps, take files up to **20 MB**, or your plan's limit if it's lower. Upload bigger files from the dashboard.
+</Note>
+
+## Supported file types
+
+| Kind | Extensions |
+|------|------------|
+| Images | `.jpg`, `.jpeg`, `.png`, `.webp` |
+| GIFs | `.gif` |
+| Videos (Premium and Image Host) | `.mp4`, `.mov`, `.webm` |
+
+SVG files aren't accepted. A file's contents must match its extension: a PNG renamed to `.jpg` is refused. MP4 and MOV share a format, so either works for the other.
+
+## How files are served
+
+Each file has two addresses:
+
+- **File page**: `https://i.frozi.lol/<id>` shows the file with its name, size, dimensions, upload time and uploader. Share this link: it embeds on Discord and other apps.
+- **Download**: `https://i.frozi.lol/<id>/download` saves the file under its own name.
+
+The API also returns a `mediaUrl` for each file, which points to the file itself on `r2.frozi.lol`.
+
+A file page answers **File not found** when the file was deleted or the link is wrong. Files of banned, disabled or deleted accounts aren't shown.
+
+Changes to your embed or page settings show on your links within about a minute. Renaming or deleting a file updates its page right away.
+
+## Discord embed
+
+The **Embed** tab sets how your links look when you share them on Discord. Empty fields are hidden.
+
+| Field | Limit | Default |
+|-------|-------|---------|
+| Title | 100 characters | `{file.name}` |
+| Description | 300 characters | `Uploaded on {file.date} and weighs {file.size}.` |
+| Author name | 100 characters | `@{user.username}` |
+| Author URL | 300 characters | `https://frozi.lol/{user.username}` |
+| Provider name | 100 characters | `frozi.lol` |
+| Provider URL | 300 characters | `https://frozi.lol` |
+| Colour | Hex code, like `#4da6ff` | `#4da6ff` |
+| Show timestamp | On or off | Off |
+
+Author URL and Provider URL must start with `http://` or `https://` and have no spaces. **Show timestamp** adds the upload time under the description.
+
+### Variables
+
+Put a variable in any text field and it's filled in for each file:
+
+| Variable | Value |
+|----------|-------|
+| `{file.name}` | File name |
+| `{file.size}` | File size |
+| `{file.type}` | File type, like `PNG` |
+| `{file.date}` | Upload date |
+| `{user.username}` | Your username |
+| `{user.name}` | Your display name |
+| `{storage.used}` | Storage used |
+| `{storage.files}` | Files uploaded |
+
+## File page settings
+
+The **Settings** tab sets how your images and GIFs move when someone hovers over them on the file page. Motion is a Premium feature.
+
+- **Sync with profile** uses your profile's tilt. Changes you save in Customize apply here too.
+- Turn sync off to set the tilt, invert it or add zoom just for your files.
+
+Videos get no tilt. Small screens and visitors who prefer reduced motion don't see it either.
+
+## Uploader apps
+
+The **Uploaders** tab has a config for each supported app. Take a screenshot and get its link right away.
+
+| App | System | File | Setup |
+|-----|--------|------|-------|
+| ShareX | Windows | `frozi-image-host.sxcu` | Open the file to add it to ShareX. |
+| iShare | macOS | `frozi-image-host.iscu` | Open the file to add it to iShare 2.0 or newer. |
+| Flameshot | Linux | `frozi-image-host.sh` | Run the script with bash from a keyboard shortcut. It needs curl, and wl-copy or xclip to copy links. |
+
+Each download creates an API key for that app, which can only upload files. These keys don't count toward your [3 API keys](/api-reference/api-keys). You see them in **Settings → Developer**.
+
+Downloading a config again replaces the app's key: the config you downloaded before stops working right away.
+
+<Warning>
+  Keep config files private. They contain your API key.
+</Warning>
+
+### Other apps
+
+Any app that can send a multipart form upload works. Use these settings:
+
+| Setting | Value |
+|---------|-------|
+| Method | `POST` |
+| URL | `https://frozi.lol/api/image-host/upload` |
+| Header | `Authorization: Bearer <API_KEY>` |
+| File field name | `file` |
+| Link in response | `link` |
+| Error in response | `error` |
+
+Create a key with the **Upload Image Host Files** permission in **Settings → Developer**. See [Upload a file](/api-reference/endpoint/image-host-upload).
+
+## Manage files
+
+In the **Gallery** tab, open a file's menu to open, download, rename or delete it.
+
+- **Rename** changes the name shown on the file page. The link and the extension stay the same.
+- **Delete** removes the file from storage. Its link stops working right away.
+
+To delete every file at once, open **Settings** and use **Delete all files** under **Danger Zone**.
+
+<Warning>
+  Deleting can't be undone. Links you already shared stop working.
+</Warning>
+
+You can also list, rename and delete files with the [Image Host API](/api-reference/endpoint/image-host-list-files).

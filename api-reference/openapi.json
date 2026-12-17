@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "frozi.lol API",
-    "description": "REST API for frozi.lol. Access profile data, leaderboard, and profile-related content (e.g. links). All endpoints require a valid API key.",
+    "description": "REST API for frozi.lol. Access profile data, leaderboard, profile-related content (e.g. links) and your Image Host files. All endpoints require a valid API key.",
     "version": "1.0.0"
   },
   "servers": [
@@ -24,6 +24,10 @@
     {
       "name": "Lookup",
       "description": "Profile and links lookup by username, UID, or auth ID"
+    },
+    {
+      "name": "Image Host",
+      "description": "Upload, list, rename and delete the API key owner's Image Host files"
     }
   ],
   "paths": {
@@ -208,6 +212,234 @@
           }
         }
       }
+    },
+    "/image-host/upload": {
+      "post": {
+        "tags": ["Image Host"],
+        "summary": "Upload a file",
+        "description": "Uploads one file to the key owner's Image Host, sent as multipart form data in a field named `file`. **Permission required:** `image_host.upload`. Takes files up to 20 MB, or the owner's plan limit if it's lower. Counts toward the owner's 60 uploads per hour.",
+        "operationId": "uploadImageHostFile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The file. Its name's extension sets its type: .jpg, .jpeg, .png, .webp, .gif, or .mp4, .mov and .webm on Premium and Image Host plans. The contents must match the extension."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The uploaded file",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostFile" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/image-host/files": {
+      "get": {
+        "tags": ["Image Host"],
+        "summary": "List files",
+        "description": "Lists the key owner's files, newest first. **Permission required:** `image_host.read`. Send `nextCursor` back as `cursor` to get the next page.",
+        "operationId": "listImageHostFiles",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Files per page (1–100). Default 50. Values outside the range are clamped.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The `nextCursor` of the previous page. Leave it out for the first page.",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of files",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostFileList" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/image-host/files/{id}": {
+      "get": {
+        "tags": ["Image Host"],
+        "summary": "Get a file",
+        "description": "Returns one of the key owner's files. **Permission required:** `image_host.read`.",
+        "operationId": "getImageHostFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The file's id: 8 letters and digits, the last part of its link.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{8}$",
+              "example": "aB3dE6fG"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostFile" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Image Host"],
+        "summary": "Rename a file",
+        "description": "Renames one of the key owner's files and returns the whole file. **Permission required:** `image_host.update`. Only `name` can change. The link and the extension stay the same.",
+        "operationId": "renameImageHostFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The file's id: 8 letters and digits, the last part of its link.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{8}$",
+              "example": "aB3dE6fG"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The new name. The file keeps its extension, so you can send the name with or without it. Names longer than 200 characters are cut.",
+                    "example": "holiday"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The renamed file",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImageHostFile" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Image Host"],
+        "summary": "Delete a file",
+        "description": "Deletes one of the key owner's files from storage. Its link stops working right away. **Permission required:** `image_host.delete`.",
+        "operationId": "deleteImageHostFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The file's id: 8 letters and digits, the last part of its link.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{8}$",
+              "example": "aB3dE6fG"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file was deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["success"],
+                  "properties": {
+                    "success": { "type": "boolean", "const": true }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -307,6 +539,85 @@
           }
         }
       },
+      "ImageHostFile": {
+        "type": "object",
+        "description": "A file on the Image Host.",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "size",
+          "width",
+          "height",
+          "createdAt",
+          "link",
+          "mediaUrl"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "8 letters and digits",
+            "example": "aB3dE6fG"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name shown on the file page",
+            "example": "screenshot.png"
+          },
+          "type": {
+            "type": "string",
+            "description": "MIME type",
+            "example": "image/png"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Size in bytes",
+            "example": 284512
+          },
+          "width": {
+            "type": ["integer", "null"],
+            "description": "Width in pixels. Null for videos and when it couldn't be read.",
+            "example": 1920
+          },
+          "height": {
+            "type": ["integer", "null"],
+            "description": "Height in pixels. Null for videos and when it couldn't be read.",
+            "example": 1080
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Upload time",
+            "example": "2026-12-16T14:30:00.123456+00:00"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "The file page to share",
+            "example": "https://i.frozi.lol/aB3dE6fG"
+          },
+          "mediaUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The file itself",
+            "example": "https://r2.frozi.lol/image-host/aB3dE6fG.png"
+          }
+        }
+      },
+      "ImageHostFileList": {
+        "type": "object",
+        "required": ["files", "nextCursor"],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ImageHostFile" }
+          },
+          "nextCursor": {
+            "type": ["string", "null"],
+            "description": "Send as `cursor` to get the next page. Null on the last page."
+          }
+        }
+      },
       "Error": {
         "type": "object",
         "required": ["error"],
@@ -314,6 +625,10 @@
           "error": {
             "type": "string",
             "description": "Human-readable error message"
+          },
+          "code": {
+            "type": "string",
+            "description": "Only on API key rejections: why the key was refused, such as `INSUFFICIENT_PERMISSIONS` or `RATE_LIMITED`."
           }
         }
       }

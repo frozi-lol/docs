@@ -1,0 +1,20 @@
+---
+title: "Delete a file"
+openapi: "DELETE /image-host/files/{id}"
+keywords: ["image host", "delete"]
+---
+
+Deletes one of the key owner's files from storage and returns `{ "success": true }`. Requires permission **`image_host.delete`**.
+
+The file's link and media URL stop working right away. This can't be undone.
+
+```bash
+curl -X DELETE https://frozi.lol/api/image-host/files/aB3dE6fG \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+A file that doesn't exist, belongs to someone else or hasn't finished uploading answers **404** with `{ "error": "File not found" }`.
+
+<Note>
+  The API deletes files one at a time. To delete every file at once, use **Delete all files** in Dashboard → Image Host → Settings.
+</Note>

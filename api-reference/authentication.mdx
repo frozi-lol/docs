@@ -6,11 +6,11 @@ icon: user
 
 ## Overview
 
-Every request to the **public API** (leaderboard, lookup, etc.) must include a valid API key. Keys are managed in your dashboard under **Settings → Developer** and assigned **permissions** that control which endpoints you can call.
+Every request to the **public API** (leaderboard, lookup, Image Host) must include a valid API key. Keys are managed in your dashboard under **Settings → Developer** and assigned **permissions** that control which endpoints you can call.
 
 ## Sending the API key
 
-Send your API key in the request using **one** of these headers:
+Send your API key in the `Authorization` header:
 
 | Header | Example |
 |--------|--------|
@@ -22,13 +22,23 @@ Send your API key in the request using **one** of these headers:
 
 ## Permissions
 
-Keys are assigned permissions when you request them. The API expects:
+Keys are assigned permissions when you create or request them. The API expects:
 
-| Permission | Use |
-|------------|-----|
-| `api.leaderboard` | Leaderboard endpoint only — `GET /api/leaderboard` |
-| `api.lookup` | All lookup-related endpoints: profile by username/UID/authId, and profile links |
+| Permission | Dashboard label | Use |
+|------------|-----------------|-----|
+| `api.leaderboard` | Leaderboard Endpoints | Leaderboard endpoint only — `GET /api/leaderboard` |
+| `api.lookup` | Profile Lookup Endpoints | All lookup-related endpoints: profile by username/UID/authId, and profile links |
+| `image_host.upload` | Upload Image Host Files | [Upload a file](/api-reference/endpoint/image-host-upload) |
+| `image_host.read` | View Image Host Files | [List files](/api-reference/endpoint/image-host-list-files) and [get a file](/api-reference/endpoint/image-host-get-file) |
+| `image_host.update` | Edit Image Host Files | [Rename a file](/api-reference/endpoint/image-host-rename-file) |
+| `image_host.delete` | Delete Image Host Files | [Delete a file](/api-reference/endpoint/image-host-delete-file) |
 
-- A key with only `api.leaderboard` can call the leaderboard endpoint but will receive **403 Forbidden** on lookup endpoints.
-- A key with only `api.lookup` can call all lookup endpoints but will receive **403** on the leaderboard.
-- You can request both permissions when creating a key if your app needs both.
+- A key gets **403 Forbidden** on any endpoint whose permission it doesn't have.
+- You can pick several permissions for one key if your app needs them.
+- `api.leaderboard` and `api.lookup` are reviewed by our team first. Image Host permissions work right away. See [API keys](/api-reference/api-keys).
+
+## Image Host keys
+
+Image Host endpoints always act on the files of the key's owner. A key can't read or change anyone else's files.
+
+Image Host endpoints refuse keys whose owner is banned, with **403**.

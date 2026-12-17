@@ -1,0 +1,16 @@
+---
+title: "List files"
+openapi: "GET /image-host/files"
+keywords: ["image host", "files", "pagination"]
+---
+
+Lists the key owner's files, newest first. Requires permission **`image_host.read`**.
+
+Each page has up to `limit` files. To get the next page, send the response's `nextCursor` back as `cursor`. `nextCursor` is `null` on the last page.
+
+```bash
+curl "https://frozi.lol/api/image-host/files?limit=20" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+A `cursor` the API didn't return answers **400** with `{ "error": "Invalid cursor" }`. Unfinished uploads aren't listed.

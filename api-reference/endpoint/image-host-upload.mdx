@@ -1,0 +1,35 @@
+---
+title: "Upload a file"
+openapi: "POST /image-host/upload"
+keywords: ["image host", "upload", "multipart", "ShareX"]
+---
+
+Uploads one file to the key owner's Image Host in a single request. Requires permission **`image_host.upload`**.
+
+Send the file as `multipart/form-data` in a field named `file`. The extension of the file's name sets its type, and the file's contents must match it. The response is the new [file](/api-reference/endpoint/image-host-get-file), with status **201**. Share its `link`.
+
+```bash
+curl -X POST https://frozi.lol/api/image-host/upload \
+  -H "Authorization: Bearer <API_KEY>" \
+  -F "file=@screenshot.png"
+```
+
+## Limits
+
+- Files up to **20 MB**, or the owner's plan limit if it's lower. Bigger files can only be uploaded from the dashboard.
+- **60 uploads per hour** per account. Dashboard uploads count toward the same limit.
+- The upload must fit in the owner's free storage.
+- Videos (`.mp4`, `.mov`, `.webm`) need a Premium or Image Host plan.
+
+See [Image Host](/image-host#plans) for each plan's storage and file size.
+
+## Errors
+
+| Status | When |
+|--------|------|
+| **400** | No `file` field, the file is empty, its type isn't supported, or its contents don't match its extension |
+| **403** | The owner is banned, hasn't verified their email, has a free account less than 3 days old, or tried to upload a video without Premium |
+| **413** | The file is over the API's or the plan's limit, or there isn't enough storage left |
+| **429** | Too many uploads this hour. The `Retry-After` header says how many seconds to wait. |
+
+Each error has a message in `error` that you can show to the user. See [Errors](/api-reference/errors) for key errors.
