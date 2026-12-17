@@ -15,7 +15,7 @@
         "groups": [
           {
             "group": "Guides",
-            "pages": ["index", "development"]
+            "pages": ["index", "image-host", "development"]
           }
         ]
       },
@@ -41,6 +41,18 @@
               "api-reference/endpoint/lookup-uid",
               "api-reference/endpoint/lookup-auth-id",
               "api-reference/endpoint/lookup-links"
+            ]
+          },
+          {
+            "group": "Image Host Endpoints",
+            "pages": [
+              "api-reference/endpoint/image-host-upload",
+              "api-reference/endpoint/image-host-reserve-upload",
+              "api-reference/endpoint/image-host-complete-upload",
+              "api-reference/endpoint/image-host-list-files",
+              "api-reference/endpoint/image-host-get-file",
+              "api-reference/endpoint/image-host-rename-file",
+              "api-reference/endpoint/image-host-delete-file"
             ]
           },
           {

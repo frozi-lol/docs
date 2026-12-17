@@ -1,57 +1,74 @@
 ---
 title: "API keys"
-description: "How to request and manage API keys for the frozi.lol API"
+description: "How to create and manage API keys for the frozi.lol API"
 icon: key
 ---
 
 ## Getting an API key
 
-API keys are requested from your frozi.lol dashboard under **Settings → Developer** and **approved by an admin**. Permissions and rate limits are set when your key is approved.
+API keys are created from your frozi.lol dashboard under **Settings → Developer**. What happens next depends on the permissions you pick:
+
+- **Image Host permissions** — the key is created right away.
+- **Leaderboard and lookup permissions** — your request is **reviewed by our team** first.
+
+If you pick any permission that needs a review, the whole key goes to review.
 
 ### Step 1: Open the Developer settings
 
 1. Sign in at [frozi.lol](https://frozi.lol).
 2. Open your [dashboard](https://frozi.lol/dashboard) and go to **Settings → [Developer](https://frozi.lol/dashboard/settings/developer)**.
 
-### Step 2: Request a key
+### Step 2: Create a key
 
-1. Click **Request API key** in the page header.
+1. Click **Create API Key** in the page header.
 2. In the modal, fill in:
-   - **Key name** (required)
-   - **Requested permissions** — select at least one:
-     - **Leaderboard** — for `GET /api/leaderboard`
-     - **Lookup** — for profile and links lookup endpoints
-   - **Description** — what you will use the API for
-   - **Project / site URL** and **Expected usage** (e.g. `~500 users`)
+   - **Key name** (required, only visible to you)
+   - **Permissions** — select at least one:
+     - **Upload Image Host Files** — `image_host.upload`
+     - **View Image Host Files** — `image_host.read`
+     - **Edit Image Host Files** — `image_host.update`
+     - **Delete Image Host Files** — `image_host.delete`
+     - **Profile Lookup Endpoints** — `api.lookup` (reviewed)
+     - **Leaderboard Endpoints** — `api.leaderboard` (reviewed)
+3. For reviewed permissions, also fill in:
+   - **Description** — what you will use the API for (at least 80 characters)
+   - **Project / site URL** and **Expected usage** (e.g. `~500 users`), both optional
 
-3. Submit the request. Your key will appear as **Pending** in the keys table until an admin approves it.
+### Step 3: Get your key
 
-### Step 3: After approval
+<Tabs>
+  <Tab title="Image Host permissions">
+    Click **Create key**. Your key is shown **once**. Copy it and store it securely. If you lose it, you can regenerate it.
+  </Tab>
+  <Tab title="Reviewed permissions">
+    Click **Send request**. Your key appears as **Pending** in the keys table until our team approves it. The **secret key** is then sent to you **once** by email. Store it securely; it cannot be shown again.
+  </Tab>
+</Tabs>
 
-- When an admin approves your request, the **secret key** is generated and sent to you **once** in an email. Store it securely; it cannot be shown again.
-- In the dashboard, the key appears as **Active**. You will see a key **identifier** (e.g. prefix/suffix) for reference — not the secret itself.
+In the dashboard, active keys show a key **identifier** (e.g. prefix/suffix) for reference — not the secret itself.
 
 You can then use the secret key in the `Authorization: Bearer <API_KEY>` header for your requests.
 
 ## Key management
 
 - The **Settings → Developer** page shows your total, active and pending keys.
-- You can have up to **3 API keys per profile**.
-- You can **edit the key name** or **delete a key** from the keys table.
-- Permissions and rate limits are set by the admin when approving the key.
+- You can have up to **3 API keys per profile**. Keys made by [uploader apps](/image-host#uploader-apps) don't count toward this limit.
+- You can **edit the key name** or **delete a key** from the keys table. A deleted key stops working right away.
+- You can **regenerate** an active key. You get a new key with the same permissions, and the current one stops working right away.
 
-<Info>
-  If you lose your secret key, you must create a new key request; the original secret cannot be retrieved.
-</Info>
+## Rate limits
+
+Keys created right away in the dashboard can send up to **10 requests per second**. For reviewed keys, rate limits are set when the key is approved. Some endpoints have their own limits on top, such as the Image Host's [60 uploads per hour](/api-reference/endpoint/image-host-upload#limits).
 
 ## Summary
 
 | Item | Details |
 |------|--------|
-| Where to request | Dashboard → Settings → Developer |
-| Approval | Keys are approved by an admin; you receive the secret once by email |
-| Max keys per profile | 3 |
+| Where to create | Dashboard → Settings → Developer |
+| Image Host permissions | Key created right away and shown once |
+| Leaderboard and lookup permissions | Reviewed by our team; you receive the secret once by email |
+| Max keys per profile | 3, not counting uploader app keys |
 | Editable | Name only (from Settings → Developer) |
-| Permissions / rate limits | Set by admin when approving the key |
+| Lost key | Regenerate it from the keys table |
 
 For how to send the key in requests and which permissions apply to which endpoints, see [Authentication](/api-reference/authentication).

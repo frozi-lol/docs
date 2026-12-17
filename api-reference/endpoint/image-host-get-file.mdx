@@ -1,0 +1,17 @@
+---
+title: "Get a file"
+openapi: "GET /image-host/files/{id}"
+keywords: ["image host", "file"]
+---
+
+Returns one of the key owner's files. Requires permission **`image_host.read`**.
+
+The `id` is the last part of the file's link: for `https://i.frozi.lol/aB3dE6fG`, it's `aB3dE6fG`.
+
+| Field | Description |
+|-------|-------------|
+| `link` | The file page to share. It embeds on Discord. |
+| `mediaUrl` | The file itself |
+| `width`, `height` | In pixels. `null` for videos and when they couldn't be read. |
+
+A file that doesn't exist, belongs to someone else or hasn't finished uploading answers **404** with `{ "error": "File not found" }`.

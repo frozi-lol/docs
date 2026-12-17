@@ -1,0 +1,21 @@
+---
+title: "Rename a file"
+openapi: "PATCH /image-host/files/{id}"
+keywords: ["image host", "rename"]
+---
+
+Renames one of the key owner's files and returns the whole file. Requires permission **`image_host.update`**.
+
+Only `name` can change. The file keeps its link and its extension: renaming `screenshot.png` to `holiday` or `holiday.png` gives `holiday.png`. Names longer than 200 characters are cut.
+
+```bash
+curl -X PATCH https://frozi.lol/api/image-host/files/aB3dE6fG \
+  -H "Authorization: Bearer <API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "holiday" }'
+```
+
+| Status | When |
+|--------|------|
+| **400** | No `name` in the body, `name` isn't a string, or the name is empty |
+| **404** | The file doesn't exist, belongs to someone else or hasn't finished uploading |

@@ -1,0 +1,24 @@
+---
+title: "Finish an upload"
+openapi: "POST /image-host/files/{id}/complete"
+keywords: ["image host", "upload", "complete"]
+---
+
+Finishes a [two-step upload](/api-reference/endpoint/image-host-reserve-upload) after you sent the file to its `uploadUrl`. Requires permission **`image_host.upload`**. No request body is needed.
+
+The file's first bytes and size are checked against the `fileType` and `fileSize` you reserved. If they match, the response is the [file](/api-reference/endpoint/image-host-get-file) with its `link`.
+
+It's safe to retry: calling it again for a finished file returns the same file, and the upload is only counted once. It doesn't use one of the owner's 60 uploads per hour, since [Reserve an upload](/api-reference/endpoint/image-host-reserve-upload) already did.
+
+```bash
+curl -X POST https://frozi.lol/api/image-host/files/aB3dE6fG/complete \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+## Errors
+
+| Status | When |
+|--------|------|
+| **400** | The file hasn't reached storage yet. Send it to `uploadUrl` and try again. |
+| **400** | The file's contents or size don't match what you reserved. The stored file is deleted: reserve a new upload. The refused reservation keeps its storage until it's removed after 2 hours. |
+| **404** | The id doesn't exist or belongs to someone else |
