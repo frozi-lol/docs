@@ -193,8 +193,22 @@ html.dark .code-block-background {
   width: 100%;
   aspect-ratio: 1200 / 630;
   margin-bottom: 2rem;
-  border-radius: 1rem;
+  position: relative;
+  isolation: isolate;
+}
+
+/* The background fades out toward every side, like the CTA box on the
+   frozi.lol landing page. It sits on its own layer so the icon stays solid. */
+#content .header-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: #010204 url("/images/header-background.webp") center / cover no-repeat;
+  mask-image:
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  mask-composite: intersect;
 }
 
 #content .header-image img {
