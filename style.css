@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap");
+
 /*
  * frozi.lol brand layer for the Mintlify "maple" theme.
  * Colours and sidebar mirror the frozi.lol app (app/globals.css, styles/dashboard.css):
@@ -146,17 +148,10 @@ html.dark {
 
 /* ---------- Content ---------- */
 
+/* Page titles in the app's title font. */
 #header h1 {
+  font-family: "Unbounded", sans-serif;
   font-weight: 600;
-}
-
-/* Unbounded is wide already; undo the theme's tight tracking. */
-#header h1,
-#content h1,
-#content h2,
-#content h3,
-#content h4,
-[data-component-part="card-title"] {
   letter-spacing: normal !important;
 }
 
