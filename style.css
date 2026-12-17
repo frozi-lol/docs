@@ -146,9 +146,15 @@ html.dark {
 
 /* ---------- Content ---------- */
 
+/* Page titles in the brand blue. */
 #header h1 {
   letter-spacing: -0.025em;
   font-weight: 600;
+  color: rgb(var(--primary-dark)) !important;
+}
+
+html.dark #header h1 {
+  color: rgb(var(--primary-light)) !important;
 }
 
 #content h2,
