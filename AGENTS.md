@@ -1,6 +1,6 @@
 # Agent guide
 
-How to write and change the frozi.lol docs. Read this before you edit a page. [CONTRIBUTING.md](CONTRIBUTING.md) has the same rules for people.
+How to write and change the frozi.lol docs. Read this before you edit a page. [CONTRIBUTING.md](https://github.com/frozi-lol/docs/blob/main/CONTRIBUTING.md) has the same rules for people.
 
 ## This repo is public
 
@@ -16,7 +16,7 @@ Anyone can read this repo, its history and its pull requests, and the docs site 
 
 | Path | What it holds |
 |------|---------------|
-| `index.mdx`, `image-host.mdx`, `development.mdx` | Guide pages |
+| `index.mdx`, `image-host.mdx`, `contribute.mdx` | Guide pages |
 | `image-host/` | One page per Image Host feature |
 | `api-reference/` | API overview pages, `endpoint/` pages and `openapi.json` |
 | `images/` | Header background, header icons, logo and screenshots |
