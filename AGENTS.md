@@ -1,6 +1,6 @@
 # Agent guide
 
-How to write and change the frozi.lol docs. Read this before you edit a page. [CONTRIBUTING.md](CONTRIBUTING.md) has the same rules for people.
+How to write and change the frozi.lol docs. Read this before you edit a page. [CONTRIBUTING.md](https://github.com/frozi-lol/docs/blob/main/CONTRIBUTING.md) has the same rules for people.
 
 ## This repo is public
 
