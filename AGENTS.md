@@ -55,7 +55,7 @@ Add every new page to `navigation` in `docs.json`, or it won't show in the sideb
 
 ## Header images
 
-Every guide and API overview page starts with a header image: a white icon on the frozi.lol shader background, with faded edges. Endpoint pages don't have one.
+Every guide and API overview page starts with a header image: an icon on the frozi.lol light beams, with faded edges. It follows the theme: a white icon on black in dark mode, a black icon on white in light mode. Endpoint pages don't have one.
 
 ```mdx
 <div className="header-image">
@@ -64,6 +64,8 @@ Every guide and API overview page starts with a header image: a white icon on th
 ```
 
 - The background, the size and the faded edges come from `style.css`. Don't add inline styles.
+- `header-background.webp` holds only the beams, on a transparent background. Keep it transparent so it works in both themes.
+- Icon files stay white. `style.css` turns them black in light mode.
 - The icon matches the page's `icon` in the frontmatter.
 - Icons in `images/icons/` are Lucide SVGs from `lucide-static`, with `stroke="#ffffff"` and `stroke-width="1.6"`. To add one, download it, set those two values and remove the `class` attribute.
 - The introduction page uses the white wordmark instead: `/images/header-logo.png` with `className="header-logo"`.
@@ -73,7 +75,7 @@ Every guide and API overview page starts with a header image: a white icon on th
 Add a screenshot only when the text can't show it well, like a table of settings or a preview of how something looks. Don't add one for something the text already explains.
 
 - **One UI card per image.** Crop to the one card or setting the section is about, not the whole dashboard.
-- **Same look as the header:** the card centred on `images/header-background.webp`, 2400 px wide, with edges faded to transparent (12% on the sides, 20% on the top and bottom). Save it as WebP in `images/screenshots/`.
+- **Same look as the header:** the card centred on `images/header-background.webp`, 2400 px wide, with edges faded to transparent (12% on the sides, 20% on the top and bottom). Keep everything around the card transparent, with no black fill, so it works in light and dark mode. Save it as WebP in `images/screenshots/`.
 - **Readable at page width.** Capture at 3x. Narrow wide tables before you capture them, and leave out large media, like an image inside an embed preview, so the text stays big enough to read.
 - **Example data only.** Use example domains, usernames and file names.
 - Place it right after the sentence it shows, with alt text that says what is in it:

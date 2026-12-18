@@ -198,13 +198,15 @@ html.dark .code-block-background {
 }
 
 /* The background fades out toward every side, like the CTA box on the
-   frozi.lol landing page. It sits on its own layer so the icon stays solid. */
+   frozi.lol landing page. It sits on its own layer so the icon stays solid.
+   The image is only the beams on a transparent background, so the page colour
+   shows through in both themes. */
 #content .header-image::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #010204 url("/images/header-background.webp") center / cover no-repeat;
+  background: url("/images/header-background.webp") center / cover no-repeat;
   mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
@@ -217,6 +219,11 @@ html.dark .code-block-background {
   height: auto;
   margin: 0;
   border-radius: 0;
+}
+
+/* Icons and the wordmark are white files. Turn them dark in light mode. */
+html:not(.dark) #content .header-image img {
+  filter: brightness(0);
 }
 
 #content .header-image img.header-icon {
