@@ -12,6 +12,22 @@ Thanks for helping improve the docs.
 
 Keep pull requests small. One topic per pull request, like "fix API keys steps" or "add a leaderboard example", is easiest to review.
 
+## Preview the docs on your computer
+
+You need Node.js 19 or newer.
+
+1. Install the Mintlify CLI with `npm i -g mint`.
+2. From the repo root, where `docs.json` is, run `mint dev`.
+3. Open `http://localhost:3000`. Pages refresh when you save a file.
+
+| Command | What it does |
+|---------|--------------|
+| `mint dev --port 3333` | Runs the preview on another port |
+| `mint broken-links` | Checks the docs for broken links |
+| `mint update` | Updates the CLI |
+
+If the port is in use, Mintlify picks the next free one: check the terminal for the address. If the preview shows strange errors, delete the `~/.mintlify` folder and run `mint dev` again. If errors mention Node or sharp, use Node.js 19 or newer and reinstall the CLI with `npm remove -g mint` and `npm i -g mint`.
+
 ## Writing style
 
 Keep every page consistent with the rest of the docs:

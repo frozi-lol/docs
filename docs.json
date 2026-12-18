@@ -52,9 +52,9 @@
             ]
           },
           {
-            "group": "Contributing",
+            "group": "Community",
             "pages": [
-              "development"
+              "contribute"
             ]
           }
         ],
@@ -130,6 +130,12 @@
       "vscode"
     ]
   },
+  "redirects": [
+    {
+      "source": "/development",
+      "destination": "/contribute"
+    }
+  ],
   "footer": {
     "socials": {
       "github": "https://github.com/frozi-lol/docs",
