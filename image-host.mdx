@@ -94,15 +94,37 @@ You can also list, rename, make private and delete files with the [Image Host AP
 
 ### Why can't I upload yet?
 
-Check that your email address is verified. Free accounts can also only upload once they're 3 days old.
+Your account may not be ready to upload yet. Check that:
 
-### Why was my file refused?
+- Your email address is verified.
+- On a Free plan, your account is at least 3 days old.
+- You haven't reached **60 uploads** in the last hour.
 
-The file type may not be supported, or its contents don't match its extension. Videos need a Premium or Image Host plan, and the file must fit in your plan's file size limit and free storage.
+Still stuck? [Contact support](https://frozi.lol/support).
+
+### My file was refused. What should I check?
+
+- The file type is in [Supported file types](#supported-file-types).
+- The contents match the extension. A PNG renamed to `.jpg` is refused.
+- Videos need a Premium or Image Host plan.
+- The file fits your plan's largest file and your free storage. See [Plans](#plans).
 
 ### Can I upload files bigger than 20 MB?
 
 Yes, up to your plan's limit. Upload them from the dashboard or with the API's [two-step upload](/api-reference/endpoint/image-host-reserve-upload). Uploader apps stop at 20 MB.
+
+### My link shows File not found. Why?
+
+Usually one of these:
+
+- The file was deleted.
+- The link is wrong. Check the 8 letters and digits at the end.
+- The file is [private](/image-host/private-files). It opens only for you, when you're signed in.
+- The account that uploaded it is banned, disabled or deleted.
+
+### I changed my embed but Discord shows the old one. Why?
+
+Changes take about a minute to show on your links. Wait, then send the link again. See [Embed and file page](/image-host/embed).
 
 ### Can I keep a file to myself?
 
