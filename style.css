@@ -238,11 +238,15 @@ html:not(.dark) #content .header-image img {
 
 /* ---------- FAQ accordions ---------- */
 
-/* Questions look like the sidebar rows: no box or lines, a soft rounded
-   highlight on hover, and a blue chevron while a question is open. The
-   answer lines up under the question text. The theme draws a line between
-   questions in the group's border colour, so that colour is transparent. */
+/* Each question is a box like the cards: same fill, hairline edge, corner
+   radius and blue edge on hover. The chevron turns blue while a question is
+   open, and the answer lines up under the question. The theme draws a line
+   between questions in the group's border colour, so that colour is
+   transparent and the edge is a box-shadow instead. */
 #content .accordion-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   border: 0;
   border-color: transparent;
   border-radius: 0;
@@ -252,20 +256,22 @@ html:not(.dark) #content .header-image img {
 
 #content .accordion-group > details {
   margin: 0 !important;
-  background: transparent !important;
-  border-radius: 0.75rem !important;
+  border-radius: 1rem !important;
+  background: var(--frozi-box) !important;
+  box-shadow: inset 0 0 0 1px var(--frozi-border-strong);
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+#content .accordion-group > details:hover {
+  background: var(--frozi-box-hover) !important;
+  box-shadow: inset 0 0 0 1px rgba(77, 166, 255, 0.5);
 }
 
 #content .accordion-group summary[data-component-part="accordion-button"] {
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 0.75rem !important;
-  background: transparent;
-  transition: background-color 0.15s;
-}
-
-#content .accordion-group summary[data-component-part="accordion-button"]:hover {
-  background: var(--frozi-hover) !important;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 1rem !important;
+  background: transparent !important;
 }
 
 #content .accordion-group [data-component-part="accordion-caret-right"] svg {
@@ -278,10 +284,10 @@ html:not(.dark) #content .header-image img {
 
 #content .accordion-group [data-component-part="accordion-title"] {
   color: var(--frozi-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 #content .accordion-group [data-component-part="accordion-content"] {
-  padding: 4px 10px 12px 36px;
+  padding: 0 24px 18px 52px;
   color: var(--frozi-text-secondary);
 }
