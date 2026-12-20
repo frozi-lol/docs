@@ -235,3 +235,53 @@ html:not(.dark) #content .header-image img {
   width: 54%;
   max-width: none;
 }
+
+/* ---------- FAQ accordions ---------- */
+
+/* Questions look like the sidebar rows: no box or lines, a soft rounded
+   highlight on hover, and a blue chevron while a question is open. The
+   answer lines up under the question text. The theme draws a line between
+   questions in the group's border colour, so that colour is transparent. */
+#content .accordion-group {
+  border: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+#content .accordion-group > details {
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0.75rem !important;
+}
+
+#content .accordion-group summary[data-component-part="accordion-button"] {
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 0.75rem !important;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+
+#content .accordion-group summary[data-component-part="accordion-button"]:hover {
+  background: var(--frozi-hover) !important;
+}
+
+#content .accordion-group [data-component-part="accordion-caret-right"] svg {
+  color: var(--frozi-text-secondary);
+}
+
+#content .accordion-group > details[open] [data-component-part="accordion-caret-right"] svg {
+  color: rgb(var(--primary-light));
+}
+
+#content .accordion-group [data-component-part="accordion-title"] {
+  color: var(--frozi-text);
+  font-weight: 500;
+}
+
+#content .accordion-group [data-component-part="accordion-content"] {
+  padding: 4px 10px 12px 36px;
+  color: var(--frozi-text-secondary);
+}

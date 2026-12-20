@@ -1,21 +1,24 @@
 ---
-title: "Rename a file"
+title: "Update a file"
 openapi: "PATCH /image-host/files/{id}"
-keywords: ["image host", "rename"]
+keywords: ["image host", "rename", "private", "public"]
 ---
 
-Renames one of the key owner's files and returns the whole file. Requires the `image_host.update` permission.
+Renames one of the key owner's files or makes it private or public, and returns the whole file. Requires the `image_host.update` permission.
 
-Only `name` can change. The file keeps its link and its extension: renaming `screenshot.png` to `holiday` or `holiday.png` gives `holiday.png`. Names longer than 200 characters are cut.
+Send `name`, `private` or both. At least one is required.
+
+- **`name`:** the file keeps its link and its extension. Renaming `screenshot.png` to `holiday` or `holiday.png` gives `holiday.png`. Names longer than 200 characters are cut.
+- **`private`:** `true` makes the file [private](/image-host/private-files), `false` makes it public. The `link` stays the same, but the file moves, so its `mediaUrl` changes. Use the `mediaUrl` in the response.
 
 ```bash
 curl -X PATCH https://frozi.lol/api/image-host/files/aB3dE6fG \
   -H "Authorization: Bearer <API_KEY>" \
   -H "Content-Type: application/json" \
-  -d '{ "name": "holiday" }'
+  -d '{ "name": "holiday", "private": true }'
 ```
 
 | Status | When |
 |--------|------|
-| **400** | No `name` in the body, `name` isn't a string, or the name is empty |
+| **400** | The body has neither `name` nor `private`, `name` isn't a string or is empty, or `private` isn't `true` or `false` |
 | **404** | The file doesn't exist, belongs to someone else or hasn't finished uploading |

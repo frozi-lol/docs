@@ -19,10 +19,10 @@ Open [Image Host](https://frozi.lol/dashboard/image-host) in your dashboard. It 
 | Tab | What it does |
 |-----|--------------|
 | **Overview** | Shows your storage, uploads and file stats. |
-| **Gallery** | Lets you browse, open, rename and delete your files. See [Manage files](#manage-files). |
+| **Gallery** | Lets you browse, open, rename, delete and make your files private. See [Manage files](#manage-files). |
 | **Embed** | Sets how your links look on Discord. See [Embed and file page](/image-host/embed). |
 | **Uploaders** | Has config files for screenshot apps. See [Uploader apps](/image-host/uploader-apps). |
-| **Settings** | Sets your [link domain](/image-host/custom-domains#pick-your-link-domain) and file page motion, and lets you delete all files. |
+| **Settings** | Sets your [link domain](/image-host/custom-domains#pick-your-link-domain), [private uploads](/image-host/private-files#make-every-upload-private) and file page motion, and lets you delete all files. |
 
 ## Before you upload
 
@@ -68,15 +68,18 @@ If you picked another [link domain](/image-host/custom-domains#pick-your-link-do
 
 The API also returns a `mediaUrl` for each file, which points to the file itself on `r2.frozi.lol`.
 
+A [private file](/image-host/private-files) opens only for you. Its `mediaUrl` changes while it's private.
+
 A file page shows **File not found** when the file was deleted or the link is wrong. Files of banned, disabled or deleted accounts aren't shown.
 
 Changes to your embed or file page settings show on your links within about a minute. Renaming or deleting a file updates its page right away.
 
 ## Manage files
 
-In the **Gallery** tab, open a file's menu to open, download, rename or delete it.
+In the **Gallery** tab, open a file's menu to open, download, rename, make private or delete it.
 
 - **Rename** changes the name shown on the file page. The link and the extension stay the same.
+- **Make Private** and **Make Public** set who can open the file. See [Private files](/image-host/private-files).
 - **Delete** removes the file from storage. Its link stops working right away.
 
 To delete every file at once, open **Settings** and use **Delete all files** under **Danger Zone**.
@@ -85,22 +88,24 @@ To delete every file at once, open **Settings** and use **Delete all files** und
   Deleting can't be undone. Links you already shared stop working.
 </Warning>
 
-You can also list, rename and delete files with the [Image Host API](/api-reference/endpoint/image-host-list-files).
+You can also list, rename, make private and delete files with the [Image Host API](/api-reference/endpoint/image-host-list-files).
 
 ## FAQ
 
-### Why can't I upload yet?
-
-Check that your email address is verified. Free accounts can also only upload once they're 3 days old.
-
-### Why was my file refused?
-
-The file type may not be supported, or its contents don't match its extension. Videos need a Premium or Image Host plan, and the file must fit in your plan's file size limit and free storage.
-
-### Can I upload files bigger than 20 MB?
-
-Yes, up to your plan's limit. Upload them from the dashboard or with the API's [two-step upload](/api-reference/endpoint/image-host-reserve-upload). Uploader apps stop at 20 MB.
-
-### Can I use my own domain?
-
-Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/image-host/custom-domains).
+<AccordionGroup>
+  <Accordion title="Why can't I upload yet?">
+    Check that your email address is verified. Free accounts can also only upload once they're 3 days old.
+  </Accordion>
+  <Accordion title="Why was my file refused?">
+    The file type may not be supported, or its contents don't match its extension. Videos need a Premium or Image Host plan, and the file must fit in your plan's file size limit and free storage.
+  </Accordion>
+  <Accordion title="Can I upload files bigger than 20 MB?">
+    Yes, up to your plan's limit. Upload them from the dashboard or with the API's [two-step upload](/api-reference/endpoint/image-host-reserve-upload). Uploader apps stop at 20 MB.
+  </Accordion>
+  <Accordion title="Can I keep a file to myself?">
+    Yes. Make it private and only you can open its link. See [Private files](/image-host/private-files).
+  </Accordion>
+  <Accordion title="Can I use my own domain?">
+    Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/image-host/custom-domains).
+  </Accordion>
+</AccordionGroup>

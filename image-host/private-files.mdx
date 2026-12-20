@@ -1,0 +1,53 @@
+---
+title: "Private files"
+description: "Keep files only you can open, and make every new upload private."
+icon: lock
+keywords: ["image host", "private", "public", "private uploads", "hide", "views"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/lock.svg" alt="" className="header-icon" noZoom />
+</div>
+
+A private file opens only for you. Anyone else who opens its link gets a **File not found** page, so you can keep files on your Image Host without sharing them.
+
+## Make a file private
+
+In the **Gallery** tab of [Image Host](https://frozi.lol/dashboard/image-host), open a file's menu and click **Make Private**. The file is private right away.
+
+A private file shows **Private** instead of its view count, and it doesn't collect views.
+
+## Make a file public again
+
+Open the file's menu and click **Make Public**, then confirm. Anyone with the link can open it again, and its old links work again.
+
+## Make every upload private
+
+Open **Settings** and turn on **Private uploads** under **Uploads**. Every new file then starts private, whether you upload it from the dashboard, an [uploader app](/image-host/uploader-apps) or the [API](/api-reference/endpoint/image-host-upload).
+
+After a dashboard upload, the toast says **Private link copied**. Files you uploaded before keep their setting. Turn the switch off to make new uploads public again.
+
+## What changes for a private file
+
+- **Link:** the file's link, like `https://i.frozi.lol/aB3dE6fG` or the same link on your [link domain](/image-host/custom-domains#pick-your-link-domain), stays the same. It opens on frozi.lol, and only when you're signed in. Everyone else gets a **File not found** page.
+- **Download link:** works only for you too.
+- **Media URL:** the direct link to the file on `r2.frozi.lol` stops working, because the file moves to a new address. Making the file public moves it back, and the old media URL works again.
+- **Embeds:** Discord and other apps show no preview, since the link doesn't open for them.
+
+<Note>
+  Making a file private doesn't remove copies that people already saved or apps already cached.
+</Note>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I share a private file with one person?">
+    No. A private file opens only for you. Make it public to share it.
+  </Accordion>
+  <Accordion title="Do private files count toward my storage?">
+    Yes. Private and public files use the same storage and the same upload limits. See [Plans](/image-host#plans).
+  </Accordion>
+  <Accordion title="Can I make a file private with the API?">
+    Yes. Send `private: true` to [Update a file](/api-reference/endpoint/image-host-rename-file). Every file the API returns has a `private` field.
+  </Accordion>
+</AccordionGroup>
