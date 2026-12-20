@@ -238,56 +238,45 @@ html:not(.dark) #content .header-image img {
 
 /* ---------- FAQ accordions ---------- */
 
-/* Each question is a box like the cards: same fill, hairline edge, corner
-   radius and blue edge on hover. The chevron turns blue while a question is
-   open, and the answer lines up under the question. The theme draws a line
-   between questions in the group's border colour, so that colour is
-   transparent and the edge is a box-shadow instead. */
+/* All questions share one box with the cards' fill, edge and corners, split
+   by hairlines. A row lightens on hover, and the answer lines up under the
+   question. The theme draws the lines between questions in the group's
+   border colour. */
 #content .accordion-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   border: 0;
-  border-color: transparent;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
+  border-color: var(--frozi-border-strong) !important;
+  border-radius: 1rem;
+  background: var(--frozi-box);
+  box-shadow: inset 0 0 0 1px var(--frozi-border-strong);
+  overflow: hidden;
 }
 
 #content .accordion-group > details {
   margin: 0 !important;
-  border-radius: 1rem !important;
-  background: var(--frozi-box) !important;
-  box-shadow: inset 0 0 0 1px var(--frozi-border-strong);
-  transition: box-shadow 0.2s, background-color 0.2s;
-}
-
-#content .accordion-group > details:hover {
-  background: var(--frozi-box-hover) !important;
-  box-shadow: inset 0 0 0 1px rgba(77, 166, 255, 0.5);
+  background: transparent !important;
 }
 
 #content .accordion-group summary[data-component-part="accordion-button"] {
   gap: 12px;
-  padding: 16px 24px;
-  border-radius: 1rem !important;
+  padding: 14px 20px;
   background: transparent !important;
+  transition: background-color 0.15s;
+}
+
+#content .accordion-group summary[data-component-part="accordion-button"]:hover {
+  background: var(--frozi-box-hover) !important;
 }
 
 #content .accordion-group [data-component-part="accordion-caret-right"] svg {
   color: var(--frozi-text-secondary);
 }
 
-#content .accordion-group > details[open] [data-component-part="accordion-caret-right"] svg {
-  color: rgb(var(--primary-light));
-}
-
 #content .accordion-group [data-component-part="accordion-title"] {
   color: var(--frozi-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 #content .accordion-group [data-component-part="accordion-content"] {
-  padding: 0 24px 18px 52px;
+  padding: 0 20px 16px 48px;
   color: var(--frozi-text-secondary);
 }
