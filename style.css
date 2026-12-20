@@ -240,14 +240,12 @@ html:not(.dark) #content .header-image img {
 
 /* All questions share one box with the cards' fill, edge and corners, split
    by hairlines. A row lightens on hover, and the answer lines up under the
-   question. The theme draws the lines between questions in the group's
-   border colour. */
+   question. The edge is a real border so a hovered row can't cover it, and
+   the theme draws the lines between questions in the same colour. */
 #content .accordion-group {
-  border: 0;
-  border-color: var(--frozi-border-strong) !important;
+  border: 1px solid var(--frozi-border-strong) !important;
   border-radius: 1rem;
   background: var(--frozi-box);
-  box-shadow: inset 0 0 0 1px var(--frozi-border-strong);
   overflow: hidden;
 }
 
