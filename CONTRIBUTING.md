@@ -39,7 +39,7 @@ Keep every page consistent with the rest of the docs:
 - **Steps** for anything done in order, **tables** for options and limits, bullet lists for everything else.
 - **Callouts** are rare. Use `<Warning>` for things that can't be undone or leak secrets, and `<Note>` or `<Tip>` only when a sentence would get lost in the text.
 - **No em dashes.** Use a period, a comma or a colon instead. Write "like" or "for example" instead of "e.g.".
-- **FAQ** goes at the end of a page, with each question as an `###` heading.
+- **FAQ** goes at the end of a page, in an `<AccordionGroup>`, with one `<Accordion>` per question and the question as its `title`.
 
 ## API reference
 

@@ -92,44 +92,40 @@ You can also list, rename, make private and delete files with the [Image Host AP
 
 ## FAQ
 
-### Why can't I upload yet?
+<AccordionGroup>
+  <Accordion title="Why can't I upload yet?">
+    Your account may not be ready to upload yet. Check that:
 
-Your account may not be ready to upload yet. Check that:
+    - Your email address is verified.
+    - On a Free plan, your account is at least 3 days old.
+    - You haven't reached **60 uploads** in the last hour.
 
-- Your email address is verified.
-- On a Free plan, your account is at least 3 days old.
-- You haven't reached **60 uploads** in the last hour.
+    Still stuck? [Contact support](https://frozi.lol/support).
+  </Accordion>
+  <Accordion title="My file was refused. What should I check?">
+    - The file type is in [Supported file types](#supported-file-types).
+    - The contents match the extension. A PNG renamed to `.jpg` is refused.
+    - Videos need a Premium or Image Host plan.
+    - The file fits your plan's largest file and your free storage. See [Plans](#plans).
+  </Accordion>
+  <Accordion title="Can I upload files bigger than 20 MB?">
+    Yes, up to your plan's limit. Upload them from the dashboard or with the API's [two-step upload](/api-reference/endpoint/image-host-reserve-upload). Uploader apps stop at 20 MB.
+  </Accordion>
+  <Accordion title="My link shows File not found. Why?">
+    Usually one of these:
 
-Still stuck? [Contact support](https://frozi.lol/support).
-
-### My file was refused. What should I check?
-
-- The file type is in [Supported file types](#supported-file-types).
-- The contents match the extension. A PNG renamed to `.jpg` is refused.
-- Videos need a Premium or Image Host plan.
-- The file fits your plan's largest file and your free storage. See [Plans](#plans).
-
-### Can I upload files bigger than 20 MB?
-
-Yes, up to your plan's limit. Upload them from the dashboard or with the API's [two-step upload](/api-reference/endpoint/image-host-reserve-upload). Uploader apps stop at 20 MB.
-
-### My link shows File not found. Why?
-
-Usually one of these:
-
-- The file was deleted.
-- The link is wrong. Check the 8 letters and digits at the end.
-- The file is [private](/image-host/private-files). It opens only for you, when you're signed in.
-- The account that uploaded it is banned, disabled or deleted.
-
-### I changed my embed but Discord shows the old one. Why?
-
-Changes take about a minute to show on your links. Wait, then send the link again. See [Embed and file page](/image-host/embed).
-
-### Can I keep a file to myself?
-
-Yes. Make it private and only you can open its link. See [Private files](/image-host/private-files).
-
-### Can I use my own domain?
-
-Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/image-host/custom-domains).
+    - The file was deleted.
+    - The link is wrong. Check the 8 letters and digits at the end.
+    - The file is [private](/image-host/private-files). It opens only for you, when you're signed in.
+    - The account that uploaded it is banned, disabled or deleted.
+  </Accordion>
+  <Accordion title="I changed my embed but Discord shows the old one. Why?">
+    Changes take about a minute to show on your links. Wait, then send the link again. See [Embed and file page](/image-host/embed).
+  </Accordion>
+  <Accordion title="Can I keep a file to myself?">
+    Yes. Make it private and only you can open its link. See [Private files](/image-host/private-files).
+  </Accordion>
+  <Accordion title="Can I use my own domain?">
+    Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/image-host/custom-domains).
+  </Accordion>
+</AccordionGroup>

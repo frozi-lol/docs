@@ -32,7 +32,7 @@ Add every new page to `navigation` in `docs.json`, or it won't show in the sideb
 - **Header image** right after the frontmatter, on guide and API overview pages. See [Header images](#header-images).
 - **Lead:** one or two sentences that say what the feature does. No "Overview" or "Introduction" heading.
 - **Sections** with `##` headings, in the order the reader needs them: set it up, use it, change it, limits.
-- **FAQ** at the end, with each question as an `###` heading.
+- **FAQ** at the end, in an `<AccordionGroup>`, with one `<Accordion>` per question and the question as its `title`.
 
 ## Wording and copy
 
