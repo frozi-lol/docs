@@ -238,35 +238,42 @@ html:not(.dark) #content .header-image img {
 
 /* ---------- FAQ accordions ---------- */
 
-/* All questions share one box with the cards' fill, edge and corners, split
-   by hairlines. A row lightens on hover, and the answer lines up under the
-   question. The edge is a real border so a hovered row can't cover it, and
-   the theme draws the lines between questions in the same colour. */
+/* Questions look like the sidebar rows: no box or lines, a soft rounded
+   highlight on hover, and a blue chevron while a question is open. The
+   answer lines up under the question text. The theme draws a line between
+   questions in the group's border colour, so that colour is transparent. */
 #content .accordion-group {
-  border: 1px solid var(--frozi-border-strong) !important;
-  border-radius: 1rem;
-  background: var(--frozi-box);
-  overflow: hidden;
+  border: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 #content .accordion-group > details {
   margin: 0 !important;
   background: transparent !important;
+  border-radius: 0.75rem !important;
 }
 
 #content .accordion-group summary[data-component-part="accordion-button"] {
-  gap: 12px;
-  padding: 14px 20px;
-  background: transparent !important;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 0.75rem !important;
+  background: transparent;
   transition: background-color 0.15s;
 }
 
 #content .accordion-group summary[data-component-part="accordion-button"]:hover {
-  background: var(--frozi-box-hover) !important;
+  background: var(--frozi-hover) !important;
 }
 
 #content .accordion-group [data-component-part="accordion-caret-right"] svg {
   color: var(--frozi-text-secondary);
+}
+
+#content .accordion-group > details[open] [data-component-part="accordion-caret-right"] svg {
+  color: rgb(var(--primary-light));
 }
 
 #content .accordion-group [data-component-part="accordion-title"] {
@@ -275,6 +282,6 @@ html:not(.dark) #content .header-image img {
 }
 
 #content .accordion-group [data-component-part="accordion-content"] {
-  padding: 0 20px 18px 48px;
+  padding: 4px 10px 12px 36px;
   color: var(--frozi-text-secondary);
 }
