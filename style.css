@@ -261,6 +261,12 @@ html:not(.dark) #content .header-image img {
   transition: background-color 0.15s;
 }
 
+/* An open question sits closer to its answer, and the answer ends with the
+   same space as the question starts with. */
+#content .accordion-group > details[open] summary[data-component-part="accordion-button"] {
+  padding-bottom: 4px;
+}
+
 #content .accordion-group summary[data-component-part="accordion-button"]:hover {
   background: var(--frozi-box-hover) !important;
 }
@@ -275,6 +281,6 @@ html:not(.dark) #content .header-image img {
 }
 
 #content .accordion-group [data-component-part="accordion-content"] {
-  padding: 0 20px 16px 48px;
+  padding: 0 20px 12px 48px;
   color: var(--frozi-text-secondary);
 }
