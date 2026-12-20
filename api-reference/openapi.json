@@ -344,8 +344,8 @@
       },
       "patch": {
         "tags": ["Image Host"],
-        "summary": "Rename a file",
-        "description": "Renames one of the key owner's files and returns the whole file. **Permission required:** `image_host.update`. Only `name` can change. The link and the extension stay the same.",
+        "summary": "Update a file",
+        "description": "Renames one of the key owner's files or makes it private or public, and returns the whole file. **Permission required:** `image_host.update`. Send `name`, `private` or both. The link stays the same. Changing `private` moves the file, so its `mediaUrl` changes.",
         "operationId": "renameImageHostFile",
         "parameters": [
           {
@@ -366,12 +366,18 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name"],
+                "description": "Send at least one field.",
+                "minProperties": 1,
                 "properties": {
                   "name": {
                     "type": "string",
                     "description": "The new name. The file keeps its extension, so you can send the name with or without it. Names longer than 200 characters are cut.",
                     "example": "holiday"
+                  },
+                  "private": {
+                    "type": "boolean",
+                    "description": "`true` makes the file private, so only the owner can open it. `false` makes it public. The file moves, so its `mediaUrl` changes.",
+                    "example": true
                   }
                 }
               }
@@ -380,7 +386,7 @@
         },
         "responses": {
           "200": {
-            "description": "The renamed file",
+            "description": "The updated file",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/ImageHostFile" }
@@ -662,7 +668,8 @@
           "height",
           "createdAt",
           "link",
-          "mediaUrl"
+          "mediaUrl",
+          "private"
         ],
         "properties": {
           "id": {
@@ -710,8 +717,13 @@
           "mediaUrl": {
             "type": "string",
             "format": "uri",
-            "description": "The file itself, on `r2.frozi.lol`",
+            "description": "The file itself, on `r2.frozi.lol`. It changes when the file is made private or public.",
             "example": "https://r2.frozi.lol/image-host/aB3dE6fG.png"
+          },
+          "private": {
+            "type": "boolean",
+            "description": "`true` when only the owner can open the file. Its link then answers 404 to everyone else.",
+            "example": false
           }
         }
       },

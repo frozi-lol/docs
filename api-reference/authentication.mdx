@@ -33,7 +33,7 @@ You give a key its permissions when you create or request it. A key can have sev
 | `api.lookup` | Profile Lookup Endpoints | [Profile by username](/api-reference/endpoint/lookup-username), [by UID](/api-reference/endpoint/lookup-uid), [by auth ID](/api-reference/endpoint/lookup-auth-id) and [profile links](/api-reference/endpoint/lookup-links) |
 | `image_host.upload` | Upload Image Host Files | [Upload a file](/api-reference/endpoint/image-host-upload), [reserve an upload](/api-reference/endpoint/image-host-reserve-upload) and [finish an upload](/api-reference/endpoint/image-host-complete-upload) |
 | `image_host.read` | View Image Host Files | [List files](/api-reference/endpoint/image-host-list-files) and [get a file](/api-reference/endpoint/image-host-get-file) |
-| `image_host.update` | Edit Image Host Files | [Rename a file](/api-reference/endpoint/image-host-rename-file) |
+| `image_host.update` | Edit Image Host Files | [Update a file](/api-reference/endpoint/image-host-rename-file) |
 | `image_host.delete` | Delete Image Host Files | [Delete a file](/api-reference/endpoint/image-host-delete-file) |
 
 A key gets **403** on any endpoint whose permission it doesn't have. `api.leaderboard` and `api.lookup` are reviewed by our team first, while Image Host permissions work right away.
