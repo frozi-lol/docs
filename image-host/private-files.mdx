@@ -41,19 +41,8 @@ After a dashboard upload, the toast says **Private link copied**. Files you uplo
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Someone says my link shows File not found. Why?">
-    The file is probably private, so it opens only for you. Open the file's menu in the [Gallery](https://frozi.lol/dashboard/image-host) and click **Make Public** to share it.
-
-    If the file isn't private, see "My link shows File not found" in the [Image Host FAQ](/image-host#faq).
-  </Accordion>
-  <Accordion title="My media URL stopped working. What happened?">
-    Making a file private moves it, so its old media URL stops working. Make the file public again and the old media URL works again. With the API, use the new `mediaUrl` from [Update a file](/api-reference/endpoint/image-host-rename-file).
-  </Accordion>
   <Accordion title="Can I share a private file with one person?">
     No. A private file opens only for you. Make it public to share it.
-  </Accordion>
-  <Accordion title="Why does my file show Private instead of views?">
-    Private files don't collect views. Views start counting again once you make the file public.
   </Accordion>
   <Accordion title="Do private files count toward my storage?">
     Yes. Private and public files use the same storage and the same upload limits. See [Plans](/image-host#plans).
