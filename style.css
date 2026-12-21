@@ -285,3 +285,38 @@ html:not(.dark) #content .header-image img {
   padding: 4px 10px 12px 36px;
   color: var(--frozi-text-secondary);
 }
+
+/* Badge icons in tables. */
+#content img.badge-icon {
+  display: inline-block;
+  width: 22px;
+  max-width: none;
+  height: 22px;
+  margin: 0 10px 0 0;
+  border-radius: 0;
+  vertical-align: middle;
+}
+
+/* Light mode: darken the bright badge colors, and turn white icons black. */
+html:not(.dark) #content img.badge-icon {
+  filter: brightness(0.82);
+}
+
+html:not(.dark) #content img.badge-icon.badge-white {
+  filter: brightness(0);
+}
+
+#content td:has(img.badge-icon) {
+  white-space: nowrap;
+}
+
+/* Progress badge tiers: the number sits under the icon. */
+#content img.badge-icon.badge-tier {
+  margin: 0 0 4px;
+}
+
+#content table:has(img.badge-tier) :is(th, td) {
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+}

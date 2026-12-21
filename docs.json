@@ -43,6 +43,12 @@
             ]
           },
           {
+            "group": "Profile",
+            "pages": [
+              "badges"
+            ]
+          },
+          {
             "group": "Image Host",
             "pages": [
               "image-host",
