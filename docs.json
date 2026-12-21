@@ -39,7 +39,12 @@
           {
             "group": "Get started",
             "pages": [
-              "index",
+              "index"
+            ]
+          },
+          {
+            "group": "Profile",
+            "pages": [
               "badges"
             ]
           },
