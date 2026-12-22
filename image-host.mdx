@@ -66,9 +66,9 @@ Each file has two addresses:
 
 If you picked another [link domain](/image-host/custom-domains#pick-your-link-domain), your links use it instead, like `https://example.com/<id>`. Every file still opens on `i.frozi.lol` too.
 
-The API also returns a `mediaUrl` for each file, which points to the file itself on `r2.frozi.lol`.
+The API also returns a `mediaUrl` for each file, which points to the file itself. For a public file, it's a permanent address on `r2.frozi.lol`.
 
-A [private file](/image-host/private-files) opens only for you. Its `mediaUrl` changes while it's private.
+The link of a [private file](/image-host/private-files) opens only for you. Its `mediaUrl` is a signed link that works for 15 minutes, until `mediaUrlExpiresAt`.
 
 A file page shows **File not found** when the file was deleted or the link is wrong. Files of banned, disabled or deleted accounts aren't shown.
 

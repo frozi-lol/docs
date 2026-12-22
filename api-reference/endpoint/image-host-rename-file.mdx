@@ -9,7 +9,7 @@ Renames one of the key owner's files or makes it private or public, and returns 
 Send `name`, `private` or both. At least one is required.
 
 - **`name`:** the file keeps its link and its extension. Renaming `screenshot.png` to `holiday` or `holiday.png` gives `holiday.png`. Names longer than 200 characters are cut.
-- **`private`:** `true` makes the file [private](/image-host/private-files), `false` makes it public. The `link` stays the same, but the file moves, so its `mediaUrl` changes. Use the `mediaUrl` in the response.
+- **`private`:** `true` makes the file [private](/image-host/private-files), `false` makes it public. The `link` stays the same, but the `mediaUrl` changes: a private file gets a signed one that expires, a public file gets a permanent one. Use the `mediaUrl` in the response.
 
 ```bash
 curl -X PATCH https://frozi.lol/api/image-host/files/aB3dE6fG \

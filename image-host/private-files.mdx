@@ -31,7 +31,7 @@ After a dashboard upload, the toast says **Private link copied**. Files you uplo
 
 - **Link:** the file's link, like `https://i.frozi.lol/aB3dE6fG` or the same link on your [link domain](/image-host/custom-domains#pick-your-link-domain), stays the same. It opens on frozi.lol, and only when you're signed in. Everyone else gets a **File not found** page.
 - **Download link:** works only for you too.
-- **Media URL:** the direct link to the file on `r2.frozi.lol` stops working, because the file moves to a new address. Making the file public moves it back, and the old media URL works again.
+- **Media URL:** the direct link on `r2.frozi.lol` stops working. The [API](/api-reference/endpoint/image-host-get-file) returns a signed link instead, which works for 15 minutes. Anyone who has it can open the file until then. Making the file public brings the old media URL back.
 - **Embeds:** Discord and other apps show no preview, since the link doesn't open for them.
 
 <Note>
@@ -42,7 +42,7 @@ After a dashboard upload, the toast says **Private link copied**. Files you uplo
 
 <AccordionGroup>
   <Accordion title="Can I share a private file with one person?">
-    No. A private file opens only for you. Make it public to share it.
+    No. The file's link opens only for you. Make the file public to share it.
   </Accordion>
   <Accordion title="Do private files count toward my storage?">
     Yes. Private and public files use the same storage and the same upload limits. See [Plans](/image-host#plans).

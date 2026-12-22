@@ -8,7 +8,7 @@ Lists the key owner's files, newest first. Requires the `image_host.read` permis
 
 Each page has up to `limit` files. To get the next page, send the response's `nextCursor` back as `cursor`. `nextCursor` is `null` on the last page.
 
-Each file's `link` is on the owner's [link domain](/image-host/custom-domains#pick-your-link-domain).
+Each file's `link` is on the owner's [link domain](/image-host/custom-domains#pick-your-link-domain). The `mediaUrl` of a private file expires. See [Get a file](/api-reference/endpoint/image-host-get-file) for the fields.
 
 ```bash
 curl "https://frozi.lol/api/image-host/files?limit=20" \
