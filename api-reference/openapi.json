@@ -345,7 +345,7 @@
       "patch": {
         "tags": ["Image Host"],
         "summary": "Update a file",
-        "description": "Renames one of the key owner's files or makes it private or public, and returns the whole file. **Permission required:** `image_host.update`. Send `name`, `private` or both. The link stays the same. Changing `private` moves the file, so its `mediaUrl` changes.",
+        "description": "Renames one of the key owner's files or makes it private or public, and returns the whole file. **Permission required:** `image_host.update`. Send `name`, `private` or both. The link stays the same. Changing `private` changes the `mediaUrl`: a private file gets a signed one that expires, a public file gets a permanent one.",
         "operationId": "renameImageHostFile",
         "parameters": [
           {
@@ -376,7 +376,7 @@
                   },
                   "private": {
                     "type": "boolean",
-                    "description": "`true` makes the file private, so only the owner can open it. `false` makes it public. The file moves, so its `mediaUrl` changes.",
+                    "description": "`true` makes the file private, so only the owner can open it. `false` makes it public. The `mediaUrl` changes, so use the one in the response.",
                     "example": true
                   }
                 }
@@ -669,6 +669,7 @@
           "createdAt",
           "link",
           "mediaUrl",
+          "mediaUrlExpiresAt",
           "private"
         ],
         "properties": {
@@ -717,8 +718,14 @@
           "mediaUrl": {
             "type": "string",
             "format": "uri",
-            "description": "The file itself, on `r2.frozi.lol`. It changes when the file is made private or public.",
+            "description": "The file itself. For a public file, a permanent address on `r2.frozi.lol`. For a private file, a signed URL that works for 15 minutes, new in every response. Anyone who has it can open the file until it expires.",
             "example": "https://r2.frozi.lol/image-host/aB3dE6fG.png"
+          },
+          "mediaUrlExpiresAt": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When the `mediaUrl` of a private file stops working. Null for a public file.",
+            "example": null
           },
           "private": {
             "type": "boolean",
