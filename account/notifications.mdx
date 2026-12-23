@@ -1,0 +1,82 @@
+---
+title: "Notifications and webhooks"
+sidebarTitle: "Notifications"
+description: "See what happens on your profile, and get it on Discord, Slack or your own server."
+icon: bell
+keywords: ["notifications", "webhook", "Discord webhook", "Slack", "alerts", "archive", "JSON", "payload"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/bell.svg" alt="" className="header-icon" noZoom />
+</div>
+
+Notifications tell you when someone interacts with your profile. Open them from the sidebar in your [dashboard](https://frozi.lol/dashboard), or send them to Discord, Slack or your own server with a webhook.
+
+## What you get notified about
+
+- Comments on your profile, including ones waiting for your approval
+- Replies to your comments, likes on them and approvals
+- Likes and dislikes on your profile
+- Gifts, coins and cards you received
+
+The list shows your 30 newest notifications. Archive the ones you're done with. If you archive one by mistake, you can undo it.
+
+## Set up a webhook
+
+A webhook is a web address that receives a message for each notification.
+
+<Steps>
+  <Step title="Get a webhook URL">
+    On Discord, open your server's settings, then **Integrations → Webhooks**, and create one. On Slack, create an incoming webhook. You can also use your own server.
+  </Step>
+  <Step title="Add it to frozi.lol">
+    In [Account settings](https://frozi.lol/dashboard/settings/account), find **Notification webhook** under **Connections** and paste the URL. It must start with `https://` and be reachable from the internet.
+  </Step>
+  <Step title="Send a test">
+    Send a test message and check that it arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Keep your webhook URL secret. Anyone who has it can post messages to your channel.
+</Warning>
+
+## Use your own server
+
+Discord gets an embed and Slack gets a text message. Every other address gets a `POST` request with JSON:
+
+```json
+{
+  "text": "New comment on your profile",
+  "notification": {
+    "type": "profile_comment",
+    "title": "New comment",
+    "text": "@example commented on your profile",
+    "url": "https://frozi.lol/example",
+    "createdAt": "2026-01-15T12:00:00.000Z"
+  }
+}
+```
+
+| `type` | Sent when |
+|--------|-----------|
+| `profile_comment` | Someone comments on your profile |
+| `comment_reply` | Someone replies to you |
+| `comment_like` | Someone likes your comment |
+| `comment_approved` | Your comment is approved |
+| `profile_reaction` | Someone likes or dislikes your profile |
+| `gift_received` | You get a gift, coins or a card |
+| `test` | You send a test message |
+
+Answer with a `2xx` status code. Redirects count as failed.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="My webhook stopped working.">
+    The webhook may have been deleted on the other side. Your settings show a warning if the last message didn't arrive. Create a new webhook URL and replace the old one.
+  </Accordion>
+  <Accordion title="My webhook URL leaked. What should I do?">
+    Delete the webhook on Discord or Slack, create a new one and add it here.
+  </Accordion>
+</AccordionGroup>

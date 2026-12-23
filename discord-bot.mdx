@@ -1,0 +1,43 @@
+---
+title: "Discord bot"
+description: "Look up profiles and leaderboards from the frozi.lol Discord server."
+icon: bot
+keywords: ["discord bot", "commands", "slash commands", "lookup", "leaderboard", "me", "verified badge"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/bot.svg" alt="" className="header-icon" noZoom />
+</div>
+
+The frozi.lol bot shows profiles, leaderboards and stats on Discord. Use it in the [frozi.lol Discord server](https://discord.gg/ttURmxuR4T).
+
+## Commands
+
+Type `/` in a channel and pick a command:
+
+| Command | What it does |
+|---------|--------------|
+| `/me` | Shows your own profile. [Connect Discord](/account/connect-discord) first. |
+| `/lookup` | Shows someone's profile. Search by `username`, `uid` or `discord` user. |
+| `/leaderboard` | Shows the top 10 profiles by views, likes, comments, badges or coins |
+| `/stats` | Shows how many users and views frozi.lol has |
+| `/verified-badge` | Shows what creators need for the Verified [badge](/badges) |
+| `/ping` | Checks that the bot is online |
+| `/help` | Lists every command |
+
+### Leaderboard periods
+
+For `/leaderboard`, pick a `metric` and, if you like, a `period`: all time, this month or this week. Badges are always ranked over all time.
+
+You can also see the [leaderboard](https://frozi.lol/leaderboard) on the website.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why does /me say no account is connected?">
+    Connect the same Discord account in your [account settings](https://frozi.lol/dashboard/settings/account), then try again.
+  </Accordion>
+  <Accordion title="Can I get this data in my own bot?">
+    Yes, with the [API](/api-reference/introduction).
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,92 @@
+---
+title: "Sign in and security"
+description: "Log in your way, reset your password and protect your account."
+icon: lock
+keywords: ["login", "password", "reset password", "passkey", "2FA", "two-factor", "authenticator", "sessions", "change email", "switch accounts"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/lock.svg" alt="" className="header-icon" noZoom />
+</div>
+
+Choose how you log in and add extra protection to your account. Everything here is in [Security settings](https://frozi.lol/dashboard/settings/security).
+
+## Ways to log in
+
+| Method | How to set it up |
+|--------|------------------|
+| Email and password | Set when you sign up |
+| Username and password | Turn on **Username login** under **Sign-In** |
+| Discord, Google or GitHub | Connect the account in [Account settings](https://frozi.lol/dashboard/settings/account) |
+| Passkey | [Add a passkey](#add-a-passkey) |
+
+## Reset a forgotten password
+
+<Steps>
+  <Step title="Ask for a reset link">
+    On the [login page](https://frozi.lol/auth/login), click **Forgot password?** and enter your email address.
+  </Step>
+  <Step title="Open the email">
+    Click the link in it. If you use two-factor authentication, enter your code too.
+  </Step>
+  <Step title="Set a new password">
+    Pick one that you don't use anywhere else. It needs **6 to 30 characters**, with a lowercase letter, an uppercase letter, a number and a symbol.
+  </Step>
+</Steps>
+
+## Change your email or password
+
+Both are under **Sign-In**. You confirm it's you first, with your password or the account you sign in with, and with your code if you use two-factor authentication.
+
+- **Email:** we send a link to the new address. The change happens when you open it.
+- **Password:** you're logged out after the change. Log in again with the new password.
+
+## Add a passkey
+
+A passkey lets you log in with your fingerprint, your face or your device PIN instead of a password.
+
+Under **Passkeys**, click **Add passkey** and follow your browser's steps. You can add one for each device, rename them and remove the ones you don't use.
+
+## Turn on two-factor authentication
+
+With two-factor authentication, logging in also needs a 6-digit code from an authenticator app on your phone.
+
+<Steps>
+  <Step title="Add an authenticator">
+    Under **Two-Factor Authentication**, click **Add authenticator**.
+  </Step>
+  <Step title="Scan the QR code">
+    Scan it with your authenticator app, or type in the key by hand.
+  </Step>
+  <Step title="Enter the code">
+    Type the 6-digit code from the app to finish.
+  </Step>
+</Steps>
+
+You can add up to **10 authenticators**. Add a second one on another device, so you can still log in if you lose your phone.
+
+<Warning>
+  Never share your QR code, key or 6-digit codes. frozi.lol staff will never ask for them.
+</Warning>
+
+## Check your sessions
+
+[Sessions](https://frozi.lol/dashboard/settings/sessions) lists the devices signed in to your account, with their location, IP address and when they were last seen. Sign out any session you don't know, then change your password.
+
+## Use more than one account
+
+Click **Manage Accounts** in your dashboard to add another account and switch between them without logging in each time. Accounts are saved only on the device you use.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I lost my authenticator app. How do I log in?">
+    If you added a second authenticator, use a code from that one. If you didn't, [contact support](https://frozi.lol/support).
+  </Accordion>
+  <Accordion title="Why can't I log in with my username?">
+    Username login is off until you turn it on. Log in with your email address, then turn on **Username login** in **Security**.
+  </Accordion>
+  <Accordion title="I signed up with Discord, Google or GitHub. Do I have a password?">
+    Not until you set one. Keep using the same button to log in, or use **Forgot password?** on the login page to add a password.
+  </Accordion>
+</AccordionGroup>

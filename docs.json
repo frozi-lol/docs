@@ -39,13 +39,54 @@
           {
             "group": "Get started",
             "pages": [
-              "index"
+              "index",
+              "create-your-profile",
+              "share-your-profile"
             ]
           },
           {
-            "group": "Profile",
+            "group": "Customize",
             "pages": [
-              "badges"
+              "customize/avatar-and-banner",
+              "customize/backgrounds",
+              "customize/audio",
+              "customize/colors-and-fonts",
+              "customize/name-and-details",
+              "customize/welcome-screen",
+              "customize/effects",
+              "customize/layout",
+              "customize/link-preview"
+            ]
+          },
+          {
+            "group": "Profile content",
+            "pages": [
+              "profile/links",
+              "profile/sections",
+              "profile/widgets",
+              "profile/templates",
+              "badges",
+              "profile/interactions",
+              "profile/analytics"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "account/sign-in-and-security",
+              "account/username-and-aliases",
+              "account/connect-discord",
+              "account/notifications",
+              "account/your-data"
+            ]
+          },
+          {
+            "group": "Premium and shop",
+            "pages": [
+              "premium",
+              "custom-domains",
+              "shop/purchases-and-gifts",
+              "shop/coins-and-inventory"
             ]
           },
           {
@@ -59,8 +100,10 @@
             ]
           },
           {
-            "group": "Community",
+            "group": "Help",
             "pages": [
+              "troubleshooting",
+              "discord-bot",
               "contribute"
             ]
           }
@@ -149,5 +192,5 @@
       "discord": "https://discord.gg/ttURmxuR4T"
     }
   },
-  "description": "Guides and API reference for frozi.lol. Learn how to use the Image Host, connect your own domain and build on the API."
+  "description": "Guides and API reference for frozi.lol. Learn how to build your profile, use the Image Host, connect your own domain and build on the API."
 }
