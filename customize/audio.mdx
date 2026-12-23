@@ -1,0 +1,78 @@
+---
+title: "Audio"
+sidebarTitle: "Audio and sounds"
+description: "Play music on your profile and add a sound to clicks."
+icon: music
+keywords: ["audio", "music", "song", "mp3", "volume", "autoplay", "click sound", "background audio", "shuffle"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/music.svg" alt="" className="header-icon" noZoom />
+</div>
+
+Your profile can play music when visitors open it. Add your songs in [Customize → Assets](https://frozi.lol/dashboard/customize/assets).
+
+## Add a song
+
+<Steps>
+  <Step title="Upload a file">
+    Under **Audio**, add a song. The title is filled in from the file, and you can change it.
+  </Step>
+  <Step title="Add a cover">
+    Upload a cover image if you want one.
+  </Step>
+  <Step title="Turn it on">
+    Use its switch to play it on your profile, then save your changes.
+  </Step>
+</Steps>
+
+| Limit | Value |
+|-------|-------|
+| File types | `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac` |
+| Song size | Up to **16 MB** |
+| Cover size | Up to **4 MB** |
+| Title | Up to 50 characters |
+| Songs | 1 on Free, 4 with Premium |
+
+With more than one song, drag them to set the order. Premium also has **Shuffle Audio**, which plays them in a random order.
+
+To show a player with your songs, add the **Audio Player** [widget](/profile/widgets).
+
+## Why the welcome screen turns on
+
+Browsers only play sound after a visitor clicks something. That's why the [welcome screen](/customize/welcome-screen) stays on while your profile plays audio: the click that opens your profile also starts the music.
+
+To turn the welcome screen off, turn off your audio first.
+
+## Set the volume
+
+| Setting | What it does |
+|---------|--------------|
+| **Default Volume** | How loud your music starts |
+| **Enable Volume Control** | Shows a volume control on your profile |
+| **Volume Control Placement** | Picks the corner it sits in |
+| **Display Only Mute/Unmute Button** | Hides the slider and keeps only the mute button |
+
+Keep the volume control on, so visitors can turn the music down.
+
+## Use the sound of your background
+
+Turn on **Use Background Audio** to play the sound of your video [background](/customize/backgrounds) instead of your songs.
+
+## Add a click sound
+
+Under **Click Sound**, pick a ready-made sound or upload your own, up to **2 MB**. It plays each time a visitor clicks on your profile, and needs the [welcome screen](/customize/welcome-screen) to be on.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why isn't my music playing?">
+    Check that the song's switch is on, that **Default Volume** isn't 0 and that **Use Background Audio** is off. On a phone, check that it isn't muted.
+  </Accordion>
+  <Accordion title="Can music start without a click?">
+    No. Browsers block sound until the visitor clicks, on every website.
+  </Accordion>
+  <Accordion title="Can I show a Spotify song instead?">
+    Yes. Add the **Spotify** [widget](/profile/widgets).
+  </Accordion>
+</AccordionGroup>

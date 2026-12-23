@@ -1,0 +1,39 @@
+---
+title: "Link previews and favicon"
+description: "Choose the title, text, image and icon shown when you share your profile."
+icon: app-window
+keywords: ["link preview", "metadata", "embed", "og image", "favicon", "page title", "Discord embed", "SEO", "title effect"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/app-window.svg" alt="" className="header-icon" noZoom />
+</div>
+
+When you share your profile on Discord or social media, apps show a preview with a title, a text and an image. With [Premium](/premium), you choose all three in [Customize → Metadata](https://frozi.lol/dashboard/customize/metadata). Without it, your profile has a standard preview.
+
+## Set up your preview
+
+| Setting | What it does | Limit |
+|---------|--------------|-------|
+| **Page Title** | The title in previews, search results and the browser tab. The default is `@username \| frozi.lol`. | 50 characters |
+| **Title Effect** | Animates the title in the browser tab | |
+| **Page Description** | The text below the title in previews and search results | 500 characters |
+| **Preview Image** | The image in previews | 8 MB |
+| **Favicon** | The small icon in the browser tab | 1 MB |
+
+The title and description can use [variables](/customize/name-and-details#variables), like `{user.name}`.
+
+To use your profile's background instead of a separate image, turn on **Use profile background** and pick one. Only still images work, not videos or GIFs.
+
+For the preview image, a wide picture of around 1200 × 630 px looks good in most apps. For the favicon, use a square image with a simple shape.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why do I still see the old preview?">
+    Apps like Discord save previews for a while. New messages show the new one once the saved copy runs out. To check it sooner, add something new to the end of your link, like `?ref=test`.
+  </Accordion>
+  <Accordion title="Do these settings change my Image Host links?">
+    No. They have their own settings. See [Embed and file page](/image-host/embed).
+  </Accordion>
+</AccordionGroup>

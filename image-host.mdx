@@ -22,7 +22,7 @@ Open [Image Host](https://frozi.lol/dashboard/image-host) in your dashboard. It 
 | **Gallery** | Lets you browse, open, rename, delete and make your files private. See [Manage files](#manage-files). |
 | **Embed** | Sets how your links look on Discord. See [Embed and file page](/image-host/embed). |
 | **Uploaders** | Has config files for screenshot apps. See [Uploader apps](/image-host/uploader-apps). |
-| **Settings** | Sets your [link domain](/image-host/custom-domains#pick-your-link-domain), [private uploads](/image-host/private-files#make-every-upload-private) and file page motion, and lets you delete all files. |
+| **Settings** | Sets your [link domain](/image-host/custom-domains#pick-your-link-domain), [private uploads](/image-host/private-files#make-every-upload-private), [auto-delete](#delete-uploads-automatically) and file page motion, and lets you delete all files. |
 
 ## Before you upload
 
@@ -76,7 +76,7 @@ Changes to your embed or file page settings show on your links within about a mi
 
 ## Manage files
 
-In the **Gallery** tab, open a file's menu to open, download, rename, make private or delete it.
+In the **Gallery** tab, open a file's menu to open, download, rename, make private or delete it. Each file also shows how many views its page got.
 
 - **Rename** changes the name shown on the file page. The link and the extension stay the same.
 - **Make Private** and **Make Public** set who can open the file. See [Private files](/image-host/private-files).
@@ -87,6 +87,22 @@ To delete every file at once, open **Settings** and use **Delete all files** und
 <Warning>
   Deleting can't be undone. Links you already shared stop working.
 </Warning>
+
+### Find a file
+
+Search by name, or sort by **Newest**, **Oldest**, **Largest**, **Smallest** or **Most Viewed**. Filters show only public or private files, or only images, GIFs or videos.
+
+Click the star on a file to add it to your favorites, so you can find it again quickly.
+
+### Change many files at once
+
+Select files in the gallery to favorite, download, delete or make them all private or public in one go. **Select All** picks every file that matches your search and filters.
+
+### Delete uploads automatically
+
+In **Settings**, choose how long new uploads stay: 1 hour, 1 day, 7 days, 30 days, 90 days, 1 year or **Never**, which keeps them until you delete them. Files you already have don't change.
+
+To save a file before its time runs out, open its menu and click **Keep File**.
 
 You can also list, rename, make private and delete files with the [Image Host API](/api-reference/endpoint/image-host-list-files).
 
@@ -106,6 +122,6 @@ You can also list, rename, make private and delete files with the [Image Host AP
     Yes. Make it private and only you can open its link. See [Private files](/image-host/private-files).
   </Accordion>
   <Accordion title="Can I use my own domain?">
-    Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/image-host/custom-domains).
+    Yes. With Premium, you can add up to 3 domains and share your files on them. See [Custom domains](/custom-domains).
   </Accordion>
 </AccordionGroup>

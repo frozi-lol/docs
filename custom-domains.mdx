@@ -1,0 +1,78 @@
+---
+title: "Custom domains"
+description: "Open your profile or your Image Host files on a domain you own."
+icon: globe
+keywords: ["custom domain", "own domain", "CNAME", "DNS", "pending", "HTTPS", "Cloudflare", "subdomain"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/globe.svg" alt="" className="header-icon" noZoom />
+</div>
+
+With [Premium](/premium), your profile can open at `example.com` instead of `frozi.lol/example`. You can also use a domain for your [Image Host](/image-host) links. You can add up to **3 domains**.
+
+You need to own the domain already. You can buy one from any domain provider.
+
+## Add a domain
+
+<Steps>
+  <Step title="Add it in your dashboard">
+    Open [Domains](https://frozi.lol/dashboard/settings/domains), click **Add Domain** and enter your domain. Choose what it opens:
+
+    | Option | Opens |
+    |--------|-------|
+    | **Profile** | Your profile |
+    | **Image Host** | Your uploads, as links like `example.com/aB3dE6fG` |
+  </Step>
+  <Step title="Point it to frozi.lol">
+    Log in where you manage your domain's DNS and add a `CNAME` record:
+
+    | Domain | Name | Target |
+    |--------|------|--------|
+    | `example.com` | `@` | `cname.frozi.lol` |
+    | `i.example.com` | `i` | `cname.frozi.lol` |
+  </Step>
+  <Step title="Wait until it's Live">
+    The domain shows **Pending** until it's ready with an HTTPS certificate, then **Live**. This often takes a few minutes, but DNS changes can take longer.
+  </Step>
+</Steps>
+
+## Manage a domain
+
+![Domains table with what each domain opens, its status and visibility](/images/screenshots/custom-domains.webp)
+
+Each domain's **⋮** menu has these options:
+
+- **Check status:** checks whether the domain is Live yet.
+- **Make public** or **Make private:** for Image Host domains only. See [Public domains](/image-host/custom-domains#public-domains).
+- **Remove:** disconnects the domain. It stops opening your profile or files right away.
+
+Your profile also stays available at `frozi.lol/username`.
+
+## Fix a domain that stays Pending
+
+Check these in order, then click **Check status**:
+
+1. The record type is `CNAME`, and its target is exactly `cname.frozi.lol`.
+2. The name is right: `@` for the domain itself, or only the first part for a subdomain, like `i` for `i.example.com`.
+3. No other `A`, `AAAA` or `CNAME` record uses the same name. Delete old ones.
+4. If your DNS provider has a proxy option, it's turned off for this record.
+
+Some providers don't allow a `CNAME` record on `@`. Use a subdomain like `me.example.com` instead, or move your DNS to a provider that allows it.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can one domain open both my profile and my files?">
+    No. Each domain opens one of them. Use `example.com` for your profile and a subdomain like `i.example.com` for your files.
+  </Accordion>
+  <Accordion title="How do I use my domain for my upload links?">
+    Add it as an **Image Host** domain, then pick it as your link domain. See [Link domains](/image-host/custom-domains#pick-your-link-domain).
+  </Accordion>
+  <Accordion title="Can I move a domain from my profile to the Image Host?">
+    Yes. Remove it, then add it again with the other option.
+  </Accordion>
+  <Accordion title="Do I need to set up HTTPS myself?">
+    No. The certificate is created for you.
+  </Accordion>
+</AccordionGroup>

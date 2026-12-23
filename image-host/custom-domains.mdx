@@ -1,63 +1,15 @@
 ---
-title: "Custom domains"
-description: "Share your Image Host files on your own domain."
-icon: globe
+title: "Link domains"
+description: "Pick the domain your Image Host links use, or share yours with others."
+icon: link-2
 keywords: ["image host", "custom domain", "link domain", "public domain", "CNAME", "DNS"]
 ---
 
 <div className="header-image">
-  <img src="/images/icons/globe.svg" alt="" className="header-icon" noZoom />
+  <img src="/images/icons/link-2.svg" alt="" className="header-icon" noZoom />
 </div>
 
-Share your files on your own domain, like `example.com/aB3dE6fG`, instead of `i.frozi.lol`. You can also use a domain someone else made public.
-
-## Add a domain
-
-Adding a domain needs Premium. You can add up to 3 domains.
-
-<Steps>
-  <Step title="Add it in your dashboard">
-    Open **Dashboard → Settings → Domains** and add your domain. Choose what it opens:
-
-    | Option | Opens |
-    |--------|-------|
-    | **Profile** | Your profile |
-    | **Image Host** | Your uploads, as links like `example.com/aB3dE6fG` |
-  </Step>
-  <Step title="Point it to frozi.lol">
-    At your DNS provider, add a CNAME record that points to `cname.frozi.lol`.
-
-    | Domain | Record name |
-    |--------|-------------|
-    | `example.com` | `@` |
-    | `i.example.com` | `i` |
-  </Step>
-  <Step title="Wait until it's Live">
-    The domain shows **Pending** until it's ready with an HTTPS certificate, then **Live**.
-  </Step>
-</Steps>
-
-## Manage a domain
-
-![Domains table with what each domain opens, its status and visibility](/images/screenshots/custom-domains.webp)
-
-Each domain's **⋮** menu has these options:
-
-- **Check status:** checks whether the domain is Live yet.
-- **Make public** or **Make private:** for Image Host domains only. See [Public domains](#public-domains).
-- **Remove:** deletes the domain.
-
-Opening an Image Host domain without a file, like `https://example.com/`, takes you to `i.frozi.lol`. A domain only shows its owner's files, or anyone's files if it's public.
-
-## Public domains
-
-An Image Host domain can be **Public**. Anyone on frozi.lol can then pick it as their [link domain](#pick-your-link-domain), and their files open on it.
-
-Making a domain public needs Premium. Making it private is always allowed.
-
-<Warning>
-  Making a domain private moves everyone else back to `i.frozi.lol`, and the links they shared on it stop working. Removing a domain does the same for everyone who used it.
-</Warning>
+Your link domain is the first part of your file links. Use `i.frozi.lol`, your own domain, like `example.com/aB3dE6fG`, or one that someone else made public.
 
 ## Pick your link domain
 
@@ -74,3 +26,30 @@ Only **Live** domains can be picked.
 Your link domain is used for copied links, the gallery, the embed preview, the link you get after an upload, and `link` in API and uploader app responses.
 
 Changing it only affects new links. Every file always opens on `i.frozi.lol` too. Links you already shared on another domain keep working there, as long as that domain is still yours or public.
+
+## Use your own domain
+
+Add your domain in your settings and choose **Image Host** as what it opens. It needs Premium. See [Custom domains](/custom-domains#add-a-domain) for each step. Once it's **Live**, [pick it as your link domain](#pick-your-link-domain).
+
+Opening an Image Host domain without a file, like `https://example.com/`, takes you to `i.frozi.lol`. A domain only shows its owner's files, or anyone's files if it's public.
+
+## Public domains
+
+An Image Host domain can be **Public**. Anyone on frozi.lol can then pick it as their [link domain](#pick-your-link-domain), and their files open on it.
+
+Making a domain public needs Premium. Making it private is always allowed.
+
+<Warning>
+  Making a domain private moves everyone else back to `i.frozi.lol`, and the links they shared on it stop working. Removing a domain does the same for everyone who used it.
+</Warning>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do my old links stop working when I change my link domain?">
+    No. They keep working as long as the old domain is still yours or public. Every file also opens on `i.frozi.lol`.
+  </Accordion>
+  <Accordion title="Why can't I pick my domain?">
+    It has to be **Live** and set to open **Image Host**, not **Profile**. See [Fix a domain that stays Pending](/custom-domains#fix-a-domain-that-stays-pending).
+  </Accordion>
+</AccordionGroup>

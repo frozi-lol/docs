@@ -6,7 +6,7 @@ Thanks for helping improve the docs.
 
 1. **Fork the repo**, or clone it if you have write access.
 2. **Create a branch** for your change, like `docs/fix-api-keys-page`.
-3. **Edit the docs.** Guides live in the repo root and `image-host/`, the API reference in `api-reference/`.
+3. **Edit the docs.** Guides live in the repo root, `customize/`, `profile/`, `account/`, `shop/` and `image-host/`, the API reference in `api-reference/`.
 4. **Preview locally** with `mint dev` and check your changes at `http://localhost:3000`.
 5. **Open a pull request** with a short description of what you changed.
 

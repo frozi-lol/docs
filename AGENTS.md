@@ -16,7 +16,8 @@ Anyone can read this repo, its history and its pull requests, and the docs site 
 
 | Path | What it holds |
 |------|---------------|
-| `index.mdx`, `image-host.mdx`, `contribute.mdx` | Guide pages |
+| `*.mdx` in the repo root | Guide pages that stand on their own, like `premium.mdx` and `badges.mdx` |
+| `customize/`, `profile/`, `account/`, `shop/` | Guide pages for each part of the dashboard |
 | `image-host/` | One page per Image Host feature |
 | `api-reference/` | API overview pages, `endpoint/` pages and `openapi.json` |
 | `images/` | Header background, header icons, logo and screenshots |
