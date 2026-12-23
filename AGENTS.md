@@ -29,7 +29,7 @@ Add every new page to `navigation` in `docs.json`, or it won't show in the sideb
 ## Page structure
 
 - **One topic per page.** If a page covers two features, split it.
-- **Frontmatter:** `title`, a one-sentence `description`, a Lucide `icon` and `keywords`. Use `sidebarTitle` when the title is too long for the sidebar.
+- **Frontmatter:** `title`, a one-sentence `description`, a Lucide `icon` and `keywords`. Sidebar names must fit on one line, so add a short `sidebarTitle` when the title is longer than about 25 characters.
 - **Header image** right after the frontmatter, on guide and API overview pages. See [Header images](#header-images).
 - **Lead:** one or two sentences that say what the feature does. No "Overview" or "Introduction" heading.
 - **Sections** with `##` headings, in the order the reader needs them: set it up, use it, change it, limits.
