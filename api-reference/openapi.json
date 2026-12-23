@@ -670,7 +670,8 @@
           "link",
           "mediaUrl",
           "mediaUrlExpiresAt",
-          "private"
+          "private",
+          "anonymous"
         ],
         "properties": {
           "id": {
@@ -730,6 +731,11 @@
           "private": {
             "type": "boolean",
             "description": "`true` when only the owner can open the file. Its link then answers 404 to everyone else.",
+            "example": false
+          },
+          "anonymous": {
+            "type": "boolean",
+            "description": "`true` when the file page and embed don't show who uploaded the file. Its link is always on `i.frozi.lol`.",
             "example": false
           }
         }
