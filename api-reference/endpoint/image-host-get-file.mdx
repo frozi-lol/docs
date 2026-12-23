@@ -14,6 +14,7 @@ The `id` is the last part of the file's link, on any domain: for `https://i.froz
 | `mediaUrl` | The file itself. For a public file, it's a permanent address on `r2.frozi.lol`. For a private file, it's a signed URL that works for 15 minutes, and every response has a new one. Anyone who has the URL can open the file until it expires. |
 | `mediaUrlExpiresAt` | When the `mediaUrl` of a private file stops working, as an ISO 8601 time. `null` for a public file. |
 | `private` | `true` when only the owner can open the file. See [Private files](/image-host/private-files). |
+| `anonymous` | `true` when the file page and embed don't show who uploaded the file. Its `link` is always on `i.frozi.lol`. See [Anonymous uploads](/image-host/anonymous-uploads). |
 | `width`, `height` | In pixels. `null` for videos and when they couldn't be read. |
 
 A file that doesn't exist, belongs to someone else or hasn't finished uploading answers **404** with `{ "error": "File not found" }`.

@@ -1,0 +1,48 @@
+---
+title: "Anonymous uploads"
+description: "Share files without showing who uploaded them."
+icon: venetian-mask
+keywords: ["image host", "anonymous", "anonymous uploads", "hide username", "hide uploader", "privacy"]
+---
+
+<div className="header-image">
+  <img src="/images/icons/venetian-mask.svg" alt="" className="header-icon" noZoom />
+</div>
+
+An anonymous file doesn't show who uploaded it. Anyone with the link can still open it, but the file page and the embed leave out your username, name and picture.
+
+## Upload anonymously
+
+In [Image Host](https://frozi.lol/dashboard/image-host), open **Settings**, turn on **Anonymous uploads** under **Uploads** and save. It's free for everyone.
+
+Every new file is then anonymous, whether you upload it from the dashboard, an [uploader app](/image-host/uploader-apps) or the [API](/api-reference/endpoint/image-host-upload). Only you see the **Anonymous** label on these files in your **Gallery**.
+
+The setting only counts for new uploads. Files you uploaded before still show your name, and anonymous files stay anonymous when you turn it off.
+
+## What changes for an anonymous file
+
+- **File page:** shows **Anonymous** instead of your name and picture, with no link to your profile.
+- **Embed:** uses the default one without an author. Your own [embed settings](/image-host/embed#discord-embed) aren't used, since they could name you.
+- **Link:** always on `i.frozi.lol`, even if you picked another [link domain](/image-host/custom-domains#pick-your-link-domain). The file doesn't open on a domain only you use, since that would show it's yours.
+- **Motion:** your [file page motion](/image-host/embed#file-page-motion) isn't used.
+
+<Warning>
+  The file's name, size and upload time still show, and so does everything in the file itself. Check them for your name before you share the link.
+</Warning>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I make a file I already uploaded anonymous?">
+    No. Turn on **Anonymous uploads**, upload the file again and delete the old one.
+  </Accordion>
+  <Accordion title="Can frozi.lol see who uploaded an anonymous file?">
+    Yes. The file is still tied to your account and counts toward your storage. Our team can see who uploaded it, for example when someone reports it.
+  </Accordion>
+  <Accordion title="What's the difference between anonymous and private?">
+    Anyone with the link can open an anonymous file, but they can't see it's yours. A [private file](/image-host/private-files) opens only for you.
+  </Accordion>
+  <Accordion title="Can I tell anonymous files apart with the API?">
+    Yes. Every file the API returns has an `anonymous` field. See [Get a file](/api-reference/endpoint/image-host-get-file).
+  </Accordion>
+</AccordionGroup>

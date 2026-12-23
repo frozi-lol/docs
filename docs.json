@@ -96,7 +96,8 @@
               "image-host/uploader-apps",
               "image-host/custom-domains",
               "image-host/embed",
-              "image-host/private-files"
+              "image-host/private-files",
+              "image-host/anonymous-uploads"
             ]
           },
           {
