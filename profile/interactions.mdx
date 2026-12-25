@@ -1,18 +1,18 @@
 ---
-title: "Comments, ratings and contact"
+title: "Comments, signatures, ratings and contact"
 sidebarTitle: "Interactions"
-description: "Let visitors comment on your profile, rate it and contact you."
+description: "Let visitors comment on your profile, sign it, rate it and contact you."
 icon: message-circle
-keywords: ["comments", "likes", "dislikes", "ratings", "contact button", "approve comments", "private comments", "pin", "moderation"]
+keywords: ["comments", "likes", "dislikes", "ratings", "contact button", "approve comments", "private comments", "signature book", "signatures", "autograph", "guest book", "pin", "moderation"]
 ---
 
 <div className="header-image">
   <img src="/images/icons/message-circle.svg" alt="" className="header-icon" noZoom />
 </div>
 
-Visitors can leave comments, like or dislike your profile, and contact you. Choose what they can do in [Interactions → Settings](https://frozi.lol/dashboard/interactions/buttons). See their activity in [Interactions → Overview](https://frozi.lol/dashboard/interactions).
+Visitors can leave comments, draw their signature, like or dislike your profile, and contact you. Choose what they can do in [Interactions → Settings](https://frozi.lol/dashboard/interactions/buttons). See their activity in [Interactions → Overview](https://frozi.lol/dashboard/interactions).
 
-Visitors need a frozi.lol account to comment or rate.
+Visitors need a frozi.lol account to comment, sign or rate.
 
 ## Comments
 
@@ -27,6 +27,37 @@ Turn on **Comments** to let visitors write on your profile. A comment can have u
 ### Manage comments
 
 Under **Recent Comments** or on your profile, you can approve, like, reply to, pin or delete comments. A pinned comment stays at the top. Deleting a comment can't be undone.
+
+## Signature book
+
+Turn on **Signature Book** to let visitors draw their signature on your profile. It's off by default. A button in the corner of your profile opens the book.
+
+| Setting | What it does |
+|---------|--------------|
+| **Approve signatures** | New signatures stay hidden until you approve them. On by default. |
+| **Placement** | The corner of your profile the button sits in |
+
+### Sign a profile
+
+<Steps>
+  <Step title="Open the book">
+    Click the signature button on the profile, then **Sign**.
+  </Step>
+  <Step title="Draw your signature">
+    Use your mouse, finger or a stylus. Pick a pen and an ink color. With [Premium](/premium) you can also add a glow, shine or wiggle effect.
+  </Step>
+  <Step title="Save it">
+    Click **Sign**. If the owner approves signatures first, yours shows after they do.
+  </Step>
+</Steps>
+
+You have **one signature per profile**. **Sign again** replaces it, and the new one may need approval again. **Delete mine** removes it.
+
+### Manage signatures
+
+In [Interactions → Signatures](https://frozi.lol/dashboard/interactions/signatures) you can approve, pin or delete signatures. Pinned signatures come first, then the newest. Deleting a signature can't be undone.
+
+Under **Your Autograph**, draw your own signature. It stays at the top of your book.
 
 ## Ratings
 
@@ -62,7 +93,10 @@ You can show a text of up to **24 characters** next to the icon and pick a corne
   <Accordion title="Someone leaves unwanted comments. What can I do?">
     Delete them and turn on **Approve comments**, so nothing shows without your OK. If a user harasses you, [report them](/troubleshooting#report-a-profile).
   </Accordion>
-  <Accordion title="Can I hear about new comments?">
+  <Accordion title="What happens to signatures when I turn the book off?">
+    They're kept, but visitors can't see them or sign. Turn the book back on to show them again.
+  </Accordion>
+  <Accordion title="Can I hear about new comments and signatures?">
     Yes. You get [notifications](/account/notifications) in your dashboard, and on Discord or Slack if you set up a webhook.
   </Accordion>
 </AccordionGroup>
