@@ -67,6 +67,7 @@
               "profile/templates",
               "badges",
               "profile/interactions",
+              "profile/signature-book",
               "profile/analytics"
             ]
           },
