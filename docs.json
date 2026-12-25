@@ -66,7 +66,8 @@
               "profile/widgets",
               "profile/templates",
               "badges",
-              "profile/interactions",
+              "profile/community",
+              "profile/signature-book",
               "profile/analytics"
             ]
           },
@@ -185,6 +186,10 @@
     {
       "source": "/development",
       "destination": "/contribute"
+    },
+    {
+      "source": "/profile/interactions",
+      "destination": "/profile/community"
     }
   ],
   "footer": {
