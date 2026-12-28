@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "frozi.lol API",
-    "description": "REST API for frozi.lol. Access profile data, leaderboard, profile links and your own Image Host files. All endpoints require a valid API key.",
+    "description": "REST API for frozi.lol. Access your own profile and analytics, profile data, leaderboard, profile links and your own Image Host files. All endpoints require a valid API key.",
     "version": "1.0.0"
   },
   "servers": [
@@ -18,6 +18,10 @@
   ],
   "tags": [
     {
+      "name": "Your account",
+      "description": "The API key owner's profile, analytics and notifications"
+    },
+    {
       "name": "Leaderboard",
       "description": "Top profiles by view count"
     },
@@ -31,6 +35,182 @@
     }
   ],
   "paths": {
+    "/me": {
+      "get": {
+        "tags": ["Your account"],
+        "summary": "Your profile",
+        "description": "Returns the key owner's profile, settings and counters. **Permission required:** `account.read`.",
+        "operationId": "getMyProfile",
+        "responses": {
+          "200": {
+            "description": "The key owner's profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/analytics": {
+      "get": {
+        "tags": ["Your account"],
+        "summary": "Your analytics",
+        "description": "Returns the key owner's analytics for one period. **Permission required:** `account.read`.",
+        "operationId": "getMyAnalytics",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "description": "The period to count. `hour`, `all` and `custom` need Premium.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["hour", "day", "week", "month", "all", "custom"],
+              "default": "week"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First day of a `custom` period, as `YYYY-MM-DD`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last day of a `custom` period, as `YYYY-MM-DD`. At most 365 days, counting both ends.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "description": "Time zone the days follow, like `Europe/Warsaw`. Defaults to the one in the owner's Interface settings.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analytics for the period",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyAnalytics"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/analytics/activity": {
+      "get": {
+        "tags": ["Your account"],
+        "summary": "Your daily activity",
+        "description": "Returns the key owner's activity for each of the last 365 days. **Permission required:** `account.read`.",
+        "operationId": "getMyActivity",
+        "responses": {
+          "200": {
+            "description": "Activity per day, oldest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyActivity"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/notifications": {
+      "get": {
+        "tags": ["Your account"],
+        "summary": "Your notifications",
+        "description": "Returns the key owner's newest notifications. **Permission required:** `account.read`.",
+        "operationId": "listMyNotifications",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return (1–100). Default 30. Values outside the range are clamped.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notifications, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyNotifications"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/leaderboard": {
       "get": {
         "tags": ["Leaderboard"],
@@ -561,6 +741,407 @@
   },
   "components": {
     "schemas": {
+      "MyProfile": {
+        "description": "The key owner's profile. The email address is never returned.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimplifiedProfile"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "integer",
+                "description": "The UID shown on the profile"
+              },
+              "premium": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "`true` while the owner has turned the account off"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "alias": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "array",
+                "description": "Every link, including ones that are turned off",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProfileLink"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "`false` when the link is turned off. Can be missing when it's on."
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "widgets": {
+                "type": "array",
+                "description": "Every widget, including ones that are turned off",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "customBadges": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "socialSettings": {
+                "type": ["object", "null"],
+                "description": "Comment, rating, contact and signature book settings"
+              },
+              "likesCount": {
+                "type": "integer"
+              },
+              "dislikesCount": {
+                "type": "integer"
+              },
+              "commentsCount": {
+                "type": "integer",
+                "description": "Comments on the profile"
+              },
+              "linkClicksCount": {
+                "type": "integer",
+                "description": "Clicks on all current links, since each was added"
+              },
+              "coinsCount": {
+                "type": "integer",
+                "description": "Coin balance"
+              },
+              "giftsSentCount": {
+                "type": "integer"
+              }
+            }
+          }
+        ]
+      },
+      "AnalyticsItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "previousCount": {
+            "type": ["integer", "null"],
+            "description": "Count in the period before. Null for `all`."
+          }
+        }
+      },
+      "AnalyticsLinkItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "previousCount": {
+            "type": ["integer", "null"],
+            "description": "Count in the period before. Null for `all`."
+          }
+        }
+      },
+      "AnalyticsChart": {
+        "type": ["array", "null"],
+        "description": "One point per 5 minutes for `hour`, per hour for `day` and per day for longer periods. Null for `all`.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "time": {
+              "type": "string",
+              "description": "`YYYY-MM-DD` for a day, otherwise when the point starts, as an ISO timestamp in UTC",
+              "example": "2026-12-28"
+            },
+            "count": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "AnalyticsTotals": {
+        "type": "object",
+        "properties": {
+          "views": {
+            "type": "integer"
+          },
+          "linkClicks": {
+            "type": "integer"
+          },
+          "projectClicks": {
+            "type": ["integer", "null"],
+            "description": "Null without Premium"
+          },
+          "comments": {
+            "type": "integer"
+          },
+          "likes": {
+            "type": "integer"
+          }
+        }
+      },
+      "MyAnalytics": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Warsaw"
+          },
+          "totals": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTotals"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "uniqueVisitors": {
+                    "type": ["integer", "null"]
+                  },
+                  "clickThroughRate": {
+                    "type": ["number", "null"],
+                    "description": "Share of visits that clicked a link, from 0 to 1. Null for `all`.",
+                    "example": 0.25
+                  }
+                }
+              }
+            ]
+          },
+          "previousTotals": {
+            "description": "The same totals for the period before. Null for `all`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTotals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "charts": {
+            "type": "object",
+            "description": "`projectClicks` is null without Premium.",
+            "properties": {
+              "views": {
+                "$ref": "#/components/schemas/AnalyticsChart"
+              },
+              "linkClicks": {
+                "$ref": "#/components/schemas/AnalyticsChart"
+              },
+              "projectClicks": {
+                "$ref": "#/components/schemas/AnalyticsChart"
+              },
+              "comments": {
+                "$ref": "#/components/schemas/AnalyticsChart"
+              },
+              "likes": {
+                "$ref": "#/components/schemas/AnalyticsChart"
+              }
+            }
+          },
+          "topLinks": {
+            "type": "array",
+            "description": "Clicked links, most clicks first",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/AnalyticsLinkItem"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "clickThroughRate": {
+                      "type": ["number", "null"],
+                      "description": "Share of visits that clicked this link, from 0 to 1. Null for `all`."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "topProjects": {
+            "type": ["array", "null"],
+            "description": "Clicked portfolio projects, most clicks first. Null without Premium.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsLinkItem"
+            }
+          },
+          "profileRoutes": {
+            "type": "array",
+            "description": "Visits through the username, aliases or UID",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsItem"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsItem"
+            }
+          },
+          "operatingSystems": {
+            "type": ["array", "null"],
+            "description": "Views per operating system. Null without Premium.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsItem"
+            }
+          },
+          "countries": {
+            "type": ["array", "null"],
+            "description": "Views per country. Null without Premium.",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/AnalyticsItem"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "description": "Two-letter country code in lowercase",
+                      "example": "pl"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "referrers": {
+            "type": ["array", "null"],
+            "description": "Websites that sent visitors. Null without Premium.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsItem"
+            }
+          },
+          "trackingTags": {
+            "type": ["array", "null"],
+            "description": "Views per tracking tag. Null without Premium.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsItem"
+            }
+          }
+        }
+      },
+      "MyActivity": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Warsaw"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2026-12-28"
+                },
+                "views": {
+                  "type": "integer"
+                },
+                "linkClicks": {
+                  "type": "integer"
+                },
+                "projectClicks": {
+                  "type": ["integer", "null"],
+                  "description": "Null without Premium"
+                },
+                "comments": {
+                  "type": "integer"
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "total": {
+                  "type": "integer",
+                  "description": "All of the day's counts together"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MyNotifications": {
+        "type": "object",
+        "properties": {
+          "notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["profile_comment", "comment_reply", "comment_like", "comment_approved", "profile_signature", "signature_approved", "profile_reaction", "gift_received"]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "What happened, in one sentence",
+                  "example": "example liked your profile"
+                },
+                "text": {
+                  "type": ["string", "null"],
+                  "description": "The comment or gift message, if there is one"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The page the notification is about"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "readAt": {
+                  "type": ["string", "null"],
+                  "description": "When you read it in the dashboard. Null while unread.",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
       "SimplifiedProfile": {
         "type": "object",
         "description": "Public profile representation. Email and other private fields are never returned.",

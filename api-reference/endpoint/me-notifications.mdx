@@ -1,0 +1,19 @@
+---
+title: "Your notifications"
+openapi: "GET /me/notifications"
+keywords: ["notifications", "comments", "likes", "gifts", "alerts"]
+---
+
+Returns the newest [notifications](/account/notifications) of the key's owner, newest first. Requires the `account.read` permission.
+
+```bash
+curl "https://frozi.lol/api/me/notifications?limit=10" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+Each one has the same `type`, `title`, `text`, `url` and `createdAt` as the message a [webhook](/account/notifications#use-your-own-server) gets, plus its `id` and `readAt`.
+
+- Reading notifications here doesn't mark them as read.
+- Archived notifications aren't returned.
+
+To get notifications as they happen instead of asking for them, [set up a webhook](/account/notifications#set-up-a-webhook).

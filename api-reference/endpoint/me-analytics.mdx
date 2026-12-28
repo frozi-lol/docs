@@ -1,0 +1,36 @@
+---
+title: "Your analytics"
+openapi: "GET /me/analytics"
+keywords: ["analytics", "stats", "views", "clicks", "visitors", "countries", "referrers"]
+---
+
+Returns the [analytics](/profile/analytics) of the key's owner for one period. Requires the `account.read` permission.
+
+```bash
+curl "https://frozi.lol/api/me/analytics?period=month" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+## Periods
+
+| `period` | Covers | Plan |
+|----------|--------|------|
+| `hour` | Last hour | Premium |
+| `day` | Last 24 hours | Free |
+| `week` | Last 7 days, the default | Free |
+| `month` | Last 30 days | Free |
+| `all` | All time, without charts | Premium |
+| `custom` | The days from `from` to `to`, up to 365 | Premium |
+
+```bash
+curl "https://frozi.lol/api/me/analytics?period=custom&from=2026-11-01&to=2026-11-30" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+A Premium period on a free account answers **403**. An unknown period, range or time zone answers **400**.
+
+## Read the numbers
+
+- Stats that need Premium are `null` on a free account. An empty list means nothing was counted.
+- `clickThroughRate` goes from 0 to 1, so `0.25` is 25%.
+- Numbers are refreshed about once an hour, or every 6 hours for `all`. Calling more often returns the same numbers.

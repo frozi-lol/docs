@@ -1,0 +1,18 @@
+---
+title: "Your profile"
+openapi: "GET /me"
+keywords: ["me", "own profile", "account", "stats", "coins", "links"]
+---
+
+Returns the profile of the key's owner, with settings and counters that [lookup](/api-reference/endpoint/lookup-username) doesn't show. Requires the `account.read` permission.
+
+```bash
+curl https://frozi.lol/api/me \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+- `links` and `widgets` include the ones you turned off, with `enabled` set to `false`.
+- `coinsCount` is your coin balance, and `linkClicksCount` counts clicks on all your current links.
+- Your email address is never returned.
+
+[Sections](/profile/sections) aren't included.
