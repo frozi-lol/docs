@@ -106,7 +106,7 @@
           {
             "name": "timezone",
             "in": "query",
-            "description": "Time zone the days follow, like `Europe/Warsaw`. Defaults to the one in the owner's Interface settings.",
+            "description": "Time zone the days follow, like `Europe/Warsaw`. Offsets like `-05:00` aren't accepted. Defaults to the one in the owner's Interface settings.",
             "required": false,
             "schema": {
               "type": "string"
