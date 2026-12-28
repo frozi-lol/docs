@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-description: "Use the frozi.lol API to read profile data and manage your Image Host files."
+description: "Use the frozi.lol API to read your own stats and profile data, and manage your Image Host files."
 icon: book
 ---
 
@@ -8,12 +8,13 @@ icon: book
   <img src="/images/icons/book.svg" alt="" className="header-icon" noZoom />
 </div>
 
-The frozi.lol API is a REST API for profile data and the Image Host. Every request needs an API key, which you create in your dashboard under **Settings → Developer**.
+The frozi.lol API is a REST API for your own account, profile data and the Image Host. Every request needs an API key, which you create in your dashboard under **Settings → Developer**.
 
 ## What you can do
 
 | Area | What it covers |
 |------|----------------|
+| [Your account](/api-reference/endpoint/me) | Your own profile, analytics and notifications |
 | [Leaderboard](/api-reference/endpoint/leaderboard) | Top profiles by view count |
 | [Lookup](/api-reference/endpoint/lookup-username) | A profile by username, UID or auth ID, and a profile's public links |
 | [Image Host](/api-reference/endpoint/image-host-upload) | Upload, list, rename and delete your own files |
@@ -26,7 +27,7 @@ All endpoints are relative to:
 https://frozi.lol/api
 ```
 
-For example, the leaderboard endpoint is `GET https://frozi.lol/api/leaderboard`.
+For example, your own profile is at `GET https://frozi.lol/api/me`.
 
 ## Get started
 
@@ -39,7 +40,7 @@ For example, the leaderboard endpoint is `GET https://frozi.lol/api/leaderboard`
   </Step>
   <Step title="Call an endpoint">
     ```bash
-    curl https://frozi.lol/api/leaderboard \
+    curl https://frozi.lol/api/me \
       -H "Authorization: Bearer <API_KEY>"
     ```
   </Step>

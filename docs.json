@@ -126,6 +126,15 @@
             ]
           },
           {
+            "group": "Your account",
+            "pages": [
+              "api-reference/endpoint/me",
+              "api-reference/endpoint/me-analytics",
+              "api-reference/endpoint/me-activity",
+              "api-reference/endpoint/me-notifications"
+            ]
+          },
+          {
             "group": "Leaderboard",
             "pages": [
               "api-reference/endpoint/leaderboard"

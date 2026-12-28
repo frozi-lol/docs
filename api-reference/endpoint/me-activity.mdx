@@ -1,0 +1,14 @@
+---
+title: "Your daily activity"
+openapi: "GET /me/analytics/activity"
+keywords: ["activity", "daily", "history", "views", "heatmap"]
+---
+
+Returns the views, clicks, comments and likes of the key's owner for each of the last 365 days, oldest first. Requires the `account.read` permission.
+
+```bash
+curl https://frozi.lol/api/me/analytics/activity \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+Days without activity are included with zeros, and `projectClicks` is `null` without Premium. Each day follows the time zone in your [Interface settings](https://frozi.lol/dashboard/settings/interface). Numbers are refreshed about once an hour.

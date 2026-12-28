@@ -16,10 +16,13 @@ What happens when you create a key depends on its permissions:
 
 | Permissions | What happens |
 |-------------|--------------|
+| Your account (`account.read`) | The key is created right away. |
 | Image Host (`image_host.upload`, `image_host.read`, `image_host.update`, `image_host.delete`) | The key is created right away. |
 | Leaderboard and lookup (`api.leaderboard`, `api.lookup`) | Our team reviews your request first. |
 
 If you pick any permission that needs a review, the whole key goes to review. See [Permissions](/api-reference/authentication#permissions) for what each one allows.
+
+To show your own stats, like in a browser extension or a Discord bot, you only need `account.read`.
 
 ## Create a key
 
@@ -28,7 +31,7 @@ If you pick any permission that needs a review, the whole key goes to review. Se
     Sign in to your [dashboard](https://frozi.lol/dashboard) and go to **Settings → [Developer](https://frozi.lol/dashboard/settings/developer)**.
   </Step>
   <Step title="Name the key and pick its permissions">
-    Click **Create API Key**. Give the key a name, which only you can see, and select at least one permission.
+    Click **Create API Key**. Give the key a name, which only you can see, and pick at least one permission. Permissions with a clock icon need a review. **Image Host** starts with **View** and **Upload**, and you can add **Edit** and **Delete**.
 
     For reviewed permissions, also fill in:
 
@@ -36,7 +39,7 @@ If you pick any permission that needs a review, the whole key goes to review. Se
     - **Project / site URL** and **Expected usage**, like `~500 users`. Both are optional.
   </Step>
   <Step title="Copy your key">
-    - **Image Host permissions:** click **Create key**. The key is shown once, so copy it and store it somewhere safe.
+    - **Your Account and Image Host permissions:** click **Create key**. The key is shown once, so copy it and store it somewhere safe.
     - **Reviewed permissions:** click **Send request**. The key shows as **Pending** until our team approves it. The secret key is then sent to you once by email.
   </Step>
 </Steps>
