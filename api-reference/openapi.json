@@ -1147,6 +1147,10 @@
         "description": "Public profile representation. Email and other private fields are never returned.",
         "properties": {
           "id": { "type": "integer", "description": "Profile ID" },
+          "uid": {
+            "type": "integer",
+            "description": "The UID shown on the profile. It can change if the user buys another one"
+          },
           "username": { "type": "string" },
           "displayName": { "type": "string" },
           "badges": {
