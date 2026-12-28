@@ -24,40 +24,72 @@ The list shows your 30 newest notifications. Archive the ones you're done with. 
 
 ## Set up a webhook
 
-A webhook is a web address that receives a message for each notification.
+A webhook is a web address that receives a message for each new notification. You can add up to **5**, for example one for your Discord server and one for Slack. Each one gets all of your notifications.
 
 <Steps>
   <Step title="Get a webhook URL">
-    On Discord, open your server's settings, then **Integrations → Webhooks**, and create one. On Slack, create an incoming webhook. You can also use your own server.
+    - **Discord:** open your server's settings, go to **Integrations → Webhooks**, create a webhook, pick its channel and copy the URL.
+    - **Slack:** create an incoming webhook for your channel and copy the URL.
+    - **Other apps:** use an incoming webhook URL from any app that accepts Slack's format, or [your own server](#use-your-own-server).
   </Step>
   <Step title="Add it to frozi.lol">
-    In [Account settings](https://frozi.lol/dashboard/settings/account), find **Notification webhook** under **Connections** and paste the URL. It must start with `https://` and be reachable from the internet.
+    In [Account settings](https://frozi.lol/dashboard/settings/account), find **Notification Webhooks** and click **Add webhook**. Paste the URL. It must start with `https://` and be reachable from the internet.
   </Step>
-  <Step title="Send a test">
-    Send a test message and check that it arrives.
+  <Step title="Name it">
+    Enter a **Name** to tell your webhooks apart. Only you see it. Without one, a Discord webhook uses its name from Discord, and others show the app or domain.
+  </Step>
+  <Step title="Check the test message">
+    Click **Add**. We send a test message right away, and only save the webhook if it's accepted.
   </Step>
 </Steps>
 
 <Warning>
-  Keep your webhook URL secret. Anyone who has it can post messages to your channel.
+  Keep your webhook URLs secret. Anyone who has one can post messages to your channel. We don't show a URL again after you add it.
 </Warning>
+
+## Manage your webhooks
+
+- **Rename:** click the pencil, change the name and save. Leave the URL empty to keep the current one.
+- **Change the URL:** click the pencil and paste the new URL. It gets a test message too.
+- **Remove:** click the trash can. That webhook stops getting your notifications, and the others keep working.
+
+If the last notification didn't reach a webhook, its row shows a red message. The message goes away once a notification arrives again.
+
+## What gets sent
+
+| Where | What arrives |
+|-------|--------------|
+| Discord | An embed with what happened, the comment or gift message, and a link |
+| Slack | A text message with the same details |
+| Any other address | A `POST` request with JSON |
+
+If you get many notifications within a few seconds, some may not be sent to your webhooks. You still see them in your dashboard.
 
 ## Use your own server
 
-Discord gets an embed and Slack gets a text message. Every other address gets a `POST` request with JSON:
+Your server gets a `POST` request with this JSON:
 
 ```json
 {
-  "text": "New comment on your profile",
+  "text": "Example commented on your profile\nNice profile!\nhttps://frozi.lol/dashboard/community",
   "notification": {
     "type": "profile_comment",
-    "title": "New comment",
-    "text": "@example commented on your profile",
-    "url": "https://frozi.lol/example",
+    "title": "Example commented on your profile",
+    "text": "Nice profile!",
+    "url": "https://frozi.lol/dashboard/community",
     "createdAt": "2026-01-15T12:00:00.000Z"
   }
 }
 ```
+
+| Field | What it is |
+|-------|------------|
+| `text` | The whole message as plain text, for apps that accept Slack's format |
+| `notification.type` | What happened, from the table below |
+| `notification.title` | One sentence that says who did what |
+| `notification.text` | The comment or gift message, or `null` |
+| `notification.url` | The page the notification is about |
+| `notification.createdAt` | When it happened, in UTC |
 
 | `type` | Sent when |
 |--------|-----------|
@@ -69,17 +101,23 @@ Discord gets an embed and Slack gets a text message. Every other address gets a 
 | `signature_approved` | Your signature is approved |
 | `profile_reaction` | Someone likes or dislikes your profile |
 | `gift_received` | You get a gift, coins or a card |
-| `test` | You send a test message |
+| `test` | You add a webhook or change its URL |
 
-Answer with a `2xx` status code. Redirects count as failed.
+Answer with a `2xx` status code within 6 seconds. Redirects count as failed, and a failed message isn't sent again.
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="My webhook stopped working.">
-    The webhook may have been deleted on the other side. Your settings show a warning if the last message didn't arrive. Create a new webhook URL and replace the old one.
+    It may have been deleted on the other side. Create a new webhook URL there, then click the pencil next to the webhook in your settings and paste it.
+  </Accordion>
+  <Accordion title="Why can't I add my webhook?">
+    The URL has to accept our test message. Check that you copied all of it and that the webhook still exists. You also can't add the same URL twice, or more than 5 webhooks.
+  </Accordion>
+  <Accordion title="Can I pick which notifications a webhook gets?">
+    No. Every webhook gets all of your notifications.
   </Accordion>
   <Accordion title="My webhook URL leaked. What should I do?">
-    Delete the webhook on Discord or Slack, create a new one and add it here.
+    Delete the webhook on Discord or Slack and create a new one. Then replace the old URL in your settings.
   </Accordion>
 </AccordionGroup>
