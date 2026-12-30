@@ -3,7 +3,7 @@ title: "Name, description and details"
 sidebarTitle: "Name and details"
 description: "Write your name and description, add tags and details, and use live variables."
 icon: id-card
-keywords: ["display name", "description", "bio", "typewriter", "tags", "location", "work", "views", "joined date", "variables", "placeholders"]
+keywords: ["display name", "description", "bio", "typewriter", "tags", "location", "work", "languages", "views", "likes", "signatures", "joined date", "variables", "placeholders"]
 ---
 
 <div className="header-image">
@@ -35,11 +35,20 @@ Details are short facts with an icon:
 | Detail | Where it comes from |
 |--------|---------------------|
 | **Location** and **Work** | You write them, up to 100 characters each |
+| **Languages** | You pick up to 5, each with an optional level from Basic to Native |
 | **Views** and **Likes** | Counted for you |
+| **Signatures** | The approved signatures in your [signature book](/profile/signature-book), without your own autograph |
 | **UID** | Set when you signed up, or bought on the [marketplace](https://frozi.lol/marketplace) |
 | **Joined Date** | Set when you signed up |
 
-**Location** and **Work** are free. With Premium, choose where each detail shows: hidden, inside the card, when someone hovers over your name, or in a corner of the card or screen. You can also change how views and dates are written, put details on a card and make their icons glow.
+Fill in your location, work and languages under **About You**. They're free for everyone.
+
+With Premium, you can also change:
+
+- **Profile Details:** where each detail shows. Pick hidden, inside the card, when someone hovers over your name, or a corner of the card or screen.
+- **Details Style:** how views and dates are written, and whether details sit on a card and their icons glow.
+
+**Signatures** is hidden until you pick a position for it, and only shows while your signature book is on.
 
 ## Variables
 
@@ -80,6 +89,9 @@ To show a variable as plain text, put a backslash in front: `\{stats.views}`.
 <AccordionGroup>
   <Accordion title="Can I hide my view count?">
     Yes, with Premium. Set the position of **Views** to **Hidden**.
+  </Accordion>
+  <Accordion title="Why don't my signatures show?">
+    Your signature book is off, or **Signatures** is set to **Hidden**. Turn on **Signature Book** in [Community → Settings](https://frozi.lol/dashboard/community/buttons), then pick a position under **Profile Details**.
   </Accordion>
   <Accordion title="Why does my variable show as text?">
     Check the spelling and that both brackets are there. The **Variables** picker adds them for you.

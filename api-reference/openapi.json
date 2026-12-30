@@ -812,8 +812,9 @@
                 "type": ["object", "null"],
                 "description": "Comment, rating, contact and signature book settings"
               },
-              "likesCount": {
-                "type": "integer"
+              "signaturesCount": {
+                "type": "integer",
+                "description": "Approved signatures in the signature book, without your autograph. Also counted while the book is off."
               },
               "dislikesCount": {
                 "type": "integer"
@@ -1172,10 +1173,10 @@
           "discordClean": { "type": "object" },
           "banned": { "type": "boolean" },
           "viewsCount": { "type": "number" },
-          "followersCount": {
-            "type": "number",
-            "nullable": true,
-            "description": "Null when the profile hides its followers count"
+          "likesCount": { "type": "integer" },
+          "signaturesCount": {
+            "type": "integer",
+            "description": "Approved signatures in the signature book, without the owner's autograph. `0` while the book is off."
           },
           "createdAt": { "type": "string", "format": "date-time" }
         }
