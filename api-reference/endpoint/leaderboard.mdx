@@ -1,18 +1,21 @@
 ---
 title: "Leaderboard"
 openapi: "GET /leaderboard"
-keywords: ["leaderboard", "views", "top profiles"]
+keywords: ["leaderboard", "views", "likes", "comments", "badges", "coins", "top profiles"]
 ---
 
-Returns the top profiles by view count. Requires the `api.leaderboard` permission.
+Returns the top profiles by views, likes, comments, badges or coins. Requires the `api.leaderboard` permission.
 
 ```bash
-curl "https://frozi.lol/api/leaderboard?limit=10" \
+curl "https://frozi.lol/api/leaderboard?filter=likes&period=week&limit=10" \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-Results may be cached, so view counts can lag slightly behind the live numbers.
+Without a `filter` and `period`, you get the most viewed profiles of all time. Badges can only be ranked over all time, so `filter=badges` ignores `period`.
 
+Results may be cached, so the numbers can lag slightly behind the live ones.
+
+- `filter`, `period` and `limit` in the response are the values that were used.
 - Each profile's `badges` only include the `verified` and `team` badges.
 - `assets.pfp` is `null` when the profile uses the default avatar.
 

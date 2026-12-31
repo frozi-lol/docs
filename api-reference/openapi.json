@@ -27,7 +27,7 @@
     },
     {
       "name": "Lookup",
-      "description": "Profile and links lookup by username, UID, or auth ID"
+      "description": "Profile and links lookup by username or UID"
     },
     {
       "name": "Image Host",
@@ -215,9 +215,31 @@
       "get": {
         "tags": ["Leaderboard"],
         "summary": "Get leaderboard",
-        "description": "Returns the top profiles by view count. **Permission required:** `api.leaderboard`. Results may be cached.",
+        "description": "Returns the top profiles by views, likes, comments, badges or coins. **Permission required:** `api.leaderboard`. Results may be cached.",
         "operationId": "getLeaderboard",
         "parameters": [
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "What to rank profiles by. An unknown value counts as `views`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["views", "likes", "comments", "badges", "coins"],
+              "default": "views"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "The time to rank over. An unknown value counts as `lifetime`. `badges` always uses `lifetime`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["lifetime", "month", "week"],
+              "default": "lifetime"
+            }
+          },
           {
             "name": "limit",
             "in": "query",
@@ -255,7 +277,7 @@
       "get": {
         "tags": ["Lookup"],
         "summary": "Profile by username",
-        "description": "Returns a simplified profile by primary username or alias. **Permission required:** `api.lookup`.",
+        "description": "Returns a public profile by primary username or alias. **Permission required:** `api.lookup`.",
         "operationId": "lookupByUsername",
         "parameters": [
           {
@@ -268,10 +290,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Simplified profile",
+            "description": "The profile",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/SimplifiedProfile" }
+                "schema": { "$ref": "#/components/schemas/PublicProfile" }
               }
             }
           },
@@ -290,58 +312,23 @@
       "get": {
         "tags": ["Lookup"],
         "summary": "Profile by UID",
-        "description": "Returns a simplified profile by numeric profile ID (UID). **Permission required:** `api.lookup`.",
+        "description": "Returns a public profile by its UID. **Permission required:** `api.lookup`.",
         "operationId": "lookupByUid",
         "parameters": [
           {
             "name": "uid",
             "in": "path",
-            "description": "Numeric profile ID, like 12345",
+            "description": "The UID shown on the profile, like 12345",
             "required": true,
             "schema": { "type": "string", "pattern": "^[0-9]+$" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Simplified profile",
+            "description": "The profile",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/SimplifiedProfile" }
-              }
-            }
-          },
-          "default": {
-            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/Error" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/lookup/auth-id/{authId}": {
-      "get": {
-        "tags": ["Lookup"],
-        "summary": "Profile by auth ID",
-        "description": "Returns a simplified profile by auth UUID. **Permission required:** `api.lookup`.",
-        "operationId": "lookupByAuthId",
-        "parameters": [
-          {
-            "name": "authId",
-            "in": "path",
-            "description": "Auth UUID (v4)",
-            "required": true,
-            "schema": { "type": "string", "format": "uuid" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Simplified profile",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/SimplifiedProfile" }
+                "schema": { "$ref": "#/components/schemas/PublicProfile" }
               }
             }
           },
@@ -360,7 +347,7 @@
       "get": {
         "tags": ["Lookup"],
         "summary": "Profile links by username",
-        "description": "Returns the public links array for the profile identified by username. **Permission required:** `api.lookup`.",
+        "description": "Returns the links that are turned on, for the profile with this username. **Permission required:** `api.lookup`.",
         "operationId": "lookupLinksByUsername",
         "parameters": [
           {
@@ -744,19 +731,11 @@
       "MyProfile": {
         "description": "The key owner's profile. The email address is never returned.",
         "allOf": [
-          {
-            "$ref": "#/components/schemas/SimplifiedProfile"
-          },
+          { "$ref": "#/components/schemas/PublicProfile" },
           {
             "type": "object",
             "properties": {
-              "uid": {
-                "type": "integer",
-                "description": "The UID shown on the profile"
-              },
-              "premium": {
-                "type": "boolean"
-              },
+              "premium": { "type": "boolean" },
               "disabled": {
                 "type": "boolean",
                 "description": "`true` while the owner has turned the account off"
@@ -766,75 +745,69 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "alias": {
-                      "type": "string"
-                    },
-                    "enabled": {
-                      "type": "boolean"
-                    }
+                    "alias": { "type": "string" },
+                    "enabled": { "type": "boolean" }
                   }
                 }
               },
               "links": {
                 "type": "array",
                 "description": "Every link, including ones that are turned off",
-                "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ProfileLink"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "enabled": {
-                          "type": "boolean",
-                          "description": "`false` when the link is turned off. Can be missing when it's on."
-                        }
-                      }
-                    }
-                  ]
-                }
+                "items": { "$ref": "#/components/schemas/ProfileLink" }
               },
               "widgets": {
                 "type": "array",
                 "description": "Every widget, including ones that are turned off",
-                "items": {
-                  "type": "object"
-                }
+                "items": { "type": "object" }
               },
               "customBadges": {
                 "type": "array",
-                "items": {
-                  "type": "object"
-                }
+                "items": { "type": "object" },
+                "description": "Every custom badge, including ones that are turned off"
               },
               "socialSettings": {
                 "type": ["object", "null"],
                 "description": "Comment, rating, contact and signature book settings"
               },
-              "signaturesCount": {
-                "type": "integer",
-                "description": "Approved signatures in the signature book, without your autograph. Also counted while the book is off."
-              },
-              "dislikesCount": {
-                "type": "integer"
-              },
-              "commentsCount": {
-                "type": "integer",
-                "description": "Comments on the profile"
-              },
+              "dislikesCount": { "type": "integer" },
+              "commentsCount": { "type": "integer", "description": "Comments on the profile" },
               "linkClicksCount": {
                 "type": "integer",
                 "description": "Clicks on all current links, since each was added"
               },
-              "coinsCount": {
-                "type": "integer",
-                "description": "Coin balance"
-              },
-              "giftsSentCount": {
-                "type": "integer"
+              "coinsCount": { "type": "integer", "description": "Coin balance" },
+              "giftsSentCount": { "type": "integer" },
+              "assets": {
+                "allOf": [
+                  { "$ref": "#/components/schemas/ProfileAssets" },
+                  {
+                    "type": "object",
+                    "required": ["uploadedAvatarUrl"],
+                    "properties": {
+                      "uploadedAvatarUrl": {
+                        "type": ["string", "null"],
+                        "description": "Your uploaded avatar, also while your Discord avatar is shown instead of it"
+                      }
+                    }
+                  }
+                ]
               }
-            }
+            },
+            "required": [
+              "premium",
+              "disabled",
+              "aliases",
+              "links",
+              "widgets",
+              "customBadges",
+              "socialSettings",
+              "dislikesCount",
+              "commentsCount",
+              "linkClicksCount",
+              "coinsCount",
+              "giftsSentCount",
+              "assets"
+            ]
           }
         ]
       },
@@ -1143,70 +1116,1315 @@
           }
         }
       },
-      "SimplifiedProfile": {
+      "PublicProfile": {
         "type": "object",
-        "description": "Public profile representation. Email and other private fields are never returned.",
+        "description": "A profile as other people see it. The email address and other private fields are never returned.",
+        "required": [
+          "uid",
+          "username",
+          "displayName",
+          "description",
+          "location",
+          "work",
+          "languages",
+          "tags",
+          "avatarUrl",
+          "bannerUrl",
+          "backgrounds",
+          "badges",
+          "discord",
+          "stats",
+          "design",
+          "assets",
+          "createdAt"
+        ],
         "properties": {
-          "id": { "type": "integer", "description": "Profile ID" },
           "uid": {
             "type": "integer",
             "description": "The UID shown on the profile. It can change if the user buys another one"
           },
           "username": { "type": "string" },
           "displayName": { "type": "string" },
-          "badges": {
+          "description": {
+            "type": "array",
+            "description": "The lines of the description. Empty without one.",
+            "items": { "type": "string" }
+          },
+          "location": {
+            "type": ["string", "null"]
+          },
+          "work": {
+            "type": ["string", "null"]
+          },
+          "languages": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": ["code", "name", "level"],
               "properties": {
-                "name": { "type": "string" },
-                "enabled": { "type": "boolean" }
+                "code": { "type": "string", "description": "Language code, like `en`" },
+                "name": {
+                  "type": ["string", "null"]
+                },
+                "level": {
+                  "type": ["string", "null"],
+                  "enum": ["basic", "conversational", "fluent", "native", null],
+                  "description": "How well they speak it. `null` when not set."
+                }
               }
             }
           },
-          "assets": {
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "avatarUrl": {
+            "type": ["string", "null"],
+            "description": "The Discord avatar or the uploaded one, whichever the profile uses. `null` for the default avatar."
+          },
+          "bannerUrl": {
+            "type": ["string", "null"],
+            "description": "The card banner"
+          },
+          "backgrounds": {
+            "type": "array",
+            "description": "The images and videos used as backgrounds",
+            "items": {
+              "type": "object",
+              "required": ["id", "url", "name", "audioId", "device", "enabled"],
+              "properties": {
+                "id": {
+                  "type": ["string", "null"]
+                },
+                "url": { "type": "string", "description": "An image or a video" },
+                "name": {
+                  "type": ["string", "null"]
+                },
+                "audioId": {
+                  "type": ["string", "null"],
+                  "description": "The audio in `assets.audios` it is shown with"
+                },
+                "device": {
+                  "type": "string",
+                  "enum": ["all", "desktop", "mobile"],
+                  "description": "Screens it is shown on"
+                },
+                "enabled": { "type": "boolean", "description": "Whether it is turned on" }
+              }
+            }
+          },
+          "badges": {
+            "type": "array",
+            "description": "The profile's badges",
+            "items": {
+              "type": "object",
+              "required": ["name", "iconVariant", "addedAt", "enabled"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the badge, like `verified`"
+                },
+                "iconVariant": {
+                  "type": ["string", "null"],
+                  "description": "The icon the owner picked. `null` for the default one."
+                },
+                "addedAt": {
+                  "type": ["string", "null"],
+                  "description": "When the badge was added. `null` for older badges.",
+                  "format": "date-time"
+                },
+                "enabled": { "type": "boolean", "description": "Whether it is turned on" }
+              }
+            }
+          },
+          "discord": {
+            "type": ["object", "null"],
+            "description": "The connected Discord account. `null` when none is connected.",
+            "required": [
+              "id",
+              "username",
+              "displayName",
+              "linkedAt",
+              "avatarUrl",
+              "avatarDecorationUrl"
+            ],
+            "properties": {
+              "id": { "type": "string", "description": "Discord user ID" },
+              "username": {
+                "type": ["string", "null"]
+              },
+              "displayName": {
+                "type": ["string", "null"]
+              },
+              "linkedAt": {
+                "type": ["string", "null"],
+                "description": "When the account was connected. `null` for older connections.",
+                "format": "date-time"
+              },
+              "avatarUrl": {
+                "type": ["string", "null"]
+              },
+              "avatarDecorationUrl": {
+                "type": ["string", "null"]
+              }
+            }
+          },
+          "stats": {
             "type": "object",
-            "additionalProperties": { "type": "string", "nullable": true }
+            "required": ["views", "likes", "signatures"],
+            "properties": {
+              "views": { "type": "integer" },
+              "likes": { "type": "integer" },
+              "signatures": {
+                "type": ["integer", "null"],
+                "description": "Approved signatures in the signature book, without the owner's autograph. `null` when they couldn't be counted."
+              }
+            }
           },
-          "customize": { "type": "object" },
-          "discordID": { "type": "string", "nullable": true },
-          "discordClean": { "type": "object" },
-          "banned": { "type": "boolean" },
-          "viewsCount": { "type": "number" },
-          "likesCount": { "type": "integer" },
-          "signaturesCount": {
-            "type": "integer",
-            "description": "Approved signatures in the signature book, without the owner's autograph. `0` while the book is off."
-          },
+          "design": { "$ref": "#/components/schemas/ProfileDesign" },
+          "assets": { "$ref": "#/components/schemas/ProfileAssets" },
           "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ProfileDesign": {
+        "type": "object",
+        "description": "The owner's design settings, as they saved them. A setting is `null` when it was never changed.",
+        "required": [
+          "theme",
+          "bgColor",
+          "disclaimers",
+          "joinedDateType",
+          "textColors",
+          "fonts",
+          "card",
+          "layout",
+          "avatar",
+          "banner",
+          "cursor",
+          "username",
+          "description",
+          "badges",
+          "links",
+          "infoFields",
+          "effects",
+          "backgrounds",
+          "audio",
+          "widgets",
+          "sections",
+          "welcomeScreen",
+          "linkPreview"
+        ],
+        "properties": {
+          "theme": {
+            "type": ["string", "null"],
+            "description": "Layout of the profile"
+          },
+          "bgColor": {
+            "type": ["string", "null"],
+            "description": "Color behind the profile"
+          },
+          "disclaimers": {
+            "type": ["array", "null"],
+            "description": "Disclaimers shown on the welcome screen",
+            "items": { "type": "string" }
+          },
+          "joinedDateType": {
+            "type": ["string", "null"],
+            "enum": ["long", "short", "relative", null],
+            "description": "Format of the joined date"
+          },
+          "textColors": {
+            "type": "object",
+            "required": ["enabled", "mainTextColor", "secondTextColor", "presets"],
+            "properties": {
+              "enabled": {
+                "type": ["boolean", "null"],
+                "description": "Whether the custom colors are used"
+              },
+              "mainTextColor": {
+                "type": ["string", "null"]
+              },
+              "secondTextColor": {
+                "type": ["string", "null"]
+              },
+              "presets": {
+                "type": "array",
+                "description": "The owner's saved color presets",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "mainTextColor", "secondTextColor"],
+                  "properties": {
+                    "name": {
+                      "type": ["string", "null"]
+                    },
+                    "mainTextColor": {
+                      "type": ["string", "null"]
+                    },
+                    "secondTextColor": {
+                      "type": ["string", "null"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "font", "enabled"],
+              "properties": {
+                "id": {
+                  "type": ["string", "null"]
+                },
+                "name": {
+                  "type": ["string", "null"]
+                },
+                "font": {
+                  "type": ["string", "null"],
+                  "description": "File or name of the font"
+                },
+                "enabled": {
+                  "type": ["boolean", "null"]
+                }
+              }
+            }
+          },
+          "card": {
+            "type": "object",
+            "description": "The card behind the profile",
+            "required": [
+              "enabled",
+              "profileWidth",
+              "padding",
+              "flexGap",
+              "borderWidth",
+              "borderColor",
+              "borderColorOpacity",
+              "borderRadius",
+              "animatedNeonBorder",
+              "neonBorderColor",
+              "cleanProfile",
+              "tiltPower",
+              "tiltInverted",
+              "tiltZoom",
+              "separatedTiltCards",
+              "bgColor",
+              "bgOpacity",
+              "bgBlur",
+              "shadowColor",
+              "shadowPower",
+              "fadeInDelay"
+            ],
+            "properties": {
+              "enabled": {
+                "type": ["boolean", "null"]
+              },
+              "profileWidth": {
+                "type": ["number", "null"]
+              },
+              "padding": {
+                "type": ["number", "null"]
+              },
+              "flexGap": {
+                "type": ["number", "null"]
+              },
+              "borderWidth": {
+                "type": ["number", "null"]
+              },
+              "borderColor": {
+                "type": ["string", "null"]
+              },
+              "borderColorOpacity": {
+                "type": ["number", "null"]
+              },
+              "borderRadius": {
+                "type": ["number", "null"]
+              },
+              "animatedNeonBorder": {
+                "type": ["boolean", "null"]
+              },
+              "neonBorderColor": {
+                "type": ["string", "null"]
+              },
+              "cleanProfile": {
+                "type": ["boolean", "null"]
+              },
+              "tiltPower": {
+                "type": ["number", "null"]
+              },
+              "tiltInverted": {
+                "type": ["boolean", "null"]
+              },
+              "tiltZoom": {
+                "type": ["boolean", "null"]
+              },
+              "separatedTiltCards": {
+                "type": ["boolean", "null"]
+              },
+              "bgColor": {
+                "type": ["string", "null"]
+              },
+              "bgOpacity": {
+                "type": ["number", "null"]
+              },
+              "bgBlur": {
+                "type": ["number", "null"]
+              },
+              "shadowColor": {
+                "type": ["string", "null"]
+              },
+              "shadowPower": {
+                "type": ["number", "null"]
+              },
+              "fadeInDelay": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "layout": {
+            "type": "object",
+            "required": [
+              "badgesNextToName",
+              "descriptionUnderName",
+              "profileAlign",
+              "profileWidthMode"
+            ],
+            "properties": {
+              "badgesNextToName": {
+                "type": ["boolean", "null"]
+              },
+              "descriptionUnderName": {
+                "type": ["boolean", "null"]
+              },
+              "profileAlign": {
+                "type": ["string", "null"],
+                "enum": ["left", "center", "right", null]
+              },
+              "profileWidthMode": {
+                "type": ["string", "null"],
+                "enum": ["max", "fixed", null]
+              }
+            }
+          },
+          "avatar": {
+            "type": "object",
+            "required": [
+              "enabled",
+              "border",
+              "radius",
+              "size",
+              "discordAvatarEnabled",
+              "discordDecorationEnabled",
+              "avatarDecoration"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "`false` when the owner turned the avatar off"
+              },
+              "border": {
+                "type": ["boolean", "null"]
+              },
+              "radius": {
+                "type": ["number", "null"]
+              },
+              "size": {
+                "type": ["number", "null"]
+              },
+              "discordAvatarEnabled": {
+                "type": ["boolean", "null"],
+                "description": "Whether the Discord avatar replaces the uploaded one"
+              },
+              "discordDecorationEnabled": {
+                "type": ["boolean", "null"],
+                "description": "Whether the Discord decoration replaces the other one"
+              },
+              "avatarDecoration": {
+                "type": ["string", "null"],
+                "description": "ID of the picked decoration"
+              }
+            }
+          },
+          "banner": {
+            "type": "object",
+            "required": ["enabled"],
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "`false` when the owner turned the banner off"
+              }
+            }
+          },
+          "cursor": {
+            "type": "object",
+            "required": [
+              "enabled",
+              "effect",
+              "hotspotX",
+              "hotspotY",
+              "pointerHotspotX",
+              "pointerHotspotY"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "`false` when the owner turned the custom cursor off"
+              },
+              "effect": {
+                "type": ["string", "null"]
+              },
+              "hotspotX": {
+                "type": ["number", "null"]
+              },
+              "hotspotY": {
+                "type": ["number", "null"]
+              },
+              "pointerHotspotX": {
+                "type": ["number", "null"]
+              },
+              "pointerHotspotY": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "username": {
+            "type": "object",
+            "required": ["fontSize"],
+            "properties": {
+              "fontSize": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "description": {
+            "type": "object",
+            "required": ["fontSize", "horizontalLines"],
+            "properties": {
+              "fontSize": {
+                "type": ["number", "null"]
+              },
+              "horizontalLines": {
+                "type": ["boolean", "null"]
+              }
+            }
+          },
+          "badges": {
+            "type": "object",
+            "required": [
+              "size",
+              "style",
+              "monochromeColor",
+              "bgOpacity",
+              "separateCards",
+              "styleCustomBadges",
+              "showDescriptions",
+              "monochrome"
+            ],
+            "properties": {
+              "size": {
+                "type": ["number", "null"]
+              },
+              "style": {
+                "type": ["string", "null"],
+                "enum": ["card", "clear", null]
+              },
+              "monochromeColor": {
+                "type": ["string", "null"]
+              },
+              "bgOpacity": {
+                "type": ["number", "null"]
+              },
+              "separateCards": {
+                "type": ["boolean", "null"]
+              },
+              "styleCustomBadges": {
+                "type": ["boolean", "null"]
+              },
+              "showDescriptions": {
+                "type": ["boolean", "null"]
+              },
+              "monochrome": {
+                "type": ["boolean", "null"]
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "required": [
+              "style",
+              "columns",
+              "inside",
+              "hoverColorEnabled",
+              "hoverColor",
+              "styleCustomIcons",
+              "icons"
+            ],
+            "properties": {
+              "style": {
+                "type": ["string", "null"],
+                "enum": ["list", "icons", null]
+              },
+              "columns": {
+                "type": ["number", "null"]
+              },
+              "inside": {
+                "type": ["boolean", "null"],
+                "description": "Whether the links are inside the card"
+              },
+              "hoverColorEnabled": {
+                "type": ["boolean", "null"]
+              },
+              "hoverColor": {
+                "type": ["string", "null"]
+              },
+              "styleCustomIcons": {
+                "type": ["boolean", "null"]
+              },
+              "icons": {
+                "type": "object",
+                "required": ["size", "align", "customColorsEnabled", "iconColor", "hoverScale"],
+                "properties": {
+                  "size": {
+                    "type": ["number", "null"]
+                  },
+                  "align": {
+                    "type": ["string", "null"],
+                    "enum": ["left", "center", "right", null]
+                  },
+                  "customColorsEnabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "iconColor": {
+                    "type": ["string", "null"]
+                  },
+                  "hoverScale": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              }
+            }
+          },
+          "infoFields": {
+            "type": "object",
+            "description": "Where each profile detail is shown",
+            "required": [
+              "uid",
+              "views",
+              "location",
+              "languages",
+              "joinedDate",
+              "work",
+              "likes",
+              "signatures"
+            ],
+            "properties": {
+              "uid": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "views": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card", "viewsFormat"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  },
+                  "viewsFormat": {
+                    "type": ["string", "null"],
+                    "enum": ["full", "k", "M", null]
+                  }
+                }
+              },
+              "location": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "languages": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "joinedDate": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "work": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "likes": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "signatures": {
+                "type": "object",
+                "required": ["enabled", "placement", "glow", "card"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "glow": {
+                    "type": ["boolean", "null"]
+                  },
+                  "card": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              }
+            }
+          },
+          "effects": {
+            "type": "object",
+            "required": [
+              "bg",
+              "overlay",
+              "username",
+              "avatar",
+              "description",
+              "glow",
+              "glowIntensities",
+              "clickEffect",
+              "pressEffect",
+              "profileEnterEffect"
+            ],
+            "properties": {
+              "bg": {
+                "type": "array",
+                "description": "Background effects",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "value", "enabled", "settings"],
+                  "properties": {
+                    "id": {
+                      "type": ["string", "null"]
+                    },
+                    "value": { "type": "string", "description": "Name of the effect" },
+                    "enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "settings": {
+                      "type": ["object", "null"],
+                      "description": "The effect's own settings"
+                    }
+                  }
+                }
+              },
+              "overlay": {
+                "type": "array",
+                "description": "Overlay effects",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "value", "enabled", "settings"],
+                  "properties": {
+                    "id": {
+                      "type": ["string", "null"]
+                    },
+                    "value": { "type": "string", "description": "Name of the effect" },
+                    "enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "settings": {
+                      "type": ["object", "null"],
+                      "description": "The effect's own settings"
+                    }
+                  }
+                }
+              },
+              "username": {
+                "type": "array",
+                "description": "Name effects",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "value", "enabled", "settings"],
+                  "properties": {
+                    "id": {
+                      "type": ["string", "null"]
+                    },
+                    "value": { "type": "string", "description": "Name of the effect" },
+                    "enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "settings": {
+                      "type": ["object", "null"],
+                      "description": "The effect's own settings"
+                    }
+                  }
+                }
+              },
+              "avatar": {
+                "type": "array",
+                "description": "Avatar effects",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "value", "enabled", "settings"],
+                  "properties": {
+                    "id": {
+                      "type": ["string", "null"]
+                    },
+                    "value": { "type": "string", "description": "Name of the effect" },
+                    "enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "settings": {
+                      "type": ["object", "null"],
+                      "description": "The effect's own settings"
+                    }
+                  }
+                }
+              },
+              "description": {
+                "type": ["string", "null"],
+                "description": "Description effect"
+              },
+              "glow": {
+                "type": "object",
+                "required": ["username", "links", "badges", "description"],
+                "properties": {
+                  "username": {
+                    "type": ["boolean", "null"]
+                  },
+                  "links": {
+                    "type": ["boolean", "null"]
+                  },
+                  "badges": {
+                    "type": ["boolean", "null"]
+                  },
+                  "description": {
+                    "type": ["boolean", "null"]
+                  }
+                }
+              },
+              "glowIntensities": {
+                "type": "object",
+                "required": ["links", "badges", "description", "infoFields"],
+                "properties": {
+                  "links": {
+                    "type": ["number", "null"]
+                  },
+                  "badges": {
+                    "type": ["number", "null"]
+                  },
+                  "description": {
+                    "type": ["number", "null"]
+                  },
+                  "infoFields": {
+                    "type": ["number", "null"]
+                  }
+                }
+              },
+              "clickEffect": {
+                "type": ["string", "null"]
+              },
+              "pressEffect": {
+                "type": ["string", "null"]
+              },
+              "profileEnterEffect": {
+                "type": ["string", "null"]
+              }
+            }
+          },
+          "backgrounds": {
+            "type": "object",
+            "description": "How the backgrounds play",
+            "required": [
+              "shuffle",
+              "loop",
+              "imageDurationSeconds",
+              "parallax",
+              "parallaxStrength"
+            ],
+            "properties": {
+              "shuffle": {
+                "type": ["boolean", "null"]
+              },
+              "loop": {
+                "type": ["boolean", "null"]
+              },
+              "imageDurationSeconds": {
+                "type": ["number", "null"]
+              },
+              "parallax": {
+                "type": ["boolean", "null"]
+              },
+              "parallaxStrength": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "audio": {
+            "type": "object",
+            "required": ["useBackgroundAudio", "shuffleAudio", "volumeControl"],
+            "properties": {
+              "useBackgroundAudio": {
+                "type": ["boolean", "null"],
+                "description": "Whether the sound of a background video plays"
+              },
+              "shuffleAudio": {
+                "type": ["boolean", "null"]
+              },
+              "volumeControl": {
+                "type": "object",
+                "required": ["enabled", "placement", "onlyButton", "defaultVolume"],
+                "properties": {
+                  "enabled": {
+                    "type": ["boolean", "null"]
+                  },
+                  "placement": {
+                    "type": ["string", "null"]
+                  },
+                  "onlyButton": {
+                    "type": ["boolean", "null"]
+                  },
+                  "defaultVolume": {
+                    "type": ["number", "null"]
+                  }
+                }
+              }
+            }
+          },
+          "widgets": {
+            "type": "object",
+            "required": ["columns"],
+            "properties": {
+              "columns": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "sections": {
+            "type": "object",
+            "required": [
+              "layout",
+              "tabStyle",
+              "tabPlacement",
+              "profileTabName",
+              "navigatorStyle",
+              "scrollMode",
+              "scrollIndicatorText",
+              "scrollIndicatorIcon",
+              "autoScrollEnabled",
+              "autoScrollSeconds"
+            ],
+            "properties": {
+              "layout": {
+                "type": ["string", "null"],
+                "enum": ["scroll", "tabs", null]
+              },
+              "tabStyle": {
+                "type": ["string", "null"],
+                "enum": ["text", "icons-text", "icons", null]
+              },
+              "tabPlacement": {
+                "type": ["string", "null"],
+                "enum": ["top", "bottom", null]
+              },
+              "profileTabName": {
+                "type": ["string", "null"]
+              },
+              "navigatorStyle": {
+                "type": ["string", "null"],
+                "enum": ["lines", "dots", null]
+              },
+              "scrollMode": {
+                "type": ["string", "null"],
+                "enum": ["snap", "free", null]
+              },
+              "scrollIndicatorText": {
+                "type": ["string", "null"]
+              },
+              "scrollIndicatorIcon": {
+                "type": ["string", "null"]
+              },
+              "autoScrollEnabled": {
+                "type": ["boolean", "null"]
+              },
+              "autoScrollSeconds": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "welcomeScreen": {
+            "type": "object",
+            "required": [
+              "enabled",
+              "message",
+              "description",
+              "randomMessagesEnabled",
+              "randomMessages",
+              "position",
+              "bgColor",
+              "bgOpacity",
+              "bgBlur",
+              "bgType",
+              "bgGradientColor",
+              "bgGradientAngle",
+              "bgImage",
+              "bgImageBlur",
+              "exitAnimation",
+              "exitDuration",
+              "fontSize",
+              "fontColor",
+              "horizontalLines",
+              "lineThickness",
+              "lineColor",
+              "titleEffect",
+              "titleImageLeft",
+              "titleImageSynced",
+              "titleImageRight",
+              "titleImageSize",
+              "titleImagesSync",
+              "topImage",
+              "topImageSize",
+              "topImageSource"
+            ],
+            "properties": {
+              "enabled": {
+                "type": ["boolean", "null"]
+              },
+              "message": {
+                "type": ["string", "null"]
+              },
+              "description": {
+                "type": ["string", "null"]
+              },
+              "randomMessagesEnabled": {
+                "type": ["boolean", "null"]
+              },
+              "randomMessages": {
+                "type": ["array", "null"],
+                "items": { "type": "string" }
+              },
+              "position": {
+                "type": ["string", "null"],
+                "enum": ["top", "center", "bottom", null]
+              },
+              "bgColor": {
+                "type": ["string", "null"]
+              },
+              "bgOpacity": {
+                "type": ["number", "null"]
+              },
+              "bgBlur": {
+                "type": ["number", "null"]
+              },
+              "bgType": {
+                "type": ["string", "null"],
+                "enum": ["tint", "gradient", "image", null]
+              },
+              "bgGradientColor": {
+                "type": ["string", "null"]
+              },
+              "bgGradientAngle": {
+                "type": ["number", "null"]
+              },
+              "bgImage": {
+                "type": ["string", "null"]
+              },
+              "bgImageBlur": {
+                "type": ["number", "null"]
+              },
+              "exitAnimation": {
+                "type": ["string", "null"]
+              },
+              "exitDuration": {
+                "type": ["number", "null"],
+                "description": "Milliseconds"
+              },
+              "fontSize": {
+                "type": ["number", "null"]
+              },
+              "fontColor": {
+                "type": ["string", "null"]
+              },
+              "horizontalLines": {
+                "type": ["boolean", "null"]
+              },
+              "lineThickness": {
+                "type": ["number", "null"]
+              },
+              "lineColor": {
+                "type": ["string", "null"]
+              },
+              "titleEffect": {
+                "type": ["string", "null"]
+              },
+              "titleImageLeft": {
+                "type": ["string", "null"]
+              },
+              "titleImageSynced": {
+                "type": ["string", "null"]
+              },
+              "titleImageRight": {
+                "type": ["string", "null"]
+              },
+              "titleImageSize": {
+                "type": ["number", "null"]
+              },
+              "titleImagesSync": {
+                "type": ["boolean", "null"]
+              },
+              "topImage": {
+                "type": ["string", "null"]
+              },
+              "topImageSize": {
+                "type": ["number", "null"]
+              },
+              "topImageSource": {
+                "type": ["string", "null"],
+                "enum": ["image", "avatar", null]
+              }
+            }
+          },
+          "linkPreview": {
+            "type": "object",
+            "description": "The preview shown when the profile is shared",
+            "required": [
+              "title",
+              "titleEffect",
+              "description",
+              "backgroundSync",
+              "backgroundId"
+            ],
+            "properties": {
+              "title": {
+                "type": ["string", "null"]
+              },
+              "titleEffect": {
+                "type": ["string", "null"]
+              },
+              "description": {
+                "type": ["string", "null"]
+              },
+              "backgroundSync": {
+                "type": ["boolean", "null"],
+                "description": "Whether the preview image is one of the backgrounds"
+              },
+              "backgroundId": {
+                "type": ["string", "null"],
+                "description": "ID of that background. It isn't in `backgrounds` of a lookup while the background is turned off."
+              }
+            }
+          }
+        }
+      },
+      "ProfileAssets": {
+        "type": "object",
+        "description": "Other files of the profile",
+        "required": [
+          "avatarDecorationUrl",
+          "cursorUrl",
+          "pointerCursorUrl",
+          "faviconUrl",
+          "linkPreviewImageUrl",
+          "audios",
+          "clickSound"
+        ],
+        "properties": {
+          "avatarDecorationUrl": {
+            "type": ["string", "null"]
+          },
+          "cursorUrl": {
+            "type": ["string", "null"]
+          },
+          "pointerCursorUrl": {
+            "type": ["string", "null"],
+            "description": "Cursor shown over links and buttons"
+          },
+          "faviconUrl": {
+            "type": ["string", "null"]
+          },
+          "linkPreviewImageUrl": {
+            "type": ["string", "null"]
+          },
+          "audios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "enabled", "source", "sourceId", "url", "coverUrl"],
+              "properties": {
+                "id": {
+                  "type": ["string", "null"]
+                },
+                "name": {
+                  "type": ["string", "null"]
+                },
+                "enabled": {
+                  "type": ["boolean", "null"]
+                },
+                "source": {
+                  "type": ["string", "null"],
+                  "enum": ["search", "upload", null]
+                },
+                "sourceId": {
+                  "type": ["string", "null"]
+                },
+                "url": {
+                  "type": ["string", "null"]
+                },
+                "coverUrl": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
+          },
+          "clickSound": {
+            "type": ["object", "null"],
+            "description": "Sound played on clicks",
+            "required": ["url", "enabled"],
+            "properties": {
+              "url": {
+                "type": ["string", "null"]
+              },
+              "enabled": {
+                "type": ["boolean", "null"]
+              }
+            }
+          }
         }
       },
       "LeaderboardBadge": {
         "type": "object",
+        "required": ["name"],
         "properties": {
           "name": {
             "type": "string",
-            "description": "Only the 'verified' and 'team' badges are included"
+            "enum": ["verified", "team"],
+            "description": "Only the `verified` and `team` badges are included"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the badge is turned on"
           }
         }
       },
       "LeaderboardItem": {
         "type": "object",
+        "required": [
+          "username",
+          "displayName",
+          "viewsCount",
+          "likesCount",
+          "commentsCount",
+          "badgesCount",
+          "coinsCount",
+          "badges",
+          "assets"
+        ],
         "properties": {
           "username": { "type": "string" },
           "displayName": { "type": "string" },
-          "viewsCount": { "type": "number" },
+          "viewsCount": { "type": "integer" },
+          "likesCount": { "type": "integer" },
+          "commentsCount": { "type": "integer" },
+          "badgesCount": { "type": "integer" },
+          "coinsCount": { "type": "integer" },
           "badges": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/LeaderboardBadge" }
           },
           "assets": {
             "type": "object",
+            "required": ["pfp"],
             "properties": {
               "pfp": {
-                "type": "string",
-                "nullable": true,
-                "description": "Null when the profile uses the default avatar"
+                "type": ["string", "null"],
+                "description": "The avatar. `null` when the profile uses the default one."
               }
             }
           }
@@ -1214,27 +2432,78 @@
       },
       "LeaderboardResponse": {
         "type": "object",
+        "required": ["profiles", "filter", "period", "limit"],
         "properties": {
-          "topProfiles": {
+          "profiles": {
             "type": "array",
+            "description": "The top profiles, best first",
             "items": { "$ref": "#/components/schemas/LeaderboardItem" }
+          },
+          "filter": {
+            "type": "string",
+            "enum": ["views", "likes", "comments", "badges", "coins"],
+            "description": "The filter that was used"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["lifetime", "month", "week"],
+            "description": "The period that was used"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The limit that was used"
           }
         }
       },
       "ProfileLink": {
         "type": "object",
+        "required": [
+          "id",
+          "name",
+          "link",
+          "title",
+          "image",
+          "linkMode",
+          "dominantColor",
+          "clicksCount",
+          "enabled"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "link": { "type": "string" },
-          "title": { "type": "string", "nullable": true },
-          "image": { "type": "string", "nullable": true },
-          "clicksCount": { "type": "number" },
-          "linkMode": { "type": "string" }
+          "id": {
+            "type": ["string", "null"]
+          },
+          "name": {
+            "type": "string",
+            "description": "The kind of link, like `github`"
+          },
+          "link": {
+            "type": "string",
+            "description": "What the owner typed, like their username on that site or a full address"
+          },
+          "title": {
+            "type": ["string", "null"],
+            "description": "The owner's own title. `null` when it uses the default one."
+          },
+          "image": {
+            "type": ["string", "null"],
+            "description": "The owner's own icon. `null` when it uses the default one."
+          },
+          "linkMode": {
+            "type": "string",
+            "enum": ["href", "copy"],
+            "description": "Whether clicking opens the link or copies it"
+          },
+          "dominantColor": {
+            "type": ["string", "null"],
+            "description": "Main color of the owner's own icon"
+          },
+          "clicksCount": { "type": "integer" },
+          "enabled": { "type": "boolean", "description": "Whether it is turned on" }
         }
       },
       "ProfileLinksResponse": {
         "type": "object",
+        "required": ["links"],
         "properties": {
           "links": {
             "type": "array",

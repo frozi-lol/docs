@@ -4,7 +4,7 @@ openapi: "GET /lookup/username/{username}/links"
 keywords: ["lookup", "links", "username"]
 ---
 
-Returns the public links of a profile, found by its username or one of its aliases. Requires the `api.lookup` permission.
+Returns the links a profile has turned on, found by its username or one of its aliases. Requires the `api.lookup` permission.
 
 URL-encode the `username` in the path.
 
@@ -13,4 +13,6 @@ curl https://frozi.lol/api/lookup/username/example/links \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-Each link has an `id`, `name` and `link`. It can also have a `title`, `image`, `clicksCount` and `linkMode`.
+`title` and `image` are `null` unless the owner set their own. `linkMode` is `copy` when clicking the link copies it, and `href` when it opens. `dominantColor` is the main color of the owner's own icon.
+
+Banned profiles answer **403**.

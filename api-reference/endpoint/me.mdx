@@ -4,16 +4,17 @@ openapi: "GET /me"
 keywords: ["me", "own profile", "account", "stats", "coins", "links"]
 ---
 
-Returns the profile of the key's owner, with settings and counters that [lookup](/api-reference/endpoint/lookup-username) doesn't show. Requires the `account.read` permission.
+Returns the profile of the key's owner, with the same fields as [lookup](/api-reference/endpoint/lookup-username) and settings and counters only you can see. Requires the `account.read` permission.
 
 ```bash
 curl https://frozi.lol/api/me \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-- `links` and `widgets` include the ones you turned off, with `enabled` set to `false`.
+- Everything you turned off is included with `enabled` set to `false`, like links, badges, backgrounds, widgets, fonts and audios.
+- Your avatar, banner and cursor are returned even while they are turned off. `design.avatar.enabled`, `design.banner.enabled` and `design.cursor.enabled` tell you if they are on.
 - `coinsCount` is your coin balance, and `linkClicksCount` counts clicks on all your current links.
-- `signaturesCount` counts your approved signatures, also while your signature book is off.
+- `stats.signatures` counts your approved signatures, also while your signature book is off.
 - Your account's email address is never returned. `contactValue` in `socialSettings` is empty unless your contact button uses it.
 
 [Sections](/profile/sections) aren't included.

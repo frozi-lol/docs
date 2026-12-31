@@ -13,4 +13,15 @@ curl https://frozi.lol/api/lookup/username/example \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-`signaturesCount` is `0` while the profile's signature book is off. Email addresses and other private fields are never returned.
+- Everything the owner turned off is left out, like badges, backgrounds, fonts, audios and effects. The avatar, banner or cursor is `null` while it is turned off.
+- `stats.signatures` is `0` while the profile's signature book is off.
+- Variables in the description and location are filled in, like on the profile.
+- Banned profiles answer **403** with `This profile is banned`. Deleted and disabled profiles answer **404**.
+- Email addresses and other private fields are never returned.
+
+## Design and files
+
+`design` holds how the profile looks, like its colors, fonts, card, effects, welcome screen and sections. `assets` holds its other files, like cursors, audios and the favicon.
+
+- A design setting is `null` when the owner never changed it.
+- Settings are returned as the owner saved them. Some of them only show on the profile while it has Premium.
