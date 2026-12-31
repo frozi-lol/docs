@@ -753,21 +753,7 @@
               "links": {
                 "type": "array",
                 "description": "Every link, including ones that are turned off",
-                "items": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/ProfileLink" },
-                    {
-                      "type": "object",
-                      "required": ["enabled"],
-                      "properties": {
-                        "enabled": {
-                          "type": "boolean",
-                          "description": "`false` when the link is turned off"
-                        }
-                      }
-                    }
-                  ]
-                }
+                "items": { "$ref": "#/components/schemas/ProfileLink" }
               },
               "widgets": {
                 "type": "array",
@@ -791,36 +777,20 @@
               },
               "coinsCount": { "type": "integer", "description": "Coin balance" },
               "giftsSentCount": { "type": "integer" },
-              "hiddenBadges": {
-                "type": "array",
-                "description": "Names of the badges you turned off",
-                "items": { "type": "string" }
-              },
-              "hiddenBackgrounds": {
-                "type": "array",
-                "description": "The backgrounds you turned off",
-                "items": {
-                  "type": "object",
-                  "required": ["id", "url", "name", "audioId", "device"],
-                  "properties": {
-                    "id": {
-                      "type": ["string", "null"]
-                    },
-                    "url": { "type": "string", "description": "An image or a video" },
-                    "name": {
-                      "type": ["string", "null"]
-                    },
-                    "audioId": {
-                      "type": ["string", "null"],
-                      "description": "The audio in `assets.audios` it is shown with"
-                    },
-                    "device": {
-                      "type": "string",
-                      "enum": ["all", "desktop", "mobile"],
-                      "description": "Screens it is shown on"
+              "assets": {
+                "allOf": [
+                  { "$ref": "#/components/schemas/ProfileAssets" },
+                  {
+                    "type": "object",
+                    "required": ["uploadedAvatarUrl"],
+                    "properties": {
+                      "uploadedAvatarUrl": {
+                        "type": ["string", "null"],
+                        "description": "Your uploaded avatar, also while your Discord avatar is shown instead of it"
+                      }
                     }
                   }
-                }
+                ]
               }
             },
             "required": [
@@ -836,8 +806,7 @@
               "linkClicksCount",
               "coinsCount",
               "giftsSentCount",
-              "hiddenBadges",
-              "hiddenBackgrounds"
+              "assets"
             ]
           }
         ]
@@ -1167,7 +1136,6 @@
           "stats",
           "design",
           "assets",
-          "banned",
           "createdAt"
         ],
         "properties": {
@@ -1216,14 +1184,14 @@
           },
           "bannerUrl": {
             "type": ["string", "null"],
-            "description": "The card banner. Also sent while it is turned off, see `design.banner.enabled`."
+            "description": "The card banner"
           },
           "backgrounds": {
             "type": "array",
-            "description": "The images and videos turned on as backgrounds",
+            "description": "The images and videos used as backgrounds",
             "items": {
               "type": "object",
-              "required": ["id", "url", "name", "audioId", "device"],
+              "required": ["id", "url", "name", "audioId", "device", "enabled"],
               "properties": {
                 "id": {
                   "type": ["string", "null"]
@@ -1240,14 +1208,34 @@
                   "type": "string",
                   "enum": ["all", "desktop", "mobile"],
                   "description": "Screens it is shown on"
-                }
+                },
+                "enabled": { "type": "boolean", "description": "Whether it is turned on" }
               }
             }
           },
           "badges": {
             "type": "array",
-            "description": "Names of the badges that are turned on, like `verified`",
-            "items": { "type": "string" }
+            "description": "The profile's badges",
+            "items": {
+              "type": "object",
+              "required": ["name", "iconVariant", "addedAt", "enabled"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the badge, like `verified`"
+                },
+                "iconVariant": {
+                  "type": ["string", "null"],
+                  "description": "The icon the owner picked. `null` for the default one."
+                },
+                "addedAt": {
+                  "type": ["string", "null"],
+                  "description": "When the badge was added. `null` for older badges.",
+                  "format": "date-time"
+                },
+                "enabled": { "type": "boolean", "description": "Whether it is turned on" }
+              }
+            }
           },
           "discord": {
             "type": ["object", "null"],
@@ -1295,10 +1283,6 @@
           },
           "design": { "$ref": "#/components/schemas/ProfileDesign" },
           "assets": { "$ref": "#/components/schemas/ProfileAssets" },
-          "banned": {
-            "type": "boolean",
-            "description": "`true` when the profile is banned from frozi.lol"
-          },
           "createdAt": { "type": "string", "format": "date-time" }
         }
       },
@@ -2313,7 +2297,7 @@
               },
               "backgroundId": {
                 "type": ["string", "null"],
-                "description": "ID of that background. It isn't in `backgrounds` while the background is turned off."
+                "description": "ID of that background. It isn't in `backgrounds` of a lookup while the background is turned off."
               }
             }
           }
@@ -2321,9 +2305,8 @@
       },
       "ProfileAssets": {
         "type": "object",
-        "description": "Other files of the profile. Files are also sent while their owner has them turned off.",
+        "description": "Other files of the profile",
         "required": [
-          "uploadedAvatarUrl",
           "avatarDecorationUrl",
           "cursorUrl",
           "pointerCursorUrl",
@@ -2333,10 +2316,6 @@
           "clickSound"
         ],
         "properties": {
-          "uploadedAvatarUrl": {
-            "type": ["string", "null"],
-            "description": "The uploaded avatar, only while the Discord avatar is shown instead of it"
-          },
           "avatarDecorationUrl": {
             "type": ["string", "null"]
           },
@@ -2355,7 +2334,6 @@
           },
           "audios": {
             "type": "array",
-            "description": "Every audio, including ones that are turned off",
             "items": {
               "type": "object",
               "required": ["id", "name", "enabled", "source", "sourceId", "url", "coverUrl"],
@@ -2487,7 +2465,8 @@
           "image",
           "linkMode",
           "dominantColor",
-          "clicksCount"
+          "clicksCount",
+          "enabled"
         ],
         "properties": {
           "id": {
@@ -2518,7 +2497,8 @@
             "type": ["string", "null"],
             "description": "Main color of the owner's own icon"
           },
-          "clicksCount": { "type": "integer" }
+          "clicksCount": { "type": "integer" },
+          "enabled": { "type": "boolean", "description": "Whether it is turned on" }
         }
       },
       "ProfileLinksResponse": {

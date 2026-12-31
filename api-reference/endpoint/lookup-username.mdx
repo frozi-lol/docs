@@ -13,10 +13,10 @@ curl https://frozi.lol/api/lookup/username/example \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-- `badges` and `backgrounds` only list the ones that are turned on.
+- Everything the owner turned off is left out, like badges, backgrounds, fonts, audios and effects. The avatar, banner or cursor is `null` while it is turned off.
 - `stats.signatures` is `0` while the profile's signature book is off.
 - Variables in the description and location are filled in, like on the profile.
-- Banned profiles are returned with `banned` set to `true`. Deleted and disabled profiles answer **404**.
+- Banned profiles answer **403** with `This profile is banned`. Deleted and disabled profiles answer **404**.
 - Email addresses and other private fields are never returned.
 
 ## Design and files
@@ -25,5 +25,3 @@ curl https://frozi.lol/api/lookup/username/example \
 
 - A design setting is `null` when the owner never changed it.
 - Settings are returned as the owner saved them. Some of them only show on the profile while it has Premium.
-- `bannerUrl` and the files in `assets` are returned even while they are turned off. Check `design.banner.enabled`, `design.avatar.enabled` and `design.cursor.enabled` before you show them.
-- Fonts, audios and effects have their own `enabled` field.

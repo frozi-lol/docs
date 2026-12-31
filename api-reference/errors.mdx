@@ -35,7 +35,7 @@ When the API key itself is refused, the body also has a `code` that says why:
 |--------|---------|
 | **400** | Bad request. A parameter is invalid, like a username, UID, period or cursor, or a file is missing or has an unsupported type. |
 | **401** | Unauthorized. The API key is missing, invalid, disabled or expired. |
-| **403** | Forbidden. The key doesn't have the endpoint's permission, or its owner can't do this, like uploading before verifying their email or reading a Premium period on a free account. |
+| **403** | Forbidden. The key doesn't have the endpoint's permission, or its owner can't do this, like uploading before verifying their email or reading a Premium period on a free account. Also returned when you look up a banned profile. |
 | **404** | Not found. The profile or Image Host file doesn't exist. |
 | **413** | Payload too large. The file is over the size limit, or there isn't enough Image Host storage left. |
 | **429** | Too many requests. See [Rate limits](/api-reference/rate-limits). |

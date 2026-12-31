@@ -11,8 +11,8 @@ curl https://frozi.lol/api/me \
   -H "Authorization: Bearer <API_KEY>"
 ```
 
-- `links`, `widgets` and `customBadges` include the ones you turned off, with `enabled` set to `false`.
-- `badges` and `backgrounds` only list the ones that are turned on. The others are in `hiddenBadges` and `hiddenBackgrounds`.
+- Everything you turned off is included with `enabled` set to `false`, like links, badges, backgrounds, widgets, fonts and audios.
+- Your avatar, banner and cursor are returned even while they are turned off. `design.avatar.enabled`, `design.banner.enabled` and `design.cursor.enabled` tell you if they are on.
 - `coinsCount` is your coin balance, and `linkClicksCount` counts clicks on all your current links.
 - `stats.signatures` counts your approved signatures, also while your signature book is off.
 - Your account's email address is never returned. `contactValue` in `socialSettings` is empty unless your contact button uses it.
