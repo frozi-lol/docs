@@ -4,7 +4,7 @@ openapi: "GET /lookup/uid/{uid}"
 keywords: ["lookup", "profile", "uid"]
 ---
 
-Returns a profile by its numeric profile ID (UID). Requires the `api.lookup` permission.
+Returns a profile by its UID, with the same fields as [profile by username](/api-reference/endpoint/lookup-username). Requires the `api.lookup` permission.
 
 The `uid` in the path is a string of digits, like `12345`.
 

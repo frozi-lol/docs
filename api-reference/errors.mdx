@@ -33,7 +33,7 @@ When the API key itself is refused, the body also has a `code` that says why:
 
 | Status | Meaning |
 |--------|---------|
-| **400** | Bad request. A parameter is invalid, like a username, UID, auth ID, period or cursor, or a file is missing or has an unsupported type. |
+| **400** | Bad request. A parameter is invalid, like a username, UID, period or cursor, or a file is missing or has an unsupported type. |
 | **401** | Unauthorized. The API key is missing, invalid, disabled or expired. |
 | **403** | Forbidden. The key doesn't have the endpoint's permission, or its owner can't do this, like uploading before verifying their email or reading a Premium period on a free account. |
 | **404** | Not found. The profile or Image Host file doesn't exist. |

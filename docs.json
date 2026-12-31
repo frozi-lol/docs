@@ -145,7 +145,6 @@
             "pages": [
               "api-reference/endpoint/lookup-username",
               "api-reference/endpoint/lookup-uid",
-              "api-reference/endpoint/lookup-auth-id",
               "api-reference/endpoint/lookup-links"
             ]
           },
