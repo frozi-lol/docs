@@ -19,11 +19,11 @@
   "tags": [
     {
       "name": "Your account",
-      "description": "The API key owner's profile, analytics and notifications"
+      "description": "The API key owner's profile, analytics, leaderboard places and notifications"
     },
     {
       "name": "Leaderboard",
-      "description": "Top profiles by view count"
+      "description": "Top profiles and a profile's places"
     },
     {
       "name": "Lookup",
@@ -167,6 +167,47 @@
         }
       }
     },
+    "/me/leaderboard": {
+      "get": {
+        "tags": [
+          "Your account"
+        ],
+        "summary": "Your leaderboard places",
+        "description": "Returns the key owner's place on every leaderboard. **Permission required:** `account.read`. Results may be cached.",
+        "operationId": "getMyLeaderboardPlaces",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "description": "The time to rank over. `badges` always uses `lifetime`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["lifetime", "month", "week"],
+              "default": "lifetime"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Places on every leaderboard",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LeaderboardPlaces" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/me/notifications": {
       "get": {
         "tags": ["Your account"],
@@ -259,6 +300,101 @@
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/LeaderboardResponse" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/leaderboard/username/{username}": {
+      "get": {
+        "tags": ["Leaderboard"],
+        "summary": "Places by username",
+        "description": "Returns a profile's place on every leaderboard, by primary username or alias. **Permission required:** `api.leaderboard`. Results may be cached.",
+        "operationId": "getLeaderboardPlacesByUsername",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "Primary username or profile alias (URL-encoded)",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "The time to rank over. `badges` always uses `lifetime`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["lifetime", "month", "week"],
+              "default": "lifetime"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Places on every leaderboard",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LeaderboardPlaces" }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response. See [Errors](/api-reference/errors) for status codes and format.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/leaderboard/uid/{uid}": {
+      "get": {
+        "tags": ["Leaderboard"],
+        "summary": "Places by UID",
+        "description": "Returns a profile's place on every leaderboard, by numeric profile ID (UID). **Permission required:** `api.leaderboard`. Results may be cached.",
+        "operationId": "getLeaderboardPlacesByUid",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "description": "The UID shown on the profile, like 12345",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "The time to rank over. `badges` always uses `lifetime`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["lifetime", "month", "week"],
+              "default": "lifetime"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Places on every leaderboard",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LeaderboardPlaces" }
               }
             }
           },
@@ -2452,6 +2588,64 @@
           "limit": {
             "type": "integer",
             "description": "The limit that was used"
+          }
+        }
+      },
+      "LeaderboardPlaces": {
+        "type": "object",
+        "required": ["period", "ranks"],
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": ["lifetime", "month", "week"],
+            "description": "The period that was used"
+          },
+          "ranks": {
+            "type": "object",
+            "description": "The place on each leaderboard, starting at 1. `null` outside the top 100.",
+            "required": ["views", "likes", "comments", "badges", "coins"],
+            "properties": {
+              "views": {
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Place by views"
+              },
+              "likes": {
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Place by likes"
+              },
+              "comments": {
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Place by comments"
+              },
+              "badges": {
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Place by badges, always over all time"
+              },
+              "coins": {
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Place by coins"
+              }
+            }
+          }
+        },
+        "example": {
+          "period": "lifetime",
+          "ranks": {
+            "views": 12,
+            "likes": 48,
+            "comments": null,
+            "badges": null,
+            "coins": 3
           }
         }
       },
