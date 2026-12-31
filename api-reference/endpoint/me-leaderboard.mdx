@@ -1,0 +1,19 @@
+---
+title: "Your leaderboard places"
+openapi: "GET /me/leaderboard"
+keywords: ["leaderboard", "rank", "place", "position"]
+---
+
+Returns the place of the key's owner on the leaderboards by views, likes, comments, badges and coins. Requires the `account.read` permission.
+
+```bash
+curl "https://frozi.lol/api/me/leaderboard?period=week" \
+  -H "Authorization: Bearer <API_KEY>"
+```
+
+Without a `period`, you get the places of all time. Badges can only be ranked over all time, so `badges` ignores `period`. An unknown period answers **400**.
+
+- A place is `null` when you aren't in the top 100.
+- Places are refreshed about once an hour.
+
+If a leaderboard can't be loaded, the API answers **500** with `{ "error": "Failed to fetch leaderboard" }`.
