@@ -73,9 +73,9 @@ Every guide and API overview page starts with a header image: an icon on the fro
 
 ## Screenshots in a page
 
-Add a screenshot only when the text can't show it well, like a table of settings or a preview of how something looks. Don't add one for something the text already explains.
+Pages about something visual, like layouts, effects or widgets, show what it looks like. Prefer a finished result or a side-by-side comparison over a settings form, since forms change more often. On other pages, add a screenshot only when the text can't show it well. Don't add one for something the text already explains.
 
-- **One UI card per image.** Crop to the one card or setting the section is about, not the whole dashboard.
+- **One UI card per image.** Crop to the one card or setting the section is about, not the whole dashboard. To compare looks, put the same profile in a grid, with a short label on each one.
 - **Same look as the header:** the card centred on `images/header-background.webp`, 2400 px wide, with edges faded to transparent (12% on the sides, 20% on the top and bottom). Keep everything around the card transparent, with no black fill, so it works in light and dark mode. Save it as WebP in `images/screenshots/`.
 - **Readable at page width.** Capture at 3x. Narrow wide tables before you capture them, and leave out large media, like an image inside an embed preview, so the text stays big enough to read.
 - **Example data only.** Use example domains, usernames and file names.
